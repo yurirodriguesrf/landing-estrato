@@ -212,7 +212,7 @@
       <div class="stats-grid">
         <div class="stat-item reveal">
           <div class="stat-number mono" data-count="14">0</div>
-          <div class="stat-label">Dias de trial grátis</div>
+          <div class="stat-label">Dias grátis</div>
         </div>
         <div class="stat-item reveal reveal-d1">
           <div class="stat-number mono" data-count="4">0</div>
@@ -741,10 +741,13 @@
   <!-- Modal Termos de Uso -->
   <div class="modal-overlay" id="modal-termos" role="dialog" aria-modal="true" aria-labelledby="termos-titulo">
     <div class="modal-box">
-      <button class="modal-fechar" onclick="fecharModal('modal-termos')" aria-label="Fechar">×</button>
-      <div class="modal-eyebrow">Documento legal</div>
-      <h1 class="modal-titulo" id="termos-titulo">Termos de Uso</h1>
-      <p class="modal-data">Última atualização: julho de 2026</p>
+      <div class="modal-header">
+        <button class="modal-fechar" onclick="fecharModal('modal-termos')" aria-label="Fechar">×</button>
+        <div class="modal-eyebrow">Documento legal</div>
+        <h1 class="modal-titulo" id="termos-titulo">Termos de Uso</h1>
+        <p class="modal-data">Última atualização: julho de 2026</p>
+      </div>
+      <div class="modal-body-scroll">
       <div class="modal-corpo">
         <p>Ao criar uma conta e utilizar o Método Estrato, você concorda com os termos descritos neste documento. Leia com atenção.</p>
 
@@ -773,16 +776,20 @@
         <h2>8. Contato</h2>
         <p>Dúvidas sobre estes termos? Escreva para <a href="mailto:contato@metodoestrato.com">contato@metodoestrato.com</a>.</p>
       </div>
+      </div>
     </div>
   </div>
 
   <!-- Modal Política de Privacidade -->
   <div class="modal-overlay" id="modal-privacidade" role="dialog" aria-modal="true" aria-labelledby="privacidade-titulo">
     <div class="modal-box">
-      <button class="modal-fechar" onclick="fecharModal('modal-privacidade')" aria-label="Fechar">×</button>
-      <div class="modal-eyebrow">Documento legal</div>
-      <h1 class="modal-titulo" id="privacidade-titulo">Política de Privacidade</h1>
-      <p class="modal-data">Última atualização: julho de 2026</p>
+      <div class="modal-header">
+        <button class="modal-fechar" onclick="fecharModal('modal-privacidade')" aria-label="Fechar">×</button>
+        <div class="modal-eyebrow">Documento legal</div>
+        <h1 class="modal-titulo" id="privacidade-titulo">Política de Privacidade</h1>
+        <p class="modal-data">Última atualização: julho de 2026</p>
+      </div>
+      <div class="modal-body-scroll">
       <div class="modal-corpo">
         <p>Esta política descreve como a Silverback Media Co. coleta, usa e protege as informações pessoais dos usuários do Método Estrato, em conformidade com a Lei Geral de Proteção de Dados (LGPD — Lei 13.709/2018).</p>
 
@@ -824,6 +831,7 @@
 
         <h2>8. Contato e DPO</h2>
         <p>Para questões relacionadas à privacidade dos seus dados, entre em contato pelo e-mail <a href="mailto:contato@metodoestrato.com">contato@metodoestrato.com</a>.</p>
+      </div>
       </div>
     </div>
   </div>
