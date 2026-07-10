@@ -123,17 +123,35 @@
     });
   });
 
-  // ─── Sticky mobile CTA (aparece após passar o hero) ───
+  // ─── Sticky mobile CTA (aparece após passar o hero, some ao chegar no rodapé) ───
   (function () {
     var sticky = document.getElementById('stickyCta');
     var hero = document.querySelector('.hero');
+    var footer = document.querySelector('.footer');
     if (!sticky || !hero || !('IntersectionObserver' in window)) return;
-    var observer = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        sticky.classList.toggle('visible', !entry.isIntersecting);
-      });
+
+    var heroVisible = true;
+    var footerVisible = false;
+
+    function update() {
+      var show = !heroVisible && !footerVisible;
+      sticky.classList.toggle('visible', show);
+      document.body.classList.toggle('sticky-active', show);
+    }
+
+    var heroObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) { heroVisible = entry.isIntersecting; });
+      update();
     }, { threshold: 0 });
-    observer.observe(hero);
+    heroObserver.observe(hero);
+
+    if (footer) {
+      var footerObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) { footerVisible = entry.isIntersecting; });
+        update();
+      }, { threshold: 0, rootMargin: '0px 0px -10% 0px' });
+      footerObserver.observe(footer);
+    }
   })();
 
   // ─── Modals ───

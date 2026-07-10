@@ -935,7 +935,11 @@ ul { list-style: none; }
   border-radius: var(--radius-pill);
   box-shadow: 0 10px 30px rgba(0,0,0,0.35);
   font-size: 13.5px; font-weight: 600;
-  transition: transform 0.25s var(--ease);
+  transition: transform 0.25s var(--ease), bottom 0.3s var(--ease);
+}
+/* Quando a barra fixa mobile está visível, sobe o botão do WhatsApp para não sobrepor */
+@media (max-width: 760px) {
+  body.sticky-active .whatsapp-float { bottom: 100px; }
 }
 .whatsapp-float:hover { transform: translateY(-2px) scale(1.02); }
 .whatsapp-float span:last-child { display: none; }
