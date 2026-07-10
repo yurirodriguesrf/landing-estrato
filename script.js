@@ -54,12 +54,13 @@
     }
 
     if (!('IntersectionObserver' in window)) { run(); return; }
+    var statsSection = document.querySelector('.stats-bar');
     var observer = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         if (entry.isIntersecting) { run(); observer.disconnect(); }
       });
-    }, { threshold: 0.5 });
-    observer.observe(counters[0]);
+    }, { threshold: 0.25, rootMargin: '0px 0px -10% 0px' });
+    observer.observe(statsSection || counters[0]);
   })();
 
   // ─── FAQ Accordion ───

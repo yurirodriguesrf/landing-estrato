@@ -193,7 +193,7 @@
                   <div class="mockup-card-small">
                     <div class="mockup-card-small-title mono">Estela IA</div>
                     <div class="mockup-estela-row">
-                      <span class="avatar-estela" aria-hidden="true" style="width:22px;height:22px;font-size:9px;">E</span>
+                      <span class="avatar-estela avatar-estela--sm" aria-hidden="true">Estela</span>
                       <div class="mockup-estela-text">CMV do espresso subiu 4% no período. Revise o fornecedor de grãos.</div>
                     </div>
                   </div>
@@ -210,19 +210,19 @@
     ═══════════════════════════════════════════ -->
     <section class="stats-bar" aria-label="Números do método">
       <div class="stats-grid">
-        <div class="reveal">
+        <div class="stat-item reveal">
           <div class="stat-number mono" data-count="14">0</div>
           <div class="stat-label">Dias de trial grátis</div>
         </div>
-        <div class="reveal reveal-d1">
+        <div class="stat-item reveal reveal-d1">
           <div class="stat-number mono" data-count="4">0</div>
           <div class="stat-label">Camadas de gestão</div>
         </div>
-        <div class="reveal reveal-d2">
+        <div class="stat-item reveal reveal-d2">
           <div class="stat-number mono" data-count="3" data-suffix="min">0</div>
           <div class="stat-label">Por dia de fechamento</div>
         </div>
-        <div class="reveal reveal-d3">
+        <div class="stat-item reveal reveal-d3">
           <div class="stat-number mono" data-count="0">0</div>
           <div class="stat-label">Planilhas necessárias</div>
         </div>
@@ -296,7 +296,9 @@
         <p class="section-subtitle reveal reveal-d1">Não é possível analisar resultado sem controle financeiro. Não é possível controlar finanças sem conhecer a operação. O Método Estrato estrutura essa lógica em quatro camadas interdependentes.</p>
 
         <div class="camadas-stack">
-          <div class="camadas-line" aria-hidden="true"></div>
+          <div class="camadas-line" aria-hidden="true">
+            <div class="camadas-line-pulse"></div>
+          </div>
 
           <div class="camada-item reveal">
             <div class="camada-number-wrap">
@@ -398,7 +400,7 @@
         <div class="estela-grid">
           <div>
             <div class="estela-badge reveal">
-              <span class="avatar-estela" aria-hidden="true">E</span>
+              <span class="avatar-estela" aria-hidden="true">Estela</span>
               <div>
                 <div class="estela-badge-text" style="color: var(--text-main); font-weight: 600;">Estela</div>
                 <div class="estela-badge-text">Assistente de inteligência artificial</div>
@@ -413,7 +415,7 @@
             <div class="email-preview" role="img" aria-label="Exemplo de e-mail semanal enviado pela Estela com resumo de faturamento e um alerta de CMV">
               <div class="email-header">
                 <div class="email-header-left">
-                  <span class="avatar-estela" aria-hidden="true">E</span>
+                  <span class="avatar-estela" aria-hidden="true">Estela</span>
                   <div>
                     <div class="email-sender">Estela · Método Estrato</div>
                     <div class="email-address">naoresponda@metodoestrato.com</div>
@@ -486,19 +488,31 @@
 
         <div class="segmentos-grid">
           <div class="segmento-card destaque-segmento reveal">
+            <div class="segmento-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h13a3 3 0 0 1 0 6h-1"/><path d="M4 9v6a4 4 0 0 0 4 4h4a4 4 0 0 0 4-4V9"/><path d="M8 2c-.5 1 0 1.5-1 3M12 2c-.5 1 0 1.5-1 3"/></svg>
+            </div>
             <h3 class="segmento-name">Cafeterias</h3>
             <p class="segmento-desc">Do espresso ao método, cada extração com custo conhecido e margem calculada.</p>
             <span class="segmento-tag-origem mono">Onde tudo começou</span>
           </div>
           <div class="segmento-card reveal reveal-d1">
+            <div class="segmento-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 10c0-3.5 2.7-6 6-6s6 2.5 6 6"/><path d="M4 10h16l-1.2 8.4a2 2 0 0 1-2 1.6H7.2a2 2 0 0 1-2-1.6L4 10Z"/><path d="M9 14h6"/></svg>
+            </div>
             <h3 class="segmento-name">Padarias artesanais</h3>
             <p class="segmento-desc">Fermentação longa, insumo caro, margem apertada. Cada grama de farinha tem que justificar o preço.</p>
           </div>
           <div class="segmento-card reveal reveal-d2">
+            <div class="segmento-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c1.5 0 2 1.2 2 2s-.7 1.6-.7 2.4c0 .6.4 1 1 1 .8 0 1.5-.6 2.2-.6 1 0 1.5.8 1.5 1.7 0 1-.7 1.5-1 2.5H7c-.3-1-1-1.5-1-2.5 0-.9.5-1.7 1.5-1.7.7 0 1.4.6 2.2.6.6 0 1-.4 1-1C10.7 8.6 10 8.2 10 7.2c0-.9.5-1.9 2-1.9Z"/><path d="M5 12h14l-1 7a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2l-1-7Z"/></svg>
+            </div>
             <h3 class="segmento-name">Docerias &amp; confeitarias</h3>
             <p class="segmento-desc">Fichas técnicas complexas e sazonalidade forte pedem controle de custo por receita.</p>
           </div>
           <div class="segmento-card reveal reveal-d3">
+            <div class="segmento-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3v7a2 2 0 0 0 2 2v9M7 3v9M9 3v9M17 3c-1.7 0-3 1.8-3 4s1 4 1 4v11"/></svg>
+            </div>
             <h3 class="segmento-name">Bistrôs &amp; brunch</h3>
             <p class="segmento-desc">Cardápio enxuto e experiência premium exigem saber exatamente o que dá lucro.</p>
           </div>
@@ -594,7 +608,7 @@
          FAQ
     ═══════════════════════════════════════════ -->
     <section class="section section-surface" id="faq">
-      <div class="container">
+      <div class="container section-header-center">
         <h2 class="section-title reveal">Dúvidas comuns.</h2>
         <p class="section-subtitle reveal reveal-d1">Se a sua não estiver aqui, escreva para contato@metodoestrato.com.</p>
 
@@ -677,7 +691,6 @@
     ═══════════════════════════════════════════ -->
     <section class="section cta-final">
       <div class="container">
-        <div class="cta-final-ghost" aria-hidden="true">MÉTODO<br>ESTRATO</div>
         <div class="cta-final-content">
           <h2 class="reveal">Construa a base.<br>Controle o resultado.<br>Cresça com estratégia.</h2>
           <p class="cta-final-sub reveal reveal-d1">14 dias grátis. Sem cartão. Sem planilha. Sem fim de mês surpresa.</p>
@@ -694,8 +707,8 @@
     <div class="footer-inner">
       <div>
         <a href="#" class="brand" aria-label="Método Estrato — página inicial">
-          <span class="logo-mark" aria-hidden="true" style="width:28px;height:28px;font-size:12px;">ME</span>
-          <span class="brand-word" style="font-size:16px;">Método Estrato</span>
+          <span class="logo-mark logo-mark--sm" aria-hidden="true">ME</span>
+          <span class="brand-word brand-word--sm">Método Estrato</span>
         </a>
         <p class="footer-tagline">Feito no Brasil, para quem vive de balcão.</p>
       </div>
