@@ -1,0 +1,165 @@
+(function () {
+  'use strict';
+
+  var prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // ─── Scroll Reveal ───
+  (function () {
+    var reveals = document.querySelectorAll('.reveal');
+    if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+      reveals.forEach(function (el) { el.classList.add('visible'); });
+      return;
+    }
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+    reveals.forEach(function (el) { observer.observe(el); });
+  })();
+
+  // ─── Counter Animation ───
+  (function () {
+    var counters = document.querySelectorAll('.stat-number[data-count]');
+    if (!counters.length) return;
+    var animated = false;
+
+    function run() {
+      if (animated) return;
+      animated = true;
+      counters.forEach(function (counter) {
+        var target = parseInt(counter.getAttribute('data-count'), 10);
+        var suffix = counter.getAttribute('data-suffix') || '';
+        if (prefersReducedMotion) {
+          counter.textContent = target + suffix;
+          return;
+        }
+        var duration = 1400;
+        var startTime = null;
+
+        function step(ts) {
+          if (startTime === null) startTime = ts;
+          var elapsed = ts - startTime;
+          var progress = Math.min(elapsed / duration, 1);
+          var eased = 1 - Math.pow(1 - progress, 3);
+          counter.textContent = Math.round(eased * target) + suffix;
+          if (progress < 1) requestAnimationFrame(step);
+          else counter.textContent = target + suffix;
+        }
+        requestAnimationFrame(step);
+      });
+    }
+
+    if (!('IntersectionObserver' in window)) { run(); return; }
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) { run(); observer.disconnect(); }
+      });
+    }, { threshold: 0.5 });
+    observer.observe(counters[0]);
+  })();
+
+  // ─── FAQ Accordion ───
+  (function () {
+    document.querySelectorAll('.faq-question').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var item = btn.parentElement;
+        var isOpen = item.classList.contains('open');
+
+        document.querySelectorAll('.faq-item.open').forEach(function (openItem) {
+          openItem.classList.remove('open');
+          openItem.querySelector('.faq-question').setAttribute('aria-expanded', 'false');
+        });
+
+        if (!isOpen) {
+          item.classList.add('open');
+          btn.setAttribute('aria-expanded', 'true');
+        }
+      });
+    });
+  })();
+
+  // ─── Mobile nav drawer ───
+  (function () {
+    var toggle = document.getElementById('navToggle');
+    var drawer = document.getElementById('mobileDrawer');
+    if (!toggle || !drawer) return;
+
+    function close() {
+      document.body.classList.remove('nav-open');
+      toggle.setAttribute('aria-expanded', 'false');
+    }
+    function open() {
+      document.body.classList.add('nav-open');
+      toggle.setAttribute('aria-expanded', 'true');
+    }
+
+    toggle.addEventListener('click', function () {
+      if (document.body.classList.contains('nav-open')) close();
+      else open();
+    });
+    drawer.querySelectorAll('a').forEach(function (a) {
+      a.addEventListener('click', close);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') close();
+    });
+  })();
+
+  // ─── Smooth scroll for anchor links ───
+  document.querySelectorAll('a[href^="#"]').forEach(function (anchor) {
+    anchor.addEventListener('click', function (e) {
+      var href = this.getAttribute('href');
+      if (href === '#') return;
+      var target = document.querySelector(href);
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'start' });
+      }
+    });
+  });
+
+  // ─── Sticky mobile CTA (aparece após passar o hero) ───
+  (function () {
+    var sticky = document.getElementById('stickyCta');
+    var hero = document.querySelector('.hero');
+    if (!sticky || !hero || !('IntersectionObserver' in window)) return;
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        sticky.classList.toggle('visible', !entry.isIntersecting);
+      });
+    }, { threshold: 0 });
+    observer.observe(hero);
+  })();
+
+  // ─── Modals ───
+  window.abrirModal = function (id) {
+    var modal = document.getElementById(id);
+    if (!modal) return;
+    modal.classList.add('aberto');
+    document.body.style.overflow = 'hidden';
+    var closeBtn = modal.querySelector('.modal-fechar');
+    if (closeBtn) closeBtn.focus();
+  };
+  window.fecharModal = function (id) {
+    var modal = document.getElementById(id);
+    if (!modal) return;
+    modal.classList.remove('aberto');
+    document.body.style.overflow = '';
+  };
+  document.querySelectorAll('.modal-overlay').forEach(function (overlay) {
+    overlay.addEventListener('click', function (e) {
+      if (e.target === overlay) window.fecharModal(overlay.id);
+    });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') {
+      document.querySelectorAll('.modal-overlay.aberto').forEach(function (m) {
+        window.fecharModal(m.id);
+      });
+    }
+  });
+})();
