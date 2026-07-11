@@ -1,3 +1,7 @@
+import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
+
 const planos = [
   {
     name: "Plus",
@@ -76,20 +80,22 @@ export default function PlanosSection() {
     <section className="py-20 md:py-28" id="planos">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         {/* Garantia */}
-        <div className="border border-[#C16B45]/20 rounded-2xl bg-[#272A2E] p-8 mb-16 text-center reveal">
-          <ShieldIcon />
-          <h2 className="font-serif text-3xl text-[#F2F0E9] mt-4 mb-3">Comece sem risco.</h2>
-          <p className="text-[#8B8A85] text-base max-w-lg mx-auto mb-6">
-            Você só assina se enxergar valor real na operação do seu negócio. Sem burocracia para sair, sem multa, sem letra miúda.
-          </p>
-          <div className="flex flex-wrap justify-center gap-4 text-sm text-[#8B8A85]">
-            {["14 dias grátis", "Sem cartão de crédito", "Cancele quando quiser", "Pagamento seguro via Asaas"].map((p) => (
-              <span key={p} className="flex items-center gap-1.5">
-                <CheckIcon /> {p}
-              </span>
-            ))}
-          </div>
-        </div>
+        <Card className="border-[#C16B45]/20 mb-16 text-center reveal">
+          <CardContent className="p-8">
+            <ShieldIcon />
+            <h2 className="font-serif text-3xl text-[#F2F0E9] mt-4 mb-3">Comece sem risco.</h2>
+            <p className="text-[#8B8A85] text-base max-w-lg mx-auto mb-6">
+              Você só assina se enxergar valor real na operação do seu negócio. Sem burocracia para sair, sem multa, sem letra miúda.
+            </p>
+            <div className="flex flex-wrap justify-center gap-4 text-sm text-[#8B8A85]">
+              {["14 dias grátis", "Sem cartão de crédito", "Cancele quando quiser", "Pagamento seguro via Asaas"].map((p) => (
+                <span key={p} className="flex items-center gap-1.5">
+                  <CheckIcon /> {p}
+                </span>
+              ))}
+            </div>
+          </CardContent>
+        </Card>
 
         <h2 className="font-serif text-4xl md:text-5xl text-[#F2F0E9] text-center mb-3 reveal">
           Escolha sua camada de entrada.
@@ -100,43 +106,51 @@ export default function PlanosSection() {
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-8">
           {planos.map(({ name, price, desc, badge, features, destaque }, i) => (
-            <div
+            <Card
               key={name}
-              className={`relative rounded-xl border p-6 flex flex-col reveal${i > 0 ? ` reveal-d${i}` : ""} ${
+              className={cn(
+                "relative flex flex-col transition-colors reveal",
+                i > 0 && `reveal-d${i}`,
                 destaque
-                  ? "border-[#C16B45] bg-[#272A2E]"
-                  : "border-[#2E3237] bg-[#272A2E] hover:border-[#C16B45]/30"
-              } transition-colors`}
+                  ? "border-[#C16B45] shadow-[0_0_0_1px_#C16B45,0_8px_32px_#C16B4520]"
+                  : "hover:border-[#C16B45]/30"
+              )}
             >
               {badge && (
-                <span className="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-[#C16B45] text-white font-mono text-[10px] tracking-widest uppercase">
+                <span className="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-[#C16B45] text-white font-mono text-[10px] tracking-widest uppercase whitespace-nowrap">
                   {badge}
                 </span>
               )}
-              <h3 className="text-[#F2F0E9] font-semibold text-lg mb-1">{name}</h3>
-              <div className="font-mono text-[#F2F0E9] text-3xl font-bold mb-1">
-                R$ <span>{price}</span>
-                <span className="text-[#8B8A85] text-sm font-normal">/mês</span>
-              </div>
-              <p className="text-[#8B8A85] text-sm mb-5">{desc}</p>
-              <ul className="space-y-2 flex-1 mb-6">
-                {features.map((f) => (
-                  <li key={f} className="flex items-start gap-2 text-[#8B8A85] text-sm">
-                    <CheckIcon /> {f}
-                  </li>
-                ))}
-              </ul>
-              <a
-                href="https://metodoestrato.com/criar-conta"
-                className={`w-full text-center py-2.5 rounded font-medium text-sm transition-colors ${
-                  destaque
-                    ? "bg-[#C16B45] hover:bg-[#A85A37] text-white"
-                    : "border border-[#C16B45] text-[#C16B45] hover:bg-[#C16B45] hover:text-white"
-                }`}
-              >
-                Começar grátis →
-              </a>
-            </div>
+
+              <CardHeader>
+                <CardTitle className="text-lg">{name}</CardTitle>
+                <div className="font-mono text-[#F2F0E9] text-3xl font-bold leading-none">
+                  R$ <span>{price}</span>
+                  <span className="text-[#8B8A85] text-sm font-normal">/mês</span>
+                </div>
+                <CardDescription>{desc}</CardDescription>
+              </CardHeader>
+
+              <CardContent className="flex-1">
+                <ul className="space-y-2">
+                  {features.map((f) => (
+                    <li key={f} className="flex items-start gap-2 text-[#8B8A85] text-sm">
+                      <CheckIcon /> {f}
+                    </li>
+                  ))}
+                </ul>
+              </CardContent>
+
+              <CardFooter>
+                <Button
+                  asChild
+                  variant={destaque ? "default" : "outline"}
+                  className="w-full"
+                >
+                  <a href="https://metodoestrato.com/criar-conta">Começar grátis →</a>
+                </Button>
+              </CardFooter>
+            </Card>
           ))}
         </div>
 
