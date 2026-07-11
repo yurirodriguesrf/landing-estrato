@@ -1,0 +1,43 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-estrato-black text-estrato-cream font-sans;
+  }
+
+  ::selection {
+    @apply bg-estrato-terracota/30 text-estrato-cream;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-estrato-terracota;
+  }
+}
+
+@layer utilities {
+  .italic-terracota {
+    @apply italic text-estrato-terracota;
+    font-family: 'DM Serif Display', serif;
+  }
+
+  /* FAQ accordion */
+  .faq-answer {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.3s ease;
+  }
+  .faq-answer.open {
+    grid-template-rows: 1fr;
+  }
+  .faq-answer > div {
+    overflow: hidden;
+  }
+}
