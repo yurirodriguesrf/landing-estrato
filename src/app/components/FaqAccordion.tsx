@@ -1,14 +1,13 @@
 "use client";
 
-import { useState, useRef, useEffect } from "react";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
 
-interface FaqItem {
-  id: string;
-  question: string;
-  answer: string;
-}
-
-const FAQS: FaqItem[] = [
+const FAQS = [
   {
     id: "1",
     question: "Preciso ter experiência em gestão financeira para usar?",
@@ -53,75 +52,22 @@ const FAQS: FaqItem[] = [
   },
 ];
 
-function AccordionItem({ item }: { item: FaqItem }) {
-  const [open, setOpen] = useState(false);
-  const answerRef = useRef<HTMLDivElement>(null);
-  const innerRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const answer = answerRef.current;
-    const inner = innerRef.current;
-    if (!answer || !inner) return;
-    if (open) {
-      answer.style.height = inner.scrollHeight + "px";
-      const onEnd = (e: TransitionEvent) => {
-        if (e.propertyName !== "height") return;
-        answer.style.height = "auto";
-        answer.removeEventListener("transitionend", onEnd);
-      };
-      answer.addEventListener("transitionend", onEnd);
-    } else {
-      answer.style.height = answer.scrollHeight + "px";
-      requestAnimationFrame(() => {
-        answer.style.height = "0";
-      });
-    }
-  }, [open]);
-
-  return (
-    <div className="border-b border-[#2E3237]">
-      <button
-        className="w-full flex items-center justify-between py-5 text-left gap-4 cursor-pointer"
-        aria-expanded={open}
-        onClick={() => setOpen(!open)}
-      >
-        <span
-          className="text-[#F2F0E9] font-medium text-base"
-          style={{ fontFamily: "var(--font-sans)" }}
-        >
-          {item.question}
-        </span>
-        <span
-          className={`text-[#C16B45] text-xl font-light transition-transform duration-300 flex-shrink-0 ${open ? "rotate-45" : ""}`}
-          aria-hidden="true"
-        >
-          +
-        </span>
-      </button>
-      <div
-        ref={answerRef}
-        className="overflow-hidden transition-[height] duration-300"
-        style={{ height: 0 }}
-      >
-        <div ref={innerRef} className="pb-5">
-          <p
-            className="text-[#F2F0E9]/70 text-sm leading-relaxed"
-            style={{ fontFamily: "var(--font-sans)" }}
-          >
-            {item.answer}
-          </p>
-        </div>
-      </div>
-    </div>
-  );
-}
-
 export default function FaqAccordion() {
   return (
-    <div className="max-w-2xl mx-auto">
-      {FAQS.map((item) => (
-        <AccordionItem key={item.id} item={item} />
+    <Accordion type="single" collapsible className="max-w-2xl mx-auto w-full">
+      {FAQS.map(({ id, question, answer }) => (
+        <AccordionItem key={id} value={id}>
+          <AccordionTrigger
+            className="text-base"
+            style={{ fontFamily: "var(--font-sans)" }}
+          >
+            {question}
+          </AccordionTrigger>
+          <AccordionContent style={{ fontFamily: "var(--font-sans)" }}>
+            {answer}
+          </AccordionContent>
+        </AccordionItem>
       ))}
-    </div>
+    </Accordion>
   );
 }

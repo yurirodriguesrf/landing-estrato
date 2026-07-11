@@ -1,5 +1,21 @@
 @import "tailwindcss";
 
+@keyframes accordion-down {
+  from { height: 0; }
+  to { height: var(--radix-accordion-content-height); }
+}
+@keyframes accordion-up {
+  from { height: var(--radix-accordion-content-height); }
+  to { height: 0; }
+}
+
+@utility animate-accordion-down {
+  animation: accordion-down 0.25s ease-out;
+}
+@utility animate-accordion-up {
+  animation: accordion-up 0.25s ease-out;
+}
+
 @theme inline {
   /* Brand Colors */
   --color-estrato-black: #1F2124;

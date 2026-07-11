@@ -3,6 +3,8 @@ import StatsCounter from "./components/StatsCounter";
 import FaqAccordion from "./components/FaqAccordion";
 import StickyCtaMobile from "./components/StickyCtaMobile";
 import FooterWithModals from "./components/FooterWithModals";
+import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
 
 // ─── Shared helpers ───────────────────────────────────────────────────────────
 
@@ -84,20 +86,16 @@ function Hero() {
             </p>
 
             <div className="flex flex-wrap gap-3 mb-6">
-              <a
-                href="https://metodoestrato.com/criar-conta"
-                className="bg-[#C16B45] hover:bg-[#A85A38] text-white font-semibold px-7 py-3.5 rounded text-base transition-colors no-underline"
-                style={{ fontFamily: "var(--font-sans)" }}
-              >
-                Começar 14 dias grátis →
-              </a>
-              <a
-                href="#como-funciona"
-                className="border border-[#2E3237] text-[#F2F0E9]/70 hover:text-[#F2F0E9] hover:border-[#F2F0E9]/30 font-medium px-7 py-3.5 rounded text-base transition-colors no-underline"
-                style={{ fontFamily: "var(--font-sans)" }}
-              >
-                Ver como funciona
-              </a>
+              <Button size="lg" asChild>
+                <a href="https://metodoestrato.com/criar-conta" style={{ fontFamily: "var(--font-sans)" }}>
+                  Começar 14 dias grátis →
+                </a>
+              </Button>
+              <Button size="lg" variant="ghost" asChild>
+                <a href="#como-funciona" style={{ fontFamily: "var(--font-sans)" }}>
+                  Ver como funciona
+                </a>
+              </Button>
             </div>
 
             <div className="flex flex-wrap gap-4">
@@ -114,144 +112,168 @@ function Hero() {
             </div>
           </div>
 
-          {/* Right — Dashboard Mockup (proporção 4:3) */}
-          <div className="w-full">
-            <div
-              className="relative bg-[#272A2E] border border-[#2E3237] rounded-xl overflow-hidden shadow-2xl"
-              style={{ aspectRatio: "4/3" }}
-              role="img"
-              aria-label="Ilustração do painel do Método Estrato mostrando faturamento, CMV, ticket médio e um insight da Estela"
-            >
-              {/* Title bar */}
-              <div className="flex items-center gap-1.5 px-4 py-3 border-b border-[#2E3237]" aria-hidden="true">
-                <span className="w-3 h-3 rounded-full bg-[#FF5F57]" />
-                <span className="w-3 h-3 rounded-full bg-[#FEBC2E]" />
-                <span className="w-3 h-3 rounded-full bg-[#28C840]" />
-              </div>
+          {/* Right — Bento Box Dashboard (proporção 4:3) */}
+          <div
+            className="w-full"
+            role="img"
+            aria-label="Ilustração do painel do Método Estrato mostrando faturamento, CMV, ticket médio e um insight da Estela"
+          >
+            {/* Outer wrapper mantém proporção 4:3 */}
+            <div className="relative" style={{ aspectRatio: "4/3" }}>
+              {/* Glow ambiental */}
+              <div
+                className="absolute inset-0 rounded-2xl"
+                style={{
+                  background:
+                    "radial-gradient(ellipse 60% 50% at 50% 50%, rgba(193,107,69,0.12) 0%, transparent 70%)",
+                }}
+                aria-hidden="true"
+              />
 
-              <div className="p-5 flex flex-col gap-4 h-full">
-                <div>
-                  <div
-                    className="text-[#C16B45] text-[10px] font-semibold tracking-widest uppercase mb-0.5"
-                    style={{ fontFamily: "var(--font-mono)" }}
-                  >
-                    CAMADA 03 · RESULTADO
-                  </div>
-                  <div
-                    className="text-[#F2F0E9] font-semibold text-sm"
-                    style={{ fontFamily: "var(--font-sans)" }}
-                  >
-                    Dashboard — junho de 2026
-                  </div>
-                </div>
+              {/* Bento grid — 3 colunas × 2 linhas */}
+              <div className="relative h-full grid grid-cols-3 grid-rows-2 gap-2.5 p-1">
 
-                {/* KPI Grid */}
-                <div className="grid grid-cols-2 gap-3">
-                  {[
-                    { label: "Faturamento", value: "R$ 32.480", sub: "↑ 8% da meta", color: "text-[#4CAF80]" },
-                    { label: "CMV Médio", value: "29,4%", sub: "↓ abaixo da meta", color: "text-[#4CAF80]" },
-                    { label: "Ticket Médio", value: "R$ 26,90", sub: "↑ vs mês anterior", color: "text-[#C16B45]" },
-                    { label: "Margem Op.", value: "18,2%", sub: "meta: 15,0% ✓", color: "text-[#4CAF80]" },
-                  ].map(({ label, value, sub, color }) => (
-                    <div key={label} className="bg-[#1F2124] rounded-lg p-3">
-                      <div
-                        className="text-[#F2F0E9]/50 text-xs mb-1"
-                        style={{ fontFamily: "var(--font-sans)" }}
-                      >
-                        {label}
-                      </div>
-                      <div
-                        className="text-[#F2F0E9] font-semibold text-base tabular-nums"
-                        style={{ fontFamily: "var(--font-mono)" }}
-                      >
-                        {value}
-                      </div>
-                      <div
-                        className={`text-xs mt-0.5 ${color}`}
-                        style={{ fontFamily: "var(--font-mono)" }}
-                      >
-                        {sub}
-                      </div>
+                {/* Tile 1 — KPI Faturamento (col 1-2, row 1) */}
+                <Card className="col-span-2 row-span-1 bg-[#1F2124]/80 backdrop-blur-md border-[#2E3237]/60 flex flex-col justify-between p-4">
+                  <div>
+                    <div
+                      className="text-[#C16B45] text-[9px] font-semibold tracking-widest uppercase mb-2"
+                      style={{ fontFamily: "var(--font-mono)" }}
+                    >
+                      CAMADA 03 · RESULTADO
                     </div>
-                  ))}
-                </div>
-
-                {/* Mini chart */}
-                <div className="bg-[#1F2124] rounded-lg p-3 flex-1 min-h-0">
-                  <svg
-                    viewBox="0 0 480 80"
-                    fill="none"
-                    xmlns="http://www.w3.org/2000/svg"
-                    aria-hidden="true"
-                    className="w-full h-full"
-                  >
+                    <div
+                      className="text-[#F2F0E9]/50 text-xs mb-0.5"
+                      style={{ fontFamily: "var(--font-sans)" }}
+                    >
+                      Faturamento — jun/2026
+                    </div>
+                    <div
+                      className="text-[#F2F0E9] text-2xl font-bold tabular-nums"
+                      style={{ fontFamily: "var(--font-mono)" }}
+                    >
+                      R$ 32.480
+                    </div>
+                  </div>
+                  {/* Sparkline */}
+                  <svg viewBox="0 0 240 40" fill="none" aria-hidden="true" className="w-full mt-2">
                     <defs>
-                      <linearGradient id="chartGrad" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stopColor="#C16B45" stopOpacity="0.32" />
+                      <linearGradient id="bGrad" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stopColor="#C16B45" stopOpacity="0.28" />
                         <stop offset="100%" stopColor="#C16B45" stopOpacity="0" />
                       </linearGradient>
                     </defs>
-                    <path
-                      d="M0 70 Q 40 58, 80 50 T 160 36 T 240 42 T 320 24 T 400 16 T 480 12 L 480 80 L 0 80 Z"
-                      fill="url(#chartGrad)"
-                    />
-                    <path
-                      d="M0 70 Q 40 58, 80 50 T 160 36 T 240 42 T 320 24 T 400 16 T 480 12"
-                      stroke="#C16B45"
-                      strokeWidth="2"
-                      fill="none"
-                      strokeLinecap="round"
-                    />
-                    <circle cx="480" cy="12" r="4" fill="#C16B45" />
+                    <path d="M0 38 Q30 30,60 26 T120 18 T180 10 T240 6 L240 40 L0 40Z" fill="url(#bGrad)" />
+                    <path d="M0 38 Q30 30,60 26 T120 18 T180 10 T240 6" stroke="#C16B45" strokeWidth="1.5" fill="none" strokeLinecap="round" />
+                    <circle cx="240" cy="6" r="3" fill="#C16B45" />
                   </svg>
-                </div>
+                  <div
+                    className="text-[#4CAF80] text-[10px] font-semibold mt-1"
+                    style={{ fontFamily: "var(--font-mono)" }}
+                  >
+                    ↑ 8% da meta
+                  </div>
+                </Card>
 
-                {/* Bottom cards */}
-                <div className="grid grid-cols-2 gap-3">
-                  <div className="bg-[#1F2124] rounded-lg p-3">
-                    <div
-                      className="text-[#F2F0E9]/50 text-[10px] mb-1 uppercase tracking-wide"
-                      style={{ fontFamily: "var(--font-mono)" }}
-                    >
-                      Eng. de cardápio
-                    </div>
-                    <div
-                      className="text-[#F2F0E9] text-sm font-medium"
-                      style={{ fontFamily: "var(--font-sans)" }}
-                    >
-                      Cappuccino
-                    </div>
+                {/* Tile 2 — CMV (col 3, row 1) */}
+                <Card className="col-span-1 row-span-1 bg-[#272A2E]/70 backdrop-blur-md border-[#2E3237]/60 flex flex-col justify-center p-4">
+                  <div
+                    className="text-[#F2F0E9]/50 text-[9px] uppercase tracking-wider mb-2"
+                    style={{ fontFamily: "var(--font-mono)" }}
+                  >
+                    CMV Médio
+                  </div>
+                  <div
+                    className="text-[#F2F0E9] text-xl font-bold tabular-nums"
+                    style={{ fontFamily: "var(--font-mono)" }}
+                  >
+                    29,4%
+                  </div>
+                  <div
+                    className="text-[#4CAF80] text-[9px] font-semibold mt-1"
+                    style={{ fontFamily: "var(--font-mono)" }}
+                  >
+                    ↓ meta &lt; 31%
+                  </div>
+                </Card>
+
+                {/* Tile 3 — Ticket Médio (col 1, row 2) */}
+                <Card className="col-span-1 row-span-1 bg-[#272A2E]/70 backdrop-blur-md border-[#C16B45]/20 flex flex-col justify-center p-4">
+                  <div
+                    className="text-[#F2F0E9]/50 text-[9px] uppercase tracking-wider mb-2"
+                    style={{ fontFamily: "var(--font-mono)" }}
+                  >
+                    Ticket Médio
+                  </div>
+                  <div
+                    className="text-[#F2F0E9] text-xl font-bold tabular-nums"
+                    style={{ fontFamily: "var(--font-mono)" }}
+                  >
+                    R$ 26,90
+                  </div>
+                  <div
+                    className="text-[#C16B45] text-[9px] font-semibold mt-1"
+                    style={{ fontFamily: "var(--font-mono)" }}
+                  >
+                    ↑ vs mês anterior
+                  </div>
+                </Card>
+
+                {/* Tile 4 — Estela insight (col 2-3, row 2) */}
+                <Card className="col-span-2 row-span-1 bg-[#1F2124]/80 backdrop-blur-md border-[#2E3237]/60 flex flex-col justify-between p-4">
+                  <div className="flex items-center gap-2 mb-2">
                     <span
-                      className="text-[10px] text-[#C16B45] font-semibold"
+                      className="text-[9px] bg-[#C16B45] text-white px-1.5 py-0.5 rounded font-semibold flex-shrink-0"
+                      style={{ fontFamily: "var(--font-mono)" }}
+                      aria-hidden="true"
+                    >
+                      Estela
+                    </span>
+                    <span
+                      className="text-[#F2F0E9]/40 text-[9px]"
                       style={{ fontFamily: "var(--font-mono)" }}
                     >
-                      ★ Estrela
+                      IA · insight semanal
                     </span>
                   </div>
-                  <div className="bg-[#1F2124] rounded-lg p-3">
-                    <div
-                      className="text-[#F2F0E9]/50 text-[10px] mb-1.5 uppercase tracking-wide"
-                      style={{ fontFamily: "var(--font-mono)" }}
-                    >
-                      Estela IA
-                    </div>
-                    <div className="flex gap-2 items-start">
-                      <span
-                        className="text-[9px] bg-[#C16B45] text-white px-1.5 py-0.5 rounded flex-shrink-0 font-semibold"
+                  <p
+                    className="text-[#F2F0E9]/70 text-[10px] leading-relaxed flex-1"
+                    style={{ fontFamily: "var(--font-sans)" }}
+                  >
+                    CMV do espresso subiu 4% no período. Revise o fornecedor de grãos antes do pedido desta semana.
+                  </p>
+                  <div className="flex items-center justify-between mt-2">
+                    <div>
+                      <div
+                        className="text-[#F2F0E9]/40 text-[9px] uppercase tracking-wider"
                         style={{ fontFamily: "var(--font-mono)" }}
-                        aria-hidden="true"
                       >
-                        Estela
-                      </span>
-                      <p
-                        className="text-[#F2F0E9]/70 text-[10px] leading-relaxed"
-                        style={{ fontFamily: "var(--font-sans)" }}
+                        ★ Eng. de cardápio
+                      </div>
+                      <div
+                        className="text-[#C16B45] text-[10px] font-semibold"
+                        style={{ fontFamily: "var(--font-mono)" }}
                       >
-                        CMV do espresso subiu 4% no período. Revise o fornecedor de grãos.
-                      </p>
+                        Cappuccino — Estrela
+                      </div>
+                    </div>
+                    <div className="text-right">
+                      <div
+                        className="text-[#F2F0E9]/40 text-[9px]"
+                        style={{ fontFamily: "var(--font-mono)" }}
+                      >
+                        Margem Op.
+                      </div>
+                      <div
+                        className="text-[#4CAF80] text-sm font-bold"
+                        style={{ fontFamily: "var(--font-mono)" }}
+                      >
+                        18,2%
+                      </div>
                     </div>
                   </div>
-                </div>
+                </Card>
+
               </div>
             </div>
           </div>
@@ -860,26 +882,31 @@ function Planos() {
     <section className="py-20 md:py-28" id="planos">
       <div className="max-w-6xl mx-auto px-6">
         {/* Garantia */}
-        <div className="bg-[#272A2E] border border-[#2E3237] rounded-xl p-8 mb-16 text-center max-w-2xl mx-auto">
-          <div className="w-12 h-12 rounded-full border-2 border-[#C16B45] flex items-center justify-center mx-auto mb-4 text-[#C16B45]" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-              <path d="M12 2l8 3v6c0 5-3.4 8.4-8 11-4.6-2.6-8-6-8-11V5l8-3z" />
-              <path d="M9 12l2 2 4-4" />
-            </svg>
-          </div>
-          <h2
-            className="text-[#F2F0E9] text-2xl mb-3"
-            style={{ fontFamily: "var(--font-serif)" }}
-          >
-            Comece sem risco.
-          </h2>
-          <p
-            className="text-[#F2F0E9]/60 text-sm leading-relaxed mb-5"
-            style={{ fontFamily: "var(--font-sans)" }}
-          >
-            Você só assina se enxergar valor real na operação do seu negócio. Sem burocracia para sair, sem multa, sem letra miúda.
-          </p>
-          <div className="flex flex-wrap justify-center gap-4">
+        <Card className="mb-16 max-w-2xl mx-auto text-center">
+          <CardHeader className="items-center pb-2">
+            <div
+              className="w-12 h-12 rounded-full border-2 border-[#C16B45] flex items-center justify-center mb-2 text-[#C16B45]"
+              aria-hidden="true"
+            >
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <path d="M12 2l8 3v6c0 5-3.4 8.4-8 11-4.6-2.6-8-6-8-11V5l8-3z" />
+                <path d="M9 12l2 2 4-4" />
+              </svg>
+            </div>
+            <CardTitle
+              className="text-2xl"
+              style={{ fontFamily: "var(--font-serif)", fontWeight: 400 }}
+            >
+              Comece sem risco.
+            </CardTitle>
+            <CardDescription
+              className="text-sm leading-relaxed max-w-sm"
+              style={{ fontFamily: "var(--font-sans)" }}
+            >
+              Você só assina se enxergar valor real na operação do seu negócio. Sem burocracia para sair, sem multa, sem letra miúda.
+            </CardDescription>
+          </CardHeader>
+          <CardContent className="flex flex-wrap justify-center gap-4 pt-2">
             {["14 dias grátis", "Sem cartão de crédito", "Cancele quando quiser", "Pagamento seguro via Asaas"].map((item) => (
               <span
                 key={item}
@@ -890,8 +917,8 @@ function Planos() {
                 {item}
               </span>
             ))}
-          </div>
-        </div>
+          </CardContent>
+        </Card>
 
         <h2
           className="text-[#F2F0E9] text-3xl md:text-4xl text-center mb-3"
@@ -908,12 +935,10 @@ function Planos() {
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {planos.map(({ name, price, desc, features, badge, destaque }) => (
-            <div
+            <Card
               key={name}
-              className={`rounded-xl p-6 border flex flex-col relative ${
-                destaque
-                  ? "border-[#C16B45] bg-[#272A2E]"
-                  : "border-[#2E3237] bg-[#272A2E]"
+              className={`flex flex-col relative ${
+                destaque ? "border-[#C16B45]" : ""
               }`}
             >
               {badge && (
@@ -924,48 +949,52 @@ function Planos() {
                   {badge}
                 </span>
               )}
-              <h3
-                className="text-[#F2F0E9] font-semibold text-lg mb-2"
-                style={{ fontFamily: "var(--font-sans)" }}
-              >
-                {name}
-              </h3>
-              <div
-                className="text-[#F2F0E9] text-2xl font-bold mb-1 tabular-nums"
-                style={{ fontFamily: "var(--font-mono)" }}
-              >
-                R$ <span className="text-3xl">{price}</span>/mês
-              </div>
-              <p
-                className="text-[#F2F0E9]/50 text-xs mb-5"
-                style={{ fontFamily: "var(--font-sans)" }}
-              >
-                {desc}
-              </p>
-              <ul className="flex flex-col gap-2.5 mb-6 flex-1">
-                {features.map((f) => (
-                  <li
-                    key={f}
-                    className="flex items-start gap-2 text-[#F2F0E9]/70 text-sm"
+              <CardHeader className="pb-3">
+                <CardTitle
+                  className="text-lg"
+                  style={{ fontFamily: "var(--font-sans)" }}
+                >
+                  {name}
+                </CardTitle>
+                <div
+                  className="text-[#F2F0E9] text-2xl font-bold tabular-nums"
+                  style={{ fontFamily: "var(--font-mono)" }}
+                >
+                  R$ <span className="text-3xl">{price}</span>/mês
+                </div>
+                <CardDescription style={{ fontFamily: "var(--font-sans)" }}>
+                  {desc}
+                </CardDescription>
+              </CardHeader>
+              <CardContent className="flex-1">
+                <ul className="flex flex-col gap-2.5">
+                  {features.map((f) => (
+                    <li
+                      key={f}
+                      className="flex items-start gap-2 text-[#F2F0E9]/70 text-sm"
+                      style={{ fontFamily: "var(--font-sans)" }}
+                    >
+                      <CheckIcon className="text-[#C16B45] mt-0.5" />
+                      {f}
+                    </li>
+                  ))}
+                </ul>
+              </CardContent>
+              <CardFooter>
+                <Button
+                  variant={destaque ? "default" : "outline"}
+                  className="w-full"
+                  asChild
+                >
+                  <a
+                    href="https://metodoestrato.com/criar-conta"
                     style={{ fontFamily: "var(--font-sans)" }}
                   >
-                    <CheckIcon className="text-[#C16B45] mt-0.5" />
-                    {f}
-                  </li>
-                ))}
-              </ul>
-              <a
-                href="https://metodoestrato.com/criar-conta"
-                className={`block text-center font-semibold text-sm px-4 py-3 rounded transition-colors no-underline mt-auto ${
-                  destaque
-                    ? "bg-[#C16B45] hover:bg-[#A85A38] text-white"
-                    : "border border-[#C16B45] text-[#C16B45] hover:bg-[#C16B45] hover:text-white"
-                }`}
-                style={{ fontFamily: "var(--font-sans)" }}
-              >
-                Começar grátis →
-              </a>
-            </div>
+                    Começar grátis →
+                  </a>
+                </Button>
+              </CardFooter>
+            </Card>
           ))}
         </div>
 
