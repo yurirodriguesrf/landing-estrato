@@ -120,7 +120,7 @@ function ComoFunciona() {
     { num: "1", title: "Crie sua conta", desc: "14 dias grátis, sem cartão. O guia de início te acompanha etapa por etapa." },
     { num: "2", title: "Cadastre produtos e custos", desc: "Fichas técnicas com insumos reais. O sistema calcula o CMV de cada item." },
     { num: "3", title: "Feche o dia em 3 minutos", desc: "Faturamento, formas de pagamento e pronto. O hábito que alimenta tudo." },
-    { num: "4", title: "Receba a análise da Estela", desc: "Insight semanal no e-mail, laudo completo todo mês. Sem precisar ir buscar." },
+    { num: "4", title: "Receba a análise da Estela", desc: "Insight semanal no e-mail. Laudo completo todo mês, gerado automaticamente a partir dos seus dados — disponível após 7 dias de fechamentos." },
   ];
 
   return (
@@ -224,7 +224,7 @@ function EstelaSection() {
               className="text-[#F2F0E9]/70 text-base leading-relaxed"
               style={{ fontFamily: "var(--font-sans)" }}
             >
-              Toda semana, um insight direto no seu e-mail. Todo mês, um laudo completo com diagnóstico e recomendações. Sem precisar ir buscar — o dado vem até você.
+              Toda semana, um insight direto no seu e-mail. Todo mês, um laudo completo com diagnóstico e recomendações — gerado a partir dos seus fechamentos reais, disponível a partir de 7 dias de dados. Sem precisar ir buscar — o dado vem até você.
             </p>
           </div>
 
@@ -653,7 +653,7 @@ function Planos() {
           className="text-center text-[#F2F0E9]/40 text-xs mt-8"
           style={{ fontFamily: "var(--font-sans)" }}
         >
-          14 dias de avaliação gratuita · Sem cartão de crédito · Cancele quando quiser
+          14 dias de avaliação gratuita · Sem cartão de crédito · Cancele quando quiser · Trial inclui até 30 produtos
         </p>
       </div>
     </section>
