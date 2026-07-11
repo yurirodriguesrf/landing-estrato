@@ -65,20 +65,38 @@
 
   // ─── FAQ Accordion ───
   (function () {
+    function closeAnswer(item) {
+      var answer = item.querySelector('.faq-answer');
+      answer.style.height = answer.scrollHeight + 'px';
+      requestAnimationFrame(function () {
+        answer.style.height = '0';
+      });
+      item.classList.remove('open');
+      item.querySelector('.faq-question').setAttribute('aria-expanded', 'false');
+    }
+
+    function openAnswer(item) {
+      var answer = item.querySelector('.faq-answer');
+      var inner = answer.querySelector('.faq-answer-inner');
+      answer.style.height = inner.scrollHeight + 'px';
+      answer.addEventListener('transitionend', function onEnd() {
+        answer.style.height = '';
+        answer.removeEventListener('transitionend', onEnd);
+      });
+      item.classList.add('open');
+      item.querySelector('.faq-question').setAttribute('aria-expanded', 'true');
+    }
+
     document.querySelectorAll('.faq-question').forEach(function (btn) {
       btn.addEventListener('click', function () {
         var item = btn.parentElement;
         var isOpen = item.classList.contains('open');
 
         document.querySelectorAll('.faq-item.open').forEach(function (openItem) {
-          openItem.classList.remove('open');
-          openItem.querySelector('.faq-question').setAttribute('aria-expanded', 'false');
+          closeAnswer(openItem);
         });
 
-        if (!isOpen) {
-          item.classList.add('open');
-          btn.setAttribute('aria-expanded', 'true');
-        }
+        if (!isOpen) openAnswer(item);
       });
     });
   })();

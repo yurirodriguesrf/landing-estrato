@@ -875,18 +875,12 @@ ul { list-style: none; }
 }
 .faq-icon { font-size: 20px; color: var(--primary); flex: none; transition: transform 0.3s var(--ease); font-weight: 400; }
 .faq-item.open .faq-icon { transform: rotate(45deg); }
-/* Técnica de grid-template-rows: anima para qualquer altura de conteúdo,
-   sem valor "chute" fixo — corrige abertura que parecia não animar. */
 .faq-answer {
-  display: grid;
-  grid-template-rows: 0fr;
+  height: 0;
   overflow: hidden;
-  transition: grid-template-rows 0.35s var(--ease);
+  transition: height 0.35s var(--ease);
 }
-.faq-item.open .faq-answer { grid-template-rows: 1fr; }
 .faq-answer-inner {
-  overflow: hidden;
-  min-height: 0;
   padding: 0 4px 22px;
   font-size: 14.5px;
   color: var(--text-soft);
