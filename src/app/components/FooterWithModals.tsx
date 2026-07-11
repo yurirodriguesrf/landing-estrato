@@ -15,15 +15,15 @@ export default function FooterWithModals() {
           <div>
             <div className="flex items-center gap-2.5 mb-2">
               <span
-                className="w-7 h-7 rounded bg-[#C16B45] flex items-center justify-center text-white text-[10px] font-bold"
-                style={{ fontFamily: "var(--font-mono)" }}
+                className="w-[26px] h-[26px] min-w-[26px] rounded-full bg-[#C16B45] flex items-center justify-center text-[#F2F0E9] text-[11.5px]"
+                style={{ fontFamily: "var(--font-serif)", paddingTop: "0.1em" }}
                 aria-hidden="true"
               >
                 ME
               </span>
               <span
-                className="text-[#F2F0E9] font-semibold text-sm"
-                style={{ fontFamily: "var(--font-sans)" }}
+                className="text-[#F2F0E9] text-[16px] tracking-[0.01em]"
+                style={{ fontFamily: "var(--font-serif)" }}
               >
                 Método Estrato
               </span>
@@ -32,7 +32,7 @@ export default function FooterWithModals() {
               className="text-[#F2F0E9]/40 text-xs"
               style={{ fontFamily: "var(--font-sans)" }}
             >
-              Feito no Brasil, para quem vive de balcão.
+              Sistema de Gestão Inteligente para Cafeterias.
             </p>
           </div>
 
