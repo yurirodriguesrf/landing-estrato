@@ -172,7 +172,7 @@ export default function HeroSection() {
                     <circle cx="240" cy="6" r="3" fill="#C16B45" />
                   </svg>
                   <div
-                    className="text-[#4CAF80] text-[10px] font-semibold mt-1"
+                    className="text-[#6B9C7A] text-[10px] font-semibold mt-1"
                     style={{ fontFamily: "var(--font-mono)" }}
                   >
                     ↑ 8% da meta
@@ -227,9 +227,14 @@ export default function HeroSection() {
                 <Card className="col-span-2 row-span-1 bg-[#1F2124]/80 backdrop-blur-md border-[#2E3237]/60 flex flex-col justify-between p-4">
                   <div className="flex items-center gap-2 mb-2">
                     <span
-                      className="text-[9px] bg-[#C16B45] text-white px-1.5 py-0.5 rounded font-semibold flex-shrink-0"
-                      style={{ fontFamily: "var(--font-mono)" }}
+                      style={{ width:18, height:18, borderRadius:'50%', background:'#C16B45', display:'flex', alignItems:'center', justifyContent:'center', flexShrink:0, fontFamily:"'DM Serif Display', serif", fontSize:7, color:'#F2F0E9' }}
                       aria-hidden="true"
+                    >
+                      E
+                    </span>
+                    <span
+                      className="text-[#C16B45] text-[9px] font-semibold tracking-widest uppercase"
+                      style={{ fontFamily: "var(--font-mono)" }}
                     >
                       Estela
                     </span>
@@ -237,7 +242,7 @@ export default function HeroSection() {
                       className="text-[#F2F0E9]/40 text-[9px]"
                       style={{ fontFamily: "var(--font-mono)" }}
                     >
-                      IA · insight semanal
+                      · insight semanal
                     </span>
                   </div>
                   <p
