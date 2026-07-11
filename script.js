@@ -79,8 +79,9 @@
       var answer = item.querySelector('.faq-answer');
       var inner = answer.querySelector('.faq-answer-inner');
       answer.style.height = inner.scrollHeight + 'px';
-      answer.addEventListener('transitionend', function onEnd() {
-        answer.style.height = '';
+      answer.addEventListener('transitionend', function onEnd(e) {
+        if (e.propertyName !== 'height') return;
+        answer.style.height = 'auto';
         answer.removeEventListener('transitionend', onEnd);
       });
       item.classList.add('open');
