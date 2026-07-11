@@ -196,8 +196,8 @@ function EstelaSection() {
           <div>
             <div className="flex items-center gap-3 mb-6">
               <span
-                className="bg-[#C16B45] text-white text-xs font-semibold px-2 py-1 rounded"
-                style={{ fontFamily: "var(--font-mono)" }}
+                className="w-10 h-10 min-w-[40px] rounded-full bg-[#C16B45] flex items-center justify-center text-[#F2F0E9] text-[8.5px] tracking-[-0.02em] flex-shrink-0"
+                style={{ fontFamily: "var(--font-serif)", paddingTop: "0.1em" }}
                 aria-hidden="true"
               >
                 Estela
@@ -240,8 +240,8 @@ function EstelaSection() {
               <div className="flex items-center justify-between px-5 py-4 border-b border-[#2E3237]">
                 <div className="flex items-center gap-3">
                   <span
-                    className="bg-[#C16B45] text-white text-[10px] font-bold px-2 py-1 rounded flex-shrink-0"
-                    style={{ fontFamily: "var(--font-mono)" }}
+                    className="w-[26px] h-[26px] min-w-[26px] rounded-full bg-[#C16B45] flex items-center justify-center text-[#F2F0E9] text-[6px] tracking-[-0.02em] flex-shrink-0"
+                    style={{ fontFamily: "var(--font-serif)", paddingTop: "0.1em" }}
                     aria-hidden="true"
                   >
                     Estela
@@ -727,7 +727,7 @@ function WhatsAppFloat() {
   return (
     <a
       href="https://wa.me/5521920235398?text=Ol%C3%A1%21%20Tenho%20interesse%20no%20M%C3%A9todo%20Estrato."
-      className="fixed bottom-20 md:bottom-6 right-5 z-[70] flex items-center gap-2 bg-[#25D366] hover:bg-[#1DA850] text-white text-sm font-semibold px-4 py-3 rounded-full shadow-lg transition-colors no-underline"
+      className="fixed bottom-20 md:bottom-6 right-5 z-[70] flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#1DA850] text-white text-sm font-semibold w-12 h-12 sm:w-auto sm:h-auto sm:px-4 sm:py-3 rounded-full shadow-lg transition-colors no-underline"
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Falar com a equipe pelo WhatsApp"

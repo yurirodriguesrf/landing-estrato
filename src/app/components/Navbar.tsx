@@ -48,15 +48,15 @@ export default function Navbar() {
             aria-label="Método Estrato — página inicial"
           >
             <span
-              className="w-8 h-8 rounded bg-[#C16B45] flex items-center justify-center text-white text-xs font-bold"
-              style={{ fontFamily: "var(--font-mono)" }}
+              className="w-[34px] h-[34px] min-w-[34px] rounded-full bg-[#C16B45] flex items-center justify-center text-[#F2F0E9] text-[15px]"
+              style={{ fontFamily: "var(--font-serif)", paddingTop: "0.1em" }}
               aria-hidden="true"
             >
               ME
             </span>
             <span
-              className="text-[#F2F0E9] font-semibold text-sm tracking-wide"
-              style={{ fontFamily: "var(--font-sans)" }}
+              className="text-[#F2F0E9] text-[18px] tracking-[0.01em]"
+              style={{ fontFamily: "var(--font-serif)" }}
             >
               Método Estrato
             </span>
