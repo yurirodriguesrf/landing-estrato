@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { DM_Serif_Display, Inter, JetBrains_Mono } from "next/font/google";
+import { DM_Serif_Display, Manrope, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 
 const dmSerifDisplay = DM_Serif_Display({
@@ -10,8 +10,9 @@ const dmSerifDisplay = DM_Serif_Display({
   display: "swap",
 });
 
-const inter = Inter({
+const manrope = Manrope({
   subsets: ["latin"],
+  weight: ["300", "400", "500", "600", "700"],
   variable: "--font-sans",
   display: "swap",
 });
@@ -59,7 +60,7 @@ export default function RootLayout({
   return (
     <html
       lang="pt-BR"
-      className={`${dmSerifDisplay.variable} ${inter.variable} ${jetbrainsMono.variable}`}
+      className={`${dmSerifDisplay.variable} ${manrope.variable} ${jetbrainsMono.variable}`}
     >
       <head>
         <meta name="theme-color" content="#1F2124" />
