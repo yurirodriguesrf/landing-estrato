@@ -79,7 +79,7 @@ export default function HeroSection() {
               style={{ fontFamily: "var(--font-serif)" }}
             >
               Sem planilha.<br />
-              Sem <em className="text-[#C16B45] not-italic italic">feeling.</em><br />
+              Sem <em className="text-[#C16B45] italic">feeling.</em><br />
               Sem fim de mês<br />
               surpresa.
             </h1>

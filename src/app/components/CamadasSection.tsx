@@ -21,7 +21,7 @@ function Tag({ children }: { children: React.ReactNode }) {
 const camadas = [
   {
     num: "01",
-    label: "CAMADA 01 · FUNDAÇÃO",
+    label: "CAMADA 01",
     name: "Operacional",
     desc: "A fundação de tudo. Sem conhecer o custo real de cada produto, qualquer análise financeira é imprecisa. Aqui o sistema aprende o que sua cafeteria produz e quanto cada item verdadeiramente custa.",
     quote: '"Sem ficha técnica precisa, qualquer análise financeira é um palpite."',
@@ -29,7 +29,7 @@ const camadas = [
   },
   {
     num: "02",
-    label: "CAMADA 02 · DISCIPLINA",
+    label: "CAMADA 02",
     name: "Financeiro",
     desc: "A disciplina que sustenta o negócio. Com base operacional sólida, o controle financeiro vira uma rotina de 3 minutos por dia.",
     quote: '"O fechamento de 3 minutos por dia é o hábito que separa quem sobrevive de quem cresce."',
@@ -37,7 +37,7 @@ const camadas = [
   },
   {
     num: "03",
-    label: "CAMADA 03 · INTELIGÊNCIA",
+    label: "CAMADA 03",
     name: "Resultado",
     desc: "A inteligência que transforma dado em decisão. CMV real por produto, alertas automáticos e o laudo da Estela — a IA que lê os números e diz o que fazer.",
     quote: '"O resultado não é só um número. É o diagnóstico que orienta o próximo movimento."',
@@ -45,7 +45,7 @@ const camadas = [
   },
   {
     num: "04",
-    label: "CAMADA 04 · ESTRATÉGIA",
+    label: "CAMADA 04",
     name: "Crescimento",
     desc: 'A estratégia que só é possível com as três camadas anteriores funcionando. Quando operação, financeiro e resultado estão alinhados, a pergunta muda: não é mais "quanto sobrou?" — é "como crescer com sustentabilidade?"',
     quote: '"Crescer sem base é construir sobre areia. Com as camadas alinhadas, escalar vira estratégia."',
