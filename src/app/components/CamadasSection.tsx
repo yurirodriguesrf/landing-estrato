@@ -90,7 +90,7 @@ export default function CamadasSection() {
   );
 
   return (
-    <section ref={containerRef} className="py-20 md:py-28 bg-[#272A2E]" id="camadas">
+    <section ref={containerRef} className="py-14 md:py-24 bg-[#272A2E]" id="camadas">
       <div className="max-w-6xl mx-auto px-6">
         <div className="text-center mb-14">
           <span

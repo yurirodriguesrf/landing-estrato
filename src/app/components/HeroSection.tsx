@@ -57,7 +57,7 @@ export default function HeroSection() {
   return (
     <section
       ref={containerRef}
-      className="pt-24 pb-20 md:pt-32 md:pb-28"
+      className="pt-20 pb-14 md:pt-28 md:pb-20"
       id="hero"
     >
       <div className="max-w-6xl mx-auto px-6">

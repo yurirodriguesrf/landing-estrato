@@ -73,7 +73,7 @@ function Problema() {
   ];
 
   return (
-    <section className="py-20 md:py-28" id="problema">
+    <section className="py-14 md:py-24" id="problema">
       <div className="max-w-6xl mx-auto px-6">
         <h2
           className="text-[#F2F0E9] text-3xl md:text-4xl mb-12 text-center"
@@ -124,7 +124,7 @@ function ComoFunciona() {
   ];
 
   return (
-    <section className="py-20 md:py-28 bg-[#272A2E]" id="como-funciona">
+    <section className="py-14 md:py-24 bg-[#272A2E]" id="como-funciona">
       <div className="max-w-6xl mx-auto px-6">
         <h2
           className="text-[#F2F0E9] text-3xl md:text-4xl mb-14 text-center"
@@ -165,7 +165,7 @@ function ComoFunciona() {
 
 function Manifesto() {
   return (
-    <section className="py-20 md:py-28 bg-[#C16B45]">
+    <section className="py-14 md:py-24 bg-[#C16B45]">
       <div className="max-w-3xl mx-auto px-6 text-center">
         <span
           className="text-white/60 text-xs font-semibold uppercase tracking-widest block mb-4"
@@ -189,7 +189,7 @@ function Manifesto() {
 
 function EstelaSection() {
   return (
-    <section className="py-20 md:py-28 bg-[#272A2E]" id="estela">
+    <section className="py-14 md:py-24 bg-[#272A2E]" id="estela">
       <div className="max-w-6xl mx-auto px-6">
         <div className="grid md:grid-cols-2 gap-12 items-center">
           {/* Left */}
@@ -320,7 +320,7 @@ function Comparativo() {
   ];
 
   return (
-    <section className="py-20 md:py-28" id="comparativo">
+    <section className="py-14 md:py-24" id="comparativo">
       <div className="max-w-6xl mx-auto px-6">
         <h2
           className="text-[#F2F0E9] text-3xl md:text-4xl text-center mb-3"
@@ -441,7 +441,7 @@ function Segmentos() {
   ];
 
   return (
-    <section className="py-20 md:py-28" id="segmentos">
+    <section className="py-14 md:py-24" id="segmentos">
       <div className="max-w-6xl mx-auto px-6">
         <h2
           className="text-[#F2F0E9] text-3xl md:text-4xl text-center mb-4"
@@ -530,7 +530,7 @@ function Planos() {
   ];
 
   return (
-    <section className="py-20 md:py-28" id="planos">
+    <section className="py-14 md:py-24" id="planos">
       <div className="max-w-6xl mx-auto px-6">
         {/* Garantia */}
         <Card className="mb-16 max-w-2xl mx-auto text-center">
@@ -664,7 +664,7 @@ function Planos() {
 
 function Faq() {
   return (
-    <section className="py-20 md:py-28 bg-[#272A2E]" id="faq">
+    <section className="py-14 md:py-24 bg-[#272A2E]" id="faq">
       <div className="max-w-6xl mx-auto px-6">
         <h2
           className="text-[#F2F0E9] text-3xl md:text-4xl text-center mb-3"
@@ -695,7 +695,7 @@ function Faq() {
 
 function CtaFinal() {
   return (
-    <section className="py-24 md:py-32 bg-[#1F2124]">
+    <section className="py-20 md:py-28 bg-[#1F2124]">
       <div className="max-w-3xl mx-auto px-6 text-center">
         <h2
           className="text-[#F2F0E9] text-3xl md:text-5xl mb-5 leading-tight"
