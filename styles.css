@@ -10,22 +10,23 @@
   /* Paleta oficial — Manual de Marca v2.0 */
   --bg: #1F2124;            /* Preto Estrato */
   --surface: #2A2D32;       /* Surface */
-  --elevated: #33363B;
+  --elevated: #34373D;
   --cream: #F2F0E9;         /* Branco Creme */
   --primary: #C16B45;       /* Terracota */
   --primary-hover: #CD7C58;
   --primary-dim: rgba(193,107,69,0.14);
   --primary-ghost: rgba(193,107,69,0.05);
   --text-main: #F2F0E9;
-  --text-soft: #A09D97;     /* Cinza Soft */
-  --text-muted: #5A5855;    /* Cinza Muted */
-  --success: #4CAF82;       /* Verde */
-  --warning: #E8A838;       /* Âmbar */
-  --border: rgba(242,240,233,0.09);
+  --text-soft: #B8B4AC;     /* Cinza Soft */
+  --text-muted: #7C7972;    /* Cinza Muted */
+  --success: #6B9C7A;       /* Verde */
+  --warning: #C9923A;       /* Âmbar */
+  --danger: #A85252;        /* Vermelho */
+  --border: rgba(58,61,66,1);
   --border-strong: rgba(242,240,233,0.16);
 
   --font-display: 'DM Serif Display', Georgia, serif;
-  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace;
 
   --radius-sm: 8px;
