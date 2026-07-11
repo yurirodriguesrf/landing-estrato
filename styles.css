@@ -705,7 +705,10 @@ ul { list-style: none; }
 .email-alert p { color: var(--text-main); font-size: 13.5px; margin: 0; }
 .email-cta { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 600; color: var(--primary); }
 
-@media (max-width: 900px) { .estela-grid { grid-template-columns: 1fr; gap: 40px; } }
+@media (max-width: 900px) {
+  .estela-grid { grid-template-columns: 1fr; gap: 40px; }
+  .email-preview { max-width: 480px; margin: 0 auto; }
+}
 
 /* ═══════════════════════════════════════════
    COMPARATIVO
@@ -877,6 +880,7 @@ ul { list-style: none; }
 .faq-answer {
   display: grid;
   grid-template-rows: 0fr;
+  overflow: hidden;
   transition: grid-template-rows 0.35s var(--ease);
 }
 .faq-item.open .faq-answer { grid-template-rows: 1fr; }
