@@ -196,11 +196,11 @@ function EstelaSection() {
           <div>
             <div className="flex items-center gap-3 mb-6">
               <span
-                className="w-10 h-10 min-w-[40px] rounded-full bg-[#C16B45] flex items-center justify-center text-[#F2F0E9] text-[8.5px] tracking-[-0.02em] flex-shrink-0"
-                style={{ fontFamily: "var(--font-serif)", paddingTop: "0.1em" }}
+                className="w-10 h-10 min-w-[40px] rounded-full bg-[#C16B45] flex items-center justify-center text-[#F2F0E9] text-[15px] flex-shrink-0"
+                style={{ fontFamily: "'DM Serif Display', serif" }}
                 aria-hidden="true"
               >
-                Estela
+                E
               </span>
               <div style={{ fontFamily: "var(--font-sans)" }}>
                 <div className="text-[#F2F0E9] font-semibold text-sm">Estela</div>
@@ -240,11 +240,11 @@ function EstelaSection() {
               <div className="flex items-center justify-between px-5 py-4 border-b border-[#2E3237]">
                 <div className="flex items-center gap-3">
                   <span
-                    className="w-[26px] h-[26px] min-w-[26px] rounded-full bg-[#C16B45] flex items-center justify-center text-[#F2F0E9] text-[6px] tracking-[-0.02em] flex-shrink-0"
-                    style={{ fontFamily: "var(--font-serif)", paddingTop: "0.1em" }}
+                    className="w-[26px] h-[26px] min-w-[26px] rounded-full bg-[#C16B45] flex items-center justify-center text-[#F2F0E9] text-[10px] flex-shrink-0"
+                    style={{ fontFamily: "'DM Serif Display', serif" }}
                     aria-hidden="true"
                   >
-                    Estela
+                    E
                   </span>
                   <div style={{ fontFamily: "var(--font-sans)" }}>
                     <div className="text-[#F2F0E9] text-xs font-semibold">Estela · Método Estrato</div>
