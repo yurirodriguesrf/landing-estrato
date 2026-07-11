@@ -227,10 +227,10 @@ export default function HeroSection() {
                 <Card className="col-span-2 row-span-1 bg-[#1F2124]/80 backdrop-blur-md border-[#2E3237]/60 flex flex-col justify-between p-4">
                   <div className="flex items-center gap-2 mb-2">
                     <span
-                      style={{ width:18, height:18, borderRadius:'50%', background:'#C16B45', display:'flex', alignItems:'center', justifyContent:'center', flexShrink:0, fontFamily:"'DM Serif Display', serif", fontSize:7, color:'#F2F0E9' }}
+                      style={{ width:18, height:18, minWidth:18, borderRadius:'50%', background:'#C16B45', display:'flex', alignItems:'center', justifyContent:'center', flexShrink:0, fontFamily:"'DM Serif Display', serif", fontSize:4, letterSpacing:'-0.02em', color:'#F2F0E9', paddingTop:'0.1em' }}
                       aria-hidden="true"
                     >
-                      E
+                      Estela
                     </span>
                     <span
                       className="text-[#C16B45] text-[9px] font-semibold tracking-widest uppercase"
