@@ -233,13 +233,13 @@ export default function HeroSection() {
                             <circle cx="28" cy="28" r="20" fill="none" stroke="#C16B45" strokeWidth="9"
                               strokeDasharray="49.0 76.6" strokeLinecap="butt"
                               transform="rotate(-90 28 28)"/>
-                            {/* Débito 25% */}
-                            <circle cx="28" cy="28" r="20" fill="none" stroke="#7EB8C9" strokeWidth="9"
-                              strokeDasharray="31.4 94.2" strokeLinecap="butt" strokeDashoffset="-49.0"
-                              transform="rotate(-90 28 28)"/>
                             {/* Crédito 22% */}
                             <circle cx="28" cy="28" r="20" fill="none" stroke="#E8A838" strokeWidth="9"
-                              strokeDasharray="27.6 98.1" strokeLinecap="butt" strokeDashoffset="-80.4"
+                              strokeDasharray="27.6 98.1" strokeLinecap="butt" strokeDashoffset="-49.0"
+                              transform="rotate(-90 28 28)"/>
+                            {/* Débito 25% */}
+                            <circle cx="28" cy="28" r="20" fill="none" stroke="#7EB8C9" strokeWidth="9"
+                              strokeDasharray="31.4 94.2" strokeLinecap="butt" strokeDashoffset="-76.6"
                               transform="rotate(-90 28 28)"/>
                             {/* Dinheiro 11% */}
                             <circle cx="28" cy="28" r="20" fill="none" stroke="#7DBF8E" strokeWidth="9"
@@ -254,7 +254,7 @@ export default function HeroSection() {
                         </div>
                         {/* Legend */}
                         <div className="flex flex-col gap-1 mt-1">
-                          {[['#C16B45','PIX','39%'],['#7EB8C9','Débito','25%'],['#E8A838','Crédito','22%'],['#7DBF8E','Dinheiro','11%'],['#6B7280','Outros','3%']].map(([color, label, pct]) => (
+                          {[['#C16B45','PIX','39%'],['#E8A838','Crédito','22%'],['#7EB8C9','Débito','25%'],['#7DBF8E','Dinheiro','11%'],['#6B7280','Outros','3%']].map(([color, label, pct]) => (
                             <div key={label} className="flex items-center gap-1">
                               <span style={{ width: 5, height: 5, borderRadius: '50%', background: color, flexShrink: 0, display: 'inline-block' }}/>
                               <span style={{ fontFamily: 'monospace', fontSize: 5.5, color: 'rgba(242,240,233,0.45)', flex: 1 }}>{label}</span>
