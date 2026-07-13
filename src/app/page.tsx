@@ -161,24 +161,40 @@ function ComoFunciona() {
   );
 }
 
+// ─── Estrato Nome ─────────────────────────────────────────────────────────────
+
+function EstratoNome() {
+  return (
+    <section className="py-14 md:py-24 bg-[#1F2124]">
+      <div className="max-w-3xl mx-auto px-6 text-center">
+        <h2
+          className="text-[#F2F0E9] text-3xl md:text-4xl mb-6"
+          style={{ fontFamily: "var(--font-serif)" }}
+        >
+          Por que Estrato?
+        </h2>
+        <p
+          className="text-[#F2F0E9]/70 text-base md:text-lg leading-relaxed"
+          style={{ fontFamily: "var(--font-sans)" }}
+        >
+          Estrato vem de camadas. Assim como o solo é formado por camadas que sustentam tudo que cresce acima dele, um negócio sólido é construído camada por camada — do chão de fábrica ao crescimento planejado. O Método Estrato organiza essa construção para você.
+        </p>
+      </div>
+    </section>
+  );
+}
+
 // ─── Manifesto ────────────────────────────────────────────────────────────────
 
 function Manifesto() {
   return (
     <section className="py-14 md:py-24 bg-[#C16B45]">
       <div className="max-w-3xl mx-auto px-6 text-center">
-        <span
-          className="text-white/60 text-xs font-semibold uppercase tracking-widest block mb-4"
-          style={{ fontFamily: "var(--font-mono)" }}
-        >
-          Nos bastidores, todos os dias
-        </span>
         <p
           className="text-white text-2xl md:text-3xl leading-relaxed"
           style={{ fontFamily: "var(--font-serif)" }}
         >
-          A gestão acontece depois que as luzes apagam e o caixa fecha.{" "}
-          <em>É aí que o Método Estrato trabalha com você.</em>
+          Todo conteúdo de gestão que existe em teoria — aqui vira ferramenta. Para o dono que domina o balcão mas não tem tempo para ser gestor. Para quem tem os números na mão mas não sabe o que eles estão dizendo. O Método Estrato não substitui o seu feeling. <em>Ele te dá o que o feeling não consegue: certeza.</em>
         </p>
       </div>
     </section>
@@ -504,13 +520,15 @@ function Planos() {
     {
       name: "Plus",
       price: "197",
-      desc: "O controle que você precisa, sem o feeling.",
+      subtitle: "O ponto de partida.",
+      desc: "Você para de operar no escuro.",
       features: ["Dashboard financeiro", "CMV por produto", "Despesas e DRE", "Calculadora de precificação", "Produtos ilimitados", "1 usuário"],
     },
     {
       name: "Premium",
       price: "447",
-      desc: "Tudo do Plus com a Estela em campo.",
+      subtitle: "Onde os dados viram decisão.",
+      desc: "Você não precisa mais saber qual pergunta fazer.",
       badge: "MAIS ESCOLHIDO",
       destaque: true,
       features: ["Tudo do Plus", "Laudo mensal da Estela (IA)", "Insights semanais por e-mail", "Alertas automáticos", "Metas e acompanhamento", "Até 3 usuários"],
@@ -518,13 +536,15 @@ function Planos() {
     {
       name: "Pro",
       price: "797",
-      desc: "Para quem quer escalar com acompanhamento.",
+      subtitle: "Para quem está pronto para crescer.",
+      desc: "Um consultor no seu time, sem o custo de um consultor.",
       features: ["Tudo do Premium", "Onboarding individual com consultor", "Revisão trimestral", "Até 5 usuários"],
     },
     {
       name: "Black",
       price: "1.497",
-      desc: "Co-gestão estratégica contínua.",
+      subtitle: "Co-gestão estratégica contínua.",
+      desc: "Para quem já entende que gestão séria precisa de olhar externo e direcionamento constante.",
       features: ["Tudo do Pro", "Reunião estratégica mensal", "Plano de crescimento personalizado", "Análises de cenário sob demanda"],
     },
   ];
@@ -585,7 +605,7 @@ function Planos() {
         </p>
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          {planos.map(({ name, price, desc, features, badge, destaque }) => (
+          {planos.map(({ name, price, subtitle, desc, features, badge, destaque }) => (
             <Card
               key={name}
               className={`flex flex-col relative ${
@@ -613,6 +633,14 @@ function Planos() {
                 >
                   R$ <span className="text-3xl">{price}</span>/mês
                 </div>
+                {subtitle && (
+                  <p
+                    className="text-[#F2F0E9]/90 text-sm font-semibold mt-1"
+                    style={{ fontFamily: "var(--font-sans)" }}
+                  >
+                    {subtitle}
+                  </p>
+                )}
                 <CardDescription style={{ fontFamily: "var(--font-sans)" }}>
                   {desc}
                 </CardDescription>
@@ -753,6 +781,7 @@ export default function Page() {
         <Problema />
         <ComoFunciona />
         <CamadasSection />
+        <EstratoNome />
         <Manifesto />
         <EstelaSection />
         <Comparativo />
