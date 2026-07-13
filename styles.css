@@ -422,6 +422,23 @@ ul { list-style: none; }
 .mockup-kpi-sub.terracota { color: var(--primary); }
 
 .mockup-chart { margin-bottom: 20px; }
+.mockup-chart-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+.mockup-chart-title {
+  font-size: 0.6rem;
+  color: var(--text-sub);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.mockup-chart-period {
+  font-size: 0.6rem;
+  color: var(--text-sub);
+  opacity: 0.7;
+}
 
 .mockup-bottom-row {
   display: grid;
