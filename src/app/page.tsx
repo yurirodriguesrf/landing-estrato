@@ -544,7 +544,7 @@ function Planos() {
       name: "Black",
       price: "1.497",
       subtitle: "Co-gestão estratégica contínua.",
-      desc: "Para quem quer um sócio estratégico, não só uma ferramenta.",
+      desc: "Para quem já entende que gestão séria precisa de olhar externo e direcionamento constante.",
       features: ["Tudo do Pro", "Reunião estratégica mensal", "Plano de crescimento personalizado", "Análises de cenário sob demanda"],
     },
   ];
