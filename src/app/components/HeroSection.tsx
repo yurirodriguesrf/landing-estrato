@@ -230,26 +230,30 @@ export default function HeroSection() {
                             <circle cx="28" cy="28" r="20" fill="none" stroke="#34373D" strokeWidth="9"/>
                             {/* PIX 39% */}
                             <circle cx="28" cy="28" r="20" fill="none" stroke="#C16B45" strokeWidth="9"
-                              strokeDasharray="49.0 76.5" strokeLinecap="butt"
+                              strokeDasharray="49.0 76.6" strokeLinecap="butt"
+                              transform="rotate(-90 28 28)"/>
+                            {/* Débito 25% */}
+                            <circle cx="28" cy="28" r="20" fill="none" stroke="#7EB8C9" strokeWidth="9"
+                              strokeDasharray="31.4 94.2" strokeLinecap="butt" strokeDashoffset="-49.0"
                               transform="rotate(-90 28 28)"/>
                             {/* Crédito 22% */}
                             <circle cx="28" cy="28" r="20" fill="none" stroke="#E8A838" strokeWidth="9"
-                              strokeDasharray="27.6 97.9" strokeLinecap="butt" strokeDashoffset="-49.0"
-                              transform="rotate(-90 28 28)"/>
-                            {/* Débito 25% */}
-                            <circle cx="28" cy="28" r="20" fill="none" stroke="#6B9EC1" strokeWidth="9"
-                              strokeDasharray="31.4 94.2" strokeLinecap="butt" strokeDashoffset="-76.6"
+                              strokeDasharray="27.6 98.1" strokeLinecap="butt" strokeDashoffset="-80.4"
                               transform="rotate(-90 28 28)"/>
                             {/* Dinheiro 11% */}
-                            <circle cx="28" cy="28" r="20" fill="none" stroke="#7CB87C" strokeWidth="9"
-                              strokeDasharray="13.8 111.7" strokeLinecap="butt" strokeDashoffset="-108.0"
+                            <circle cx="28" cy="28" r="20" fill="none" stroke="#7DBF8E" strokeWidth="9"
+                              strokeDasharray="13.8 111.8" strokeLinecap="butt" strokeDashoffset="-108.0"
+                              transform="rotate(-90 28 28)"/>
+                            {/* Outros 3% */}
+                            <circle cx="28" cy="28" r="20" fill="none" stroke="#6B7280" strokeWidth="9"
+                              strokeDasharray="3.8 121.9" strokeLinecap="butt" strokeDashoffset="-121.8"
                               transform="rotate(-90 28 28)"/>
                             <text x="28" y="31" textAnchor="middle" fill="#F2F0E9" fontFamily="monospace" fontSize="8" fontWeight="700">39%</text>
                           </svg>
                         </div>
                         {/* Legend */}
                         <div className="flex flex-col gap-1 mt-1">
-                          {[['#C16B45','PIX','39%'],['#E8A838','Crédito','22%'],['#6B9EC1','Débito','25%'],['#7CB87C','Dinheiro','11%'],['#7C7972','Outros','3%']].map(([color, label, pct]) => (
+                          {[['#C16B45','PIX','39%'],['#7EB8C9','Débito','25%'],['#E8A838','Crédito','22%'],['#7DBF8E','Dinheiro','11%'],['#6B7280','Outros','3%']].map(([color, label, pct]) => (
                             <div key={label} className="flex items-center gap-1">
                               <span style={{ width: 5, height: 5, borderRadius: '50%', background: color, flexShrink: 0, display: 'inline-block' }}/>
                               <span style={{ fontFamily: 'monospace', fontSize: 5.5, color: 'rgba(242,240,233,0.45)', flex: 1 }}>{label}</span>
