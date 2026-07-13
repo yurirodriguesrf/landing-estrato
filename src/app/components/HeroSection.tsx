@@ -118,243 +118,204 @@ export default function HeroSection() {
             </div>
           </div>
 
-          {/* Right — Bento Box Dashboard (proporção 4:3) */}
+          {/* Right — Dashboard mockup fiel ao SaaS */}
           <div
             className="hero-bento w-full"
             role="img"
-            aria-label="Ilustração do painel do Método Estrato mostrando faturamento, CMV, ticket médio e um insight da Estela"
+            aria-label="Painel do Método Estrato mostrando faturamento, CMV, ticket médio, margem operacional e gráficos"
           >
+            {/* Ambient glow */}
             <div className="relative" style={{ aspectRatio: "4/3" }}>
-              {/* Glow ambiental */}
               <div
-                className="absolute inset-0 rounded-2xl"
-                style={{
-                  background:
-                    "radial-gradient(ellipse 60% 50% at 50% 50%, rgba(193,107,69,0.12) 0%, transparent 70%)",
-                }}
+                className="absolute inset-0 rounded-2xl pointer-events-none"
+                style={{ background: "radial-gradient(ellipse 60% 50% at 50% 50%, rgba(193,107,69,0.10) 0%, transparent 70%)" }}
                 aria-hidden="true"
               />
 
-              {/* Bento grid — 3 colunas × 2 linhas */}
-              <div className="relative h-full grid grid-cols-3 grid-rows-2 gap-2.5 p-1">
+              {/* Window chrome */}
+              <div className="relative h-full flex flex-col rounded-xl overflow-hidden border border-[#2E3237]/80" style={{ background: '#16181B' }}>
+                {/* Chrome bar */}
+                <div className="flex items-center gap-1.5 px-3 py-2 border-b border-[#2E3237]/60 flex-shrink-0" style={{ background: '#1A1C20' }}>
+                  <span className="w-2 h-2 rounded-full bg-[#FF5F57]" aria-hidden="true"/>
+                  <span className="w-2 h-2 rounded-full bg-[#FFBD2E]" aria-hidden="true"/>
+                  <span className="w-2 h-2 rounded-full bg-[#28C840]" aria-hidden="true"/>
+                  <span className="mx-auto px-6 py-0.5 rounded text-[7px] text-[#F2F0E9]/25" style={{ fontFamily: 'monospace', background: '#22252A' }}>
+                    app.metodoestrato.com
+                  </span>
+                </div>
 
-                {/* Tile 1 — KPI Faturamento (col 1-2, row 1) */}
-                <Card className="col-span-2 row-span-1 bg-[#1F2124]/80 backdrop-blur-md border-[#2E3237]/60 flex flex-col justify-between p-4">
-                  <div>
-                    <div
-                      className="text-[#C16B45] text-[9px] font-semibold tracking-widest uppercase mb-2"
-                      style={{ fontFamily: "var(--font-mono)" }}
-                    >
-                      CAMADA 03 · RESULTADO
-                    </div>
-                    <div
-                      className="text-[#F2F0E9]/50 text-xs mb-0.5"
-                      style={{ fontFamily: "var(--font-sans)" }}
-                    >
-                      Faturamento — jun/2026
-                    </div>
-                    <div
-                      className="text-[#F2F0E9] text-2xl font-bold tabular-nums"
-                      style={{ fontFamily: "var(--font-mono)" }}
-                    >
-                      R$ 32.480
-                    </div>
-                  </div>
-                  {/* Chart header */}
-                  <div className="flex justify-between items-center mt-2 mb-1">
-                    <span style={{ fontFamily: 'var(--font-mono)', fontSize: 8, color: 'rgba(242,240,233,0.35)', letterSpacing: '0.06em', textTransform: 'uppercase' }}>Faturamento diário</span>
-                    <span style={{ fontFamily: 'var(--font-mono)', fontSize: 8, color: 'rgba(242,240,233,0.2)' }}>30 dias</span>
-                  </div>
-                  <svg viewBox="0 0 240 44" fill="none" aria-hidden="true" className="w-full">
-                    <defs>
-                      <filter id="heroNeonBar" x="-60%" y="-60%" width="220%" height="220%">
-                        <feGaussianBlur stdDeviation="2.5" result="blur"/>
-                        <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
-                      </filter>
-                      <filter id="heroNeonBarHi" x="-80%" y="-80%" width="260%" height="260%">
-                        <feGaussianBlur stdDeviation="5" result="blur"/>
-                        <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
-                      </filter>
-                    </defs>
-                    {/* Grid lines */}
-                    <line x1="0" y1="8"  x2="240" y2="8"  stroke="rgba(255,255,255,0.05)" strokeWidth="0.4"/>
-                    <line x1="0" y1="20" x2="240" y2="20" stroke="rgba(255,255,255,0.05)" strokeWidth="0.4"/>
-                    <line x1="0" y1="32" x2="240" y2="32" stroke="rgba(255,255,255,0.05)" strokeWidth="0.4"/>
-                    {/* Bars */}
-                    <g fill="#C16B45" filter="url(#heroNeonBar)">
-                      <rect x="2"   y="22" width="7" height="18" rx="1.5"/>
-                      <rect x="11"  y="19" width="7" height="21" rx="1.5"/>
-                      <rect x="20"  y="26" width="7" height="14" rx="1.5"/>
-                      <rect x="29"  y="17" width="7" height="23" rx="1.5"/>
-                      <rect x="38"  y="15" width="7" height="25" rx="1.5"/>
-                      <rect x="47"  y="23" width="7" height="17" rx="1.5"/>
-                      <rect x="56"  y="13" width="7" height="27" rx="1.5"/>
-                      <rect x="65"  y="16" width="7" height="24" rx="1.5"/>
-                      <rect x="74"  y="12" width="7" height="28" rx="1.5"/>
-                      <rect x="83"  y="20" width="7" height="20" rx="1.5"/>
-                      <rect x="92"  y="9"  width="7" height="31" rx="1.5"/>
-                      <rect x="101" y="11" width="7" height="29" rx="1.5"/>
-                      <rect x="110" y="14" width="7" height="26" rx="1.5"/>
-                      <rect x="119" y="13" width="7" height="27" rx="1.5"/>
-                      <rect x="128" y="18" width="7" height="22" rx="1.5"/>
-                      <rect x="137" y="10" width="7" height="30" rx="1.5"/>
-                      <rect x="146" y="13" width="7" height="27" rx="1.5"/>
-                      <rect x="155" y="7"  width="7" height="33" rx="1.5"/>
-                      <rect x="164" y="9"  width="7" height="31" rx="1.5"/>
-                      <rect x="173" y="11" width="7" height="29" rx="1.5"/>
-                    </g>
-                    {/* Last 2 bars — stronger neon */}
-                    <g fill="#D97C52" filter="url(#heroNeonBarHi)">
-                      <rect x="182" y="6" width="7" height="34" rx="1.5"/>
-                      <rect x="191" y="4" width="7" height="36" rx="1.5"/>
-                    </g>
-                    {/* X labels */}
-                    <text x="3"   y="43" fill="rgba(255,255,255,0.15)" fontSize="5.5" fontFamily="monospace">01</text>
-                    <text x="83"  y="43" fill="rgba(255,255,255,0.15)" fontSize="5.5" fontFamily="monospace">10</text>
-                    <text x="155" y="43" fill="rgba(255,255,255,0.15)" fontSize="5.5" fontFamily="monospace">20</text>
-                    <text x="191" y="43" fill="rgba(255,255,255,0.15)" fontSize="5.5" fontFamily="monospace">30</text>
-                  </svg>
-                  <div
-                    className="text-[#6B9C7A] text-[10px] font-semibold mt-1"
-                    style={{ fontFamily: "var(--font-mono)" }}
-                  >
-                    ↑ 8% da meta
-                  </div>
-                </Card>
+                {/* App body */}
+                <div className="flex flex-1 min-h-0 overflow-hidden">
 
-                {/* Tile 2 — CMV (col 3, row 1) */}
-                <Card className="col-span-1 row-span-1 bg-[#272A2E]/70 backdrop-blur-md border-[#2E3237]/60 flex flex-col justify-center p-4">
-                  <div
-                    className="text-[#F2F0E9]/50 text-[9px] uppercase tracking-wider mb-2"
-                    style={{ fontFamily: "var(--font-mono)" }}
-                  >
-                    CMV Médio
+                  {/* Sidebar */}
+                  <div className="flex-shrink-0 flex flex-col border-r border-[#2E3237]/60 py-2 px-2" style={{ width: 72, background: '#1A1C20' }}>
+                    {/* Logo mark */}
+                    <div className="mb-3 px-1">
+                      <div className="text-[#C16B45] font-bold leading-none" style={{ fontFamily: "'DM Serif Display', serif", fontSize: 9 }}>ME</div>
+                      <div className="text-[#F2F0E9]/30 leading-none mt-0.5" style={{ fontFamily: 'monospace', fontSize: 5 }}>MÉTODO</div>
+                    </div>
+                    {/* Nav items */}
+                    {[
+                      { label: 'Operacional', active: false },
+                      { label: 'Financeiro', active: false },
+                      { label: 'Resultado', active: true },
+                      { label: 'Crescimento', active: false },
+                    ].map(({ label, active }) => (
+                      <div
+                        key={label}
+                        className="mb-0.5 px-1.5 py-1 rounded-sm text-[7px] leading-tight"
+                        style={{
+                          fontFamily: 'monospace',
+                          color: active ? '#C16B45' : 'rgba(242,240,233,0.35)',
+                          background: active ? 'rgba(193,107,69,0.08)' : 'transparent',
+                          borderLeft: active ? '2px solid #C16B45' : '2px solid transparent',
+                        }}
+                      >
+                        {label}
+                      </div>
+                    ))}
+                    <div className="mt-auto px-1.5 py-1 text-[7px] leading-tight" style={{ fontFamily: 'monospace', color: 'rgba(242,240,233,0.2)' }}>
+                      GUIA
+                    </div>
                   </div>
-                  <div
-                    className="text-[#F2F0E9] text-xl font-bold tabular-nums"
-                    style={{ fontFamily: "var(--font-mono)" }}
-                  >
-                    29,4%
-                  </div>
-                  <div
-                    className="text-[#4CAF80] text-[9px] font-semibold mt-1"
-                    style={{ fontFamily: "var(--font-mono)" }}
-                  >
-                    ↓ meta &lt; 31%
-                  </div>
-                </Card>
 
-                {/* Tile 3 — Formas de pagamento / donut (col 1, row 2) */}
-                <Card className="col-span-1 row-span-1 bg-[#272A2E]/70 backdrop-blur-md border-[#2E3237]/60 flex flex-col justify-between p-3">
-                  <div
-                    className="text-[#F2F0E9]/40 text-[8px] uppercase tracking-wider mb-1.5"
-                    style={{ fontFamily: "var(--font-mono)" }}
-                  >
-                    Formas de pagamento
-                  </div>
-                  <div className="flex items-center gap-2 flex-1">
-                    {/* Donut SVG with neon */}
-                    <svg width="52" height="52" viewBox="0 0 52 52" fill="none" aria-hidden="true" style={{ flexShrink: 0, filter: 'drop-shadow(0 0 5px rgba(193,107,69,.65)) drop-shadow(0 0 12px rgba(193,107,69,.25))' }}>
-                      <defs>
-                        <filter id="donutNeon" x="-40%" y="-40%" width="180%" height="180%">
-                          <feGaussianBlur stdDeviation="2.5" result="blur"/>
-                          <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
-                        </filter>
-                      </defs>
-                      {/* Track */}
-                      <circle cx="26" cy="26" r="18" fill="none" stroke="#34373D" strokeWidth="9"/>
-                      {/* PIX 39% — #C16B45 */}
-                      <circle cx="26" cy="26" r="18" fill="none" stroke="#C16B45" strokeWidth="9"
-                        strokeDasharray="44.2 69" strokeLinecap="butt"
-                        transform="rotate(-90 26 26)" filter="url(#donutNeon)"/>
-                      {/* Crédito 22% — #E8A838 */}
-                      <circle cx="26" cy="26" r="18" fill="none" stroke="#E8A838" strokeWidth="9"
-                        strokeDasharray="24.9 88.3" strokeLinecap="butt" strokeDashoffset="-44.2"
-                        transform="rotate(-90 26 26)"/>
-                      {/* Débito 25% — #6B9EC1 */}
-                      <circle cx="26" cy="26" r="18" fill="none" stroke="#6B9EC1" strokeWidth="9"
-                        strokeDasharray="28.3 84.9" strokeLinecap="butt" strokeDashoffset="-69.1"
-                        transform="rotate(-90 26 26)"/>
-                      {/* Dinheiro 11% — #7CB87C */}
-                      <circle cx="26" cy="26" r="18" fill="none" stroke="#7CB87C" strokeWidth="9"
-                        strokeDasharray="12.4 100.8" strokeLinecap="butt" strokeDashoffset="-97.4"
-                        transform="rotate(-90 26 26)"/>
-                      {/* Center label */}
-                      <text x="26" y="29" textAnchor="middle" fill="#F2F0E9" fontFamily="monospace" fontSize="8" fontWeight="700">39%</text>
-                    </svg>
-                    {/* Legend */}
-                    <div style={{ display: 'flex', flexDirection: 'column', gap: 3, flex: 1, minWidth: 0 }}>
-                      {[['#C16B45','PIX','39%'],['#E8A838','Crédito','22%'],['#6B9EC1','Débito','25%'],['#7CB87C','Dinheiro','11%']].map(([color, label, pct]) => (
-                        <div key={label} style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
-                          <span style={{ width: 6, height: 6, borderRadius: 1.5, background: color, flexShrink: 0 }}/>
-                          <span style={{ fontFamily: 'monospace', fontSize: 8, color: 'rgba(242,240,233,0.5)', flex: 1 }}>{label}</span>
-                          <span style={{ fontFamily: 'monospace', fontSize: 8, color: 'rgba(242,240,233,0.8)' }}>{pct}</span>
+                  {/* Main content */}
+                  <div className="flex-1 min-w-0 flex flex-col overflow-hidden" style={{ background: '#1F2124' }}>
+
+                    {/* Topbar */}
+                    <div className="flex items-center justify-between px-3 py-2 border-b border-[#2E3237]/40 flex-shrink-0">
+                      <div>
+                        <div className="text-[#F2F0E9] leading-tight" style={{ fontFamily: "'DM Serif Display', serif", fontSize: 11 }}>Dashboard</div>
+                        <div className="text-[#F2F0E9]/40 leading-tight" style={{ fontFamily: 'monospace', fontSize: 7 }}>Café Teste</div>
+                      </div>
+                      <div className="px-2 py-0.5 rounded text-[7px] text-[#F2F0E9]/40 border border-[#2E3237]/60" style={{ fontFamily: 'monospace', background: '#272A2E' }}>
+                        jun/2026
+                      </div>
+                    </div>
+
+                    {/* KPI strip */}
+                    <div className="grid grid-cols-4 gap-1.5 px-2 pt-2 pb-1 flex-shrink-0">
+                      {[
+                        { label: 'FATURAMENTO', value: 'R$33.255', border: '#6B9EC1' },
+                        { label: 'CMV MÉDIO', value: '29,4%', border: '#E8A838' },
+                        { label: 'TICKET MÉDIO', value: 'R$28,09', border: '#6B9EC1' },
+                        { label: 'MARGEM OP.', value: '61,6%', border: '#7CB87C' },
+                      ].map(({ label, value, border }) => (
+                        <div
+                          key={label}
+                          className="rounded p-1.5 flex flex-col"
+                          style={{ background: '#272A2E', borderTop: `2px solid ${border}` }}
+                        >
+                          <span className="leading-none mb-1" style={{ fontFamily: 'monospace', fontSize: 5.5, color: 'rgba(242,240,233,0.4)', letterSpacing: '0.04em' }}>{label}</span>
+                          <span className="leading-none font-bold tabular-nums" style={{ fontFamily: 'monospace', fontSize: 8, color: '#F2F0E9' }}>{value}</span>
                         </div>
                       ))}
                     </div>
-                  </div>
-                </Card>
 
-                {/* Tile 4 — Estela insight (col 2-3, row 2) */}
-                <Card className="col-span-2 row-span-1 bg-[#1F2124]/80 backdrop-blur-md border-[#2E3237]/60 flex flex-col justify-between p-4">
-                  <div className="flex items-center gap-2 mb-2">
-                    <span
-                      style={{ width:18, height:18, minWidth:18, borderRadius:'50%', background:'#C16B45', display:'flex', alignItems:'center', justifyContent:'center', flexShrink:0, fontFamily:"'DM Serif Display', serif", fontSize:4, letterSpacing:'-0.02em', color:'#F2F0E9', paddingTop:'0.1em' }}
-                      aria-hidden="true"
-                    >
-                      Estela
-                    </span>
-                    <span
-                      className="text-[#C16B45] text-[9px] font-semibold tracking-widest uppercase"
-                      style={{ fontFamily: "var(--font-mono)" }}
-                    >
-                      Estela
-                    </span>
-                    <span
-                      className="text-[#F2F0E9]/40 text-[9px]"
-                      style={{ fontFamily: "var(--font-mono)" }}
-                    >
-                      · insight semanal
-                    </span>
-                  </div>
-                  <p
-                    className="text-[#F2F0E9]/70 text-[10px] leading-relaxed flex-1"
-                    style={{ fontFamily: "var(--font-sans)" }}
-                  >
-                    CMV do espresso subiu 4% no período. Revise o fornecedor de grãos antes do pedido desta semana.
-                  </p>
-                  <div className="flex items-center justify-between mt-2">
-                    <div>
-                      <div
-                        className="text-[#F2F0E9]/40 text-[9px] uppercase tracking-wider"
-                        style={{ fontFamily: "var(--font-mono)" }}
-                      >
-                        ★ Eng. de cardápio
-                      </div>
-                      <div
-                        className="text-[#C16B45] text-[10px] font-semibold"
-                        style={{ fontFamily: "var(--font-mono)" }}
-                      >
-                        Cappuccino — Estrela
-                      </div>
-                    </div>
-                    <div className="text-right">
-                      <div
-                        className="text-[#F2F0E9]/40 text-[9px]"
-                        style={{ fontFamily: "var(--font-mono)" }}
-                      >
-                        Margem Op.
-                      </div>
-                      <div
-                        className="text-[#4CAF80] text-sm font-bold"
-                        style={{ fontFamily: "var(--font-mono)" }}
-                      >
-                        18,2%
-                      </div>
-                    </div>
-                  </div>
-                </Card>
+                    {/* Charts row */}
+                    <div className="flex gap-1.5 px-2 pb-2 flex-1 min-h-0">
 
+                      {/* Bar chart card */}
+                      <div className="flex flex-col rounded p-2 flex-1 min-w-0" style={{ background: '#272A2E' }}>
+                        <div className="flex justify-between items-center mb-1 flex-shrink-0">
+                          <span style={{ fontFamily: 'monospace', fontSize: 6.5, color: 'rgba(242,240,233,0.45)', letterSpacing: '0.05em', textTransform: 'uppercase' }}>Faturamento diário · 23 dias</span>
+                        </div>
+                        {/* Y-axis + bars */}
+                        <div className="flex flex-1 min-h-0 gap-1">
+                          <div className="flex flex-col justify-between items-end flex-shrink-0 pb-3" style={{ width: 18 }}>
+                            {['R$2k','R$1k','R$0k'].map(l => (
+                              <span key={l} style={{ fontFamily: 'monospace', fontSize: 5, color: 'rgba(242,240,233,0.25)' }}>{l}</span>
+                            ))}
+                          </div>
+                          <div className="flex-1 min-w-0 flex flex-col">
+                            <svg viewBox="0 0 160 52" fill="none" aria-hidden="true" className="w-full flex-1">
+                              <defs>
+                                <filter id="lpNeonBar" x="-60%" y="-60%" width="220%" height="220%">
+                                  <feGaussianBlur stdDeviation="2" result="blur"/>
+                                  <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+                                </filter>
+                              </defs>
+                              {/* Grid lines */}
+                              <line x1="0" y1="1"  x2="160" y2="1"  stroke="rgba(255,255,255,0.05)" strokeWidth="0.4"/>
+                              <line x1="0" y1="18" x2="160" y2="18" stroke="rgba(255,255,255,0.05)" strokeWidth="0.4"/>
+                              <line x1="0" y1="35" x2="160" y2="35" stroke="rgba(255,255,255,0.05)" strokeWidth="0.4"/>
+                              {/* Bars */}
+                              <g fill="#C16B45" filter="url(#lpNeonBar)">
+                                <rect x="2"   y="28" width="5" height="16" rx="1"/>
+                                <rect x="9"   y="22" width="5" height="22" rx="1"/>
+                                <rect x="16"  y="30" width="5" height="14" rx="1"/>
+                                <rect x="23"  y="20" width="5" height="24" rx="1"/>
+                                <rect x="30"  y="18" width="5" height="26" rx="1"/>
+                                <rect x="37"  y="25" width="5" height="19" rx="1"/>
+                                <rect x="44"  y="15" width="5" height="29" rx="1"/>
+                                <rect x="51"  y="18" width="5" height="26" rx="1"/>
+                                <rect x="58"  y="12" width="5" height="32" rx="1"/>
+                                <rect x="65"  y="22" width="5" height="22" rx="1"/>
+                                <rect x="72"  y="10" width="5" height="34" rx="1"/>
+                                <rect x="79"  y="13" width="5" height="31" rx="1"/>
+                                <rect x="86"  y="16" width="5" height="28" rx="1"/>
+                                <rect x="93"  y="14" width="5" height="30" rx="1"/>
+                                <rect x="100" y="20" width="5" height="24" rx="1"/>
+                                <rect x="107" y="11" width="5" height="33" rx="1"/>
+                                <rect x="114" y="15" width="5" height="29" rx="1"/>
+                                <rect x="121" y="8"  width="5" height="36" rx="1"/>
+                                <rect x="128" y="10" width="5" height="34" rx="1"/>
+                                <rect x="135" y="6"  width="5" height="38" rx="1"/>
+                                <rect x="142" y="4"  width="5" height="40" rx="1"/>
+                                <rect x="149" y="3"  width="5" height="41" rx="1"/>
+                                <rect x="156" y="2"  width="4" height="42" rx="1"/>
+                              </g>
+                              {/* X labels */}
+                              <text x="2"   y="51" fill="rgba(255,255,255,0.2)" fontSize="4.5" fontFamily="monospace">01</text>
+                              <text x="65"  y="51" fill="rgba(255,255,255,0.2)" fontSize="4.5" fontFamily="monospace">10</text>
+                              <text x="128" y="51" fill="rgba(255,255,255,0.2)" fontSize="4.5" fontFamily="monospace">20</text>
+                              <text x="152" y="51" fill="rgba(255,255,255,0.2)" fontSize="4.5" fontFamily="monospace">23</text>
+                            </svg>
+                          </div>
+                        </div>
+                      </div>
+
+                      {/* Donut chart card */}
+                      <div className="flex flex-col rounded p-2 flex-shrink-0" style={{ background: '#272A2E', width: 80 }}>
+                        <span className="flex-shrink-0 mb-1.5" style={{ fontFamily: 'monospace', fontSize: 6, color: 'rgba(242,240,233,0.45)', letterSpacing: '0.04em', textTransform: 'uppercase', display: 'block' }}>Formas de pag.</span>
+                        {/* Donut */}
+                        <div className="flex-1 flex items-center justify-center" style={{ filter: 'drop-shadow(0 0 5px rgba(193,107,69,.6)) drop-shadow(0 0 12px rgba(193,107,69,.22))' }}>
+                          <svg width="56" height="56" viewBox="0 0 56 56" fill="none" aria-hidden="true">
+                            <circle cx="28" cy="28" r="20" fill="none" stroke="#34373D" strokeWidth="9"/>
+                            {/* PIX 39% */}
+                            <circle cx="28" cy="28" r="20" fill="none" stroke="#C16B45" strokeWidth="9"
+                              strokeDasharray="49.0 76.5" strokeLinecap="butt"
+                              transform="rotate(-90 28 28)"/>
+                            {/* Crédito 22% */}
+                            <circle cx="28" cy="28" r="20" fill="none" stroke="#E8A838" strokeWidth="9"
+                              strokeDasharray="27.6 97.9" strokeLinecap="butt" strokeDashoffset="-49.0"
+                              transform="rotate(-90 28 28)"/>
+                            {/* Débito 25% */}
+                            <circle cx="28" cy="28" r="20" fill="none" stroke="#6B9EC1" strokeWidth="9"
+                              strokeDasharray="31.4 94.2" strokeLinecap="butt" strokeDashoffset="-76.6"
+                              transform="rotate(-90 28 28)"/>
+                            {/* Dinheiro 11% */}
+                            <circle cx="28" cy="28" r="20" fill="none" stroke="#7CB87C" strokeWidth="9"
+                              strokeDasharray="13.8 111.7" strokeLinecap="butt" strokeDashoffset="-108.0"
+                              transform="rotate(-90 28 28)"/>
+                            <text x="28" y="31" textAnchor="middle" fill="#F2F0E9" fontFamily="monospace" fontSize="8" fontWeight="700">39%</text>
+                          </svg>
+                        </div>
+                        {/* Legend */}
+                        <div className="flex flex-col gap-1 mt-1">
+                          {[['#C16B45','PIX','39%'],['#E8A838','Crédito','22%'],['#6B9EC1','Débito','25%'],['#7CB87C','Dinheiro','11%'],['#7C7972','Outros','3%']].map(([color, label, pct]) => (
+                            <div key={label} className="flex items-center gap-1">
+                              <span style={{ width: 5, height: 5, borderRadius: '50%', background: color, flexShrink: 0, display: 'inline-block' }}/>
+                              <span style={{ fontFamily: 'monospace', fontSize: 5.5, color: 'rgba(242,240,233,0.45)', flex: 1 }}>{label}</span>
+                              <span style={{ fontFamily: 'monospace', fontSize: 5.5, color: 'rgba(242,240,233,0.7)' }}>{pct}</span>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
