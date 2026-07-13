@@ -132,69 +132,12 @@ export default function HeroSection() {
                 aria-hidden="true"
               />
 
-              {/* Window chrome */}
-              <div className="relative h-full flex flex-col rounded-xl overflow-hidden border border-[#2E3237]/80" style={{ background: '#16181B' }}>
-                {/* Chrome bar */}
-                <div className="flex items-center gap-1.5 px-3 py-2 border-b border-[#2E3237]/60 flex-shrink-0" style={{ background: '#1A1C20' }}>
-                  <span className="w-2 h-2 rounded-full bg-[#FF5F57]" aria-hidden="true"/>
-                  <span className="w-2 h-2 rounded-full bg-[#FFBD2E]" aria-hidden="true"/>
-                  <span className="w-2 h-2 rounded-full bg-[#28C840]" aria-hidden="true"/>
-                  <span className="mx-auto px-6 py-0.5 rounded text-[7px] text-[#F2F0E9]/25" style={{ fontFamily: 'monospace', background: '#22252A' }}>
-                    app.metodoestrato.com
-                  </span>
-                </div>
-
-                {/* App body */}
-                <div className="flex flex-1 min-h-0 overflow-hidden">
-
-                  {/* Sidebar */}
-                  <div className="flex-shrink-0 flex flex-col border-r border-[#2E3237]/60 py-2 px-2" style={{ width: 72, background: '#1A1C20' }}>
-                    {/* Logo mark */}
-                    <div className="mb-3 px-1">
-                      <div className="text-[#C16B45] font-bold leading-none" style={{ fontFamily: "'DM Serif Display', serif", fontSize: 9 }}>ME</div>
-                      <div className="text-[#F2F0E9]/30 leading-none mt-0.5" style={{ fontFamily: 'monospace', fontSize: 5 }}>MÉTODO</div>
-                    </div>
-                    {/* Nav items */}
-                    {[
-                      { label: 'Operacional', active: false },
-                      { label: 'Financeiro', active: false },
-                      { label: 'Resultado', active: true },
-                      { label: 'Crescimento', active: false },
-                    ].map(({ label, active }) => (
-                      <div
-                        key={label}
-                        className="mb-0.5 px-1.5 py-1 rounded-sm text-[7px] leading-tight"
-                        style={{
-                          fontFamily: 'monospace',
-                          color: active ? '#C16B45' : 'rgba(242,240,233,0.35)',
-                          background: active ? 'rgba(193,107,69,0.08)' : 'transparent',
-                          borderLeft: active ? '2px solid #C16B45' : '2px solid transparent',
-                        }}
-                      >
-                        {label}
-                      </div>
-                    ))}
-                    <div className="mt-auto px-1.5 py-1 text-[7px] leading-tight" style={{ fontFamily: 'monospace', color: 'rgba(242,240,233,0.2)' }}>
-                      GUIA
-                    </div>
-                  </div>
-
-                  {/* Main content */}
-                  <div className="flex-1 min-w-0 flex flex-col overflow-hidden" style={{ background: '#1F2124' }}>
-
-                    {/* Topbar */}
-                    <div className="flex items-center justify-between px-3 py-2 border-b border-[#2E3237]/40 flex-shrink-0">
-                      <div>
-                        <div className="text-[#F2F0E9] leading-tight" style={{ fontFamily: "'DM Serif Display', serif", fontSize: 11 }}>Dashboard</div>
-                        <div className="text-[#F2F0E9]/40 leading-tight" style={{ fontFamily: 'monospace', fontSize: 7 }}>Café Teste</div>
-                      </div>
-                      <div className="px-2 py-0.5 rounded text-[7px] text-[#F2F0E9]/40 border border-[#2E3237]/60" style={{ fontFamily: 'monospace', background: '#272A2E' }}>
-                        jun/2026
-                      </div>
-                    </div>
+              {/* Panel — sem chrome, sem sidebar, sem topbar */}
+              <div className="relative h-full flex flex-col rounded-xl overflow-hidden border border-[#2E3237]/80" style={{ background: '#1F2124' }}>
+                <div className="flex-1 min-w-0 flex flex-col overflow-hidden">
 
                     {/* KPI strip */}
-                    <div className="grid grid-cols-4 gap-1.5 px-2 pt-2 pb-1 flex-shrink-0">
+                    <div className="grid grid-cols-4 gap-2 px-3 pt-3 pb-2 flex-shrink-0">
                       {[
                         { label: 'FATURAMENTO', value: 'R$ 47.890,00', sub: '↑ 92% da meta', subColor: '#7CB87C', border: '#C16B45' },
                         { label: 'CMV MÉDIO', value: '2.6%', sub: '↓ +27.4% · vs meta', subColor: '#C16B45', border: '#E8A838' },
@@ -206,15 +149,15 @@ export default function HeroSection() {
                           className="rounded p-1.5 flex flex-col gap-0.5"
                           style={{ background: '#272A2E', borderTop: `2px solid ${border}` }}
                         >
-                          <span className="leading-none" style={{ fontFamily: 'monospace', fontSize: 5.5, color: 'rgba(242,240,233,0.4)', letterSpacing: '0.04em' }}>{label}</span>
-                          <span className="leading-none font-bold tabular-nums" style={{ fontFamily: 'monospace', fontSize: 8, color: '#F2F0E9' }}>{value}</span>
-                          <span className="leading-none" style={{ fontFamily: 'monospace', fontSize: 5, color: subColor }}>{sub}</span>
+                          <span className="leading-none" style={{ fontFamily: 'monospace', fontSize: 6.5, color: 'rgba(242,240,233,0.4)', letterSpacing: '0.04em' }}>{label}</span>
+                          <span className="leading-none font-bold tabular-nums" style={{ fontFamily: 'monospace', fontSize: 11, color: '#F2F0E9' }}>{value}</span>
+                          <span className="leading-none" style={{ fontFamily: 'monospace', fontSize: 6, color: subColor }}>{sub}</span>
                         </div>
                       ))}
                     </div>
 
                     {/* Charts row */}
-                    <div className="flex gap-1.5 px-2 pb-2 flex-1 min-h-0">
+                    <div className="flex gap-2 px-3 pb-2 flex-1 min-h-0">
 
                       {/* Bar chart card */}
                       <div className="flex flex-col rounded p-2 flex-1 min-w-0" style={{ background: '#272A2E' }}>
@@ -321,7 +264,7 @@ export default function HeroSection() {
                     </div>
 
                     {/* Engenharia de Cardápio */}
-                    <div className="mx-2 mb-2 rounded flex-shrink-0" style={{ background: '#272A2E' }}>
+                    <div className="mx-3 mb-3 rounded flex-shrink-0" style={{ background: '#272A2E' }}>
                       <div className="flex justify-between items-center px-2 py-1.5 border-b border-[#2E3237]/60">
                         <span style={{ fontFamily: 'monospace', fontSize: 7, color: '#F2F0E9', fontWeight: 600 }}>Engenharia de Cardápio</span>
                         <span style={{ fontFamily: 'monospace', fontSize: 6, color: 'rgba(242,240,233,0.35)' }}>14 itens</span>
@@ -344,7 +287,6 @@ export default function HeroSection() {
                       </div>
                     </div>
 
-                  </div>
                 </div>
               </div>
             </div>
