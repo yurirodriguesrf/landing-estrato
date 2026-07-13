@@ -125,7 +125,7 @@ export default function HeroSection() {
             aria-label="Painel do Método Estrato mostrando faturamento, CMV, ticket médio, margem operacional e gráficos"
           >
             {/* Ambient glow */}
-            <div className="relative" style={{ aspectRatio: "4/3" }}>
+            <div className="relative" style={{ aspectRatio: "16/11" }}>
               <div
                 className="absolute inset-0 rounded-2xl pointer-events-none"
                 style={{ background: "radial-gradient(ellipse 60% 50% at 50% 50%, rgba(193,107,69,0.10) 0%, transparent 70%)" }}
@@ -196,18 +196,19 @@ export default function HeroSection() {
                     {/* KPI strip */}
                     <div className="grid grid-cols-4 gap-1.5 px-2 pt-2 pb-1 flex-shrink-0">
                       {[
-                        { label: 'FATURAMENTO', value: 'R$33.255', border: '#6B9EC1' },
-                        { label: 'CMV MÉDIO', value: '29,4%', border: '#E8A838' },
-                        { label: 'TICKET MÉDIO', value: 'R$28,09', border: '#6B9EC1' },
-                        { label: 'MARGEM OP.', value: '61,6%', border: '#7CB87C' },
-                      ].map(({ label, value, border }) => (
+                        { label: 'FATURAMENTO', value: 'R$ 47.890,00', sub: '↑ 92% da meta', subColor: '#7CB87C', border: '#C16B45' },
+                        { label: 'CMV MÉDIO', value: '2.6%', sub: '↓ +27.4% · vs meta', subColor: '#C16B45', border: '#E8A838' },
+                        { label: 'TICKET MÉDIO', value: 'R$ 34,50', sub: '↑ vs mês anterior', subColor: '#7CB87C', border: '#6B9EC1' },
+                        { label: 'MARGEM OP.', value: '74.2%', sub: '↑ meta: 15.0%', subColor: '#7CB87C', border: '#7CB87C' },
+                      ].map(({ label, value, sub, subColor, border }) => (
                         <div
                           key={label}
-                          className="rounded p-1.5 flex flex-col"
+                          className="rounded p-1.5 flex flex-col gap-0.5"
                           style={{ background: '#272A2E', borderTop: `2px solid ${border}` }}
                         >
-                          <span className="leading-none mb-1" style={{ fontFamily: 'monospace', fontSize: 5.5, color: 'rgba(242,240,233,0.4)', letterSpacing: '0.04em' }}>{label}</span>
+                          <span className="leading-none" style={{ fontFamily: 'monospace', fontSize: 5.5, color: 'rgba(242,240,233,0.4)', letterSpacing: '0.04em' }}>{label}</span>
                           <span className="leading-none font-bold tabular-nums" style={{ fontFamily: 'monospace', fontSize: 8, color: '#F2F0E9' }}>{value}</span>
+                          <span className="leading-none" style={{ fontFamily: 'monospace', fontSize: 5, color: subColor }}>{sub}</span>
                         </div>
                       ))}
                     </div>
@@ -218,7 +219,8 @@ export default function HeroSection() {
                       {/* Bar chart card */}
                       <div className="flex flex-col rounded p-2 flex-1 min-w-0" style={{ background: '#272A2E' }}>
                         <div className="flex justify-between items-center mb-1 flex-shrink-0">
-                          <span style={{ fontFamily: 'monospace', fontSize: 6.5, color: 'rgba(242,240,233,0.45)', letterSpacing: '0.05em', textTransform: 'uppercase' }}>Faturamento diário · 23 dias</span>
+                          <span style={{ fontFamily: 'monospace', fontSize: 6.5, color: '#F2F0E9', fontWeight: 600 }}>Faturamento diário</span>
+                          <span style={{ fontFamily: 'monospace', fontSize: 6, color: 'rgba(242,240,233,0.35)' }}>23 dias</span>
                         </div>
                         {/* Y-axis + bars */}
                         <div className="flex flex-1 min-h-0 gap-1">
@@ -276,8 +278,11 @@ export default function HeroSection() {
                       </div>
 
                       {/* Donut chart card */}
-                      <div className="flex flex-col rounded p-2 flex-shrink-0" style={{ background: '#272A2E', width: 80 }}>
-                        <span className="flex-shrink-0 mb-1.5" style={{ fontFamily: 'monospace', fontSize: 6, color: 'rgba(242,240,233,0.45)', letterSpacing: '0.04em', textTransform: 'uppercase', display: 'block' }}>Formas de pag.</span>
+                      <div className="flex flex-col rounded p-2 flex-shrink-0" style={{ background: '#272A2E', width: 96 }}>
+                        <div className="flex justify-between items-center mb-1.5 flex-shrink-0">
+                          <span style={{ fontFamily: 'monospace', fontSize: 6.5, color: '#F2F0E9', fontWeight: 600 }}>Formas de pagamento</span>
+                          <span style={{ fontFamily: 'monospace', fontSize: 6, color: 'rgba(242,240,233,0.35)' }}>no mês</span>
+                        </div>
                         {/* Donut */}
                         <div className="flex-1 flex items-center justify-center" style={{ filter: 'drop-shadow(0 0 5px rgba(193,107,69,.6)) drop-shadow(0 0 12px rgba(193,107,69,.22))' }}>
                           <svg width="56" height="56" viewBox="0 0 56 56" fill="none" aria-hidden="true">
@@ -314,6 +319,31 @@ export default function HeroSection() {
                       </div>
 
                     </div>
+
+                    {/* Engenharia de Cardápio */}
+                    <div className="mx-2 mb-2 rounded flex-shrink-0" style={{ background: '#272A2E' }}>
+                      <div className="flex justify-between items-center px-2 py-1.5 border-b border-[#2E3237]/60">
+                        <span style={{ fontFamily: 'monospace', fontSize: 7, color: '#F2F0E9', fontWeight: 600 }}>Engenharia de Cardápio</span>
+                        <span style={{ fontFamily: 'monospace', fontSize: 6, color: 'rgba(242,240,233,0.35)' }}>14 itens</span>
+                      </div>
+                      <div className="grid grid-cols-3 gap-0">
+                        {[
+                          ['Latte Gelado 400ml','91.0%'],
+                          ['Cold Brew 350ml','90.7%'],
+                          ['Espresso','90.5%'],
+                          ['Cappuccino 200ml','90.5%'],
+                          ['Latte 300ml','89.3%'],
+                          ['Chocolate Gelado','88.2%'],
+                        ].map(([name, pct], i) => (
+                          <div key={name} className="flex items-center gap-1 px-2 py-1" style={{ borderBottom: i < 3 ? '1px solid rgba(46,50,55,0.8)' : 'none', borderRight: (i + 1) % 3 !== 0 ? '1px solid rgba(46,50,55,0.8)' : 'none' }}>
+                            <span style={{ fontFamily: 'monospace', fontSize: 6, color: 'rgba(242,240,233,0.7)', flex: 1, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{name}</span>
+                            <span className="px-1 py-0.5 rounded text-[5px] leading-none" style={{ fontFamily: 'monospace', color: '#C16B45', background: 'rgba(193,107,69,0.12)', border: '1px solid rgba(193,107,69,0.25)', flexShrink: 0 }}>Estrela</span>
+                            <span style={{ fontFamily: 'monospace', fontSize: 6, color: '#7CB87C', flexShrink: 0, marginLeft: 2 }}>{pct}</span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+
                   </div>
                 </div>
               </div>
