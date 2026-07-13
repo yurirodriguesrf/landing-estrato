@@ -78,7 +78,8 @@ export default function HeroSection() {
               className="hero-stagger text-[#F2F0E9] text-4xl md:text-5xl lg:text-6xl leading-tight mb-6"
               style={{ fontFamily: "var(--font-serif)" }}
             >
-              Sem achismo. Sem <em className="text-[#C16B45] italic">feeling.</em><br />
+              Sem achismo.<br />
+              Sem <em className="text-[#C16B45] italic">feeling.</em><br />
               Só dados que viram decisão.
             </h1>
 
