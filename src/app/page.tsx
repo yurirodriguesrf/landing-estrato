@@ -5,7 +5,6 @@ import StickyCtaMobile from "./components/StickyCtaMobile";
 import FooterWithModals from "./components/FooterWithModals";
 import HeroSection from "./components/HeroSection";
 import CamadasSection from "./components/CamadasSection";
-import DashboardPreview from "./components/DashboardPreview";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 
@@ -755,7 +754,6 @@ export default function Page() {
         <ComoFunciona />
         <CamadasSection />
         <Manifesto />
-        <DashboardPreview />
         <EstelaSection />
         <Comparativo />
         <Segmentos />

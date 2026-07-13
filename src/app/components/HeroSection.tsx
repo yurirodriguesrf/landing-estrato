@@ -160,16 +160,59 @@ export default function HeroSection() {
                       R$ 32.480
                     </div>
                   </div>
-                  <svg viewBox="0 0 240 40" fill="none" aria-hidden="true" className="w-full mt-2">
+                  {/* Chart header */}
+                  <div className="flex justify-between items-center mt-2 mb-1">
+                    <span style={{ fontFamily: 'var(--font-mono)', fontSize: 8, color: 'rgba(242,240,233,0.35)', letterSpacing: '0.06em', textTransform: 'uppercase' }}>Faturamento diário</span>
+                    <span style={{ fontFamily: 'var(--font-mono)', fontSize: 8, color: 'rgba(242,240,233,0.2)' }}>30 dias</span>
+                  </div>
+                  <svg viewBox="0 0 240 44" fill="none" aria-hidden="true" className="w-full">
                     <defs>
-                      <linearGradient id="bGrad" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stopColor="#C16B45" stopOpacity="0.28" />
-                        <stop offset="100%" stopColor="#C16B45" stopOpacity="0" />
-                      </linearGradient>
+                      <filter id="heroNeonBar" x="-60%" y="-60%" width="220%" height="220%">
+                        <feGaussianBlur stdDeviation="2.5" result="blur"/>
+                        <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+                      </filter>
+                      <filter id="heroNeonBarHi" x="-80%" y="-80%" width="260%" height="260%">
+                        <feGaussianBlur stdDeviation="5" result="blur"/>
+                        <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+                      </filter>
                     </defs>
-                    <path d="M0 38 Q30 30,60 26 T120 18 T180 10 T240 6 L240 40 L0 40Z" fill="url(#bGrad)" />
-                    <path d="M0 38 Q30 30,60 26 T120 18 T180 10 T240 6" stroke="#C16B45" strokeWidth="1.5" fill="none" strokeLinecap="round" />
-                    <circle cx="240" cy="6" r="3" fill="#C16B45" />
+                    {/* Grid lines */}
+                    <line x1="0" y1="8"  x2="240" y2="8"  stroke="rgba(255,255,255,0.05)" strokeWidth="0.4"/>
+                    <line x1="0" y1="20" x2="240" y2="20" stroke="rgba(255,255,255,0.05)" strokeWidth="0.4"/>
+                    <line x1="0" y1="32" x2="240" y2="32" stroke="rgba(255,255,255,0.05)" strokeWidth="0.4"/>
+                    {/* Bars */}
+                    <g fill="#C16B45" filter="url(#heroNeonBar)">
+                      <rect x="2"   y="22" width="7" height="18" rx="1.5"/>
+                      <rect x="11"  y="19" width="7" height="21" rx="1.5"/>
+                      <rect x="20"  y="26" width="7" height="14" rx="1.5"/>
+                      <rect x="29"  y="17" width="7" height="23" rx="1.5"/>
+                      <rect x="38"  y="15" width="7" height="25" rx="1.5"/>
+                      <rect x="47"  y="23" width="7" height="17" rx="1.5"/>
+                      <rect x="56"  y="13" width="7" height="27" rx="1.5"/>
+                      <rect x="65"  y="16" width="7" height="24" rx="1.5"/>
+                      <rect x="74"  y="12" width="7" height="28" rx="1.5"/>
+                      <rect x="83"  y="20" width="7" height="20" rx="1.5"/>
+                      <rect x="92"  y="9"  width="7" height="31" rx="1.5"/>
+                      <rect x="101" y="11" width="7" height="29" rx="1.5"/>
+                      <rect x="110" y="14" width="7" height="26" rx="1.5"/>
+                      <rect x="119" y="13" width="7" height="27" rx="1.5"/>
+                      <rect x="128" y="18" width="7" height="22" rx="1.5"/>
+                      <rect x="137" y="10" width="7" height="30" rx="1.5"/>
+                      <rect x="146" y="13" width="7" height="27" rx="1.5"/>
+                      <rect x="155" y="7"  width="7" height="33" rx="1.5"/>
+                      <rect x="164" y="9"  width="7" height="31" rx="1.5"/>
+                      <rect x="173" y="11" width="7" height="29" rx="1.5"/>
+                    </g>
+                    {/* Last 2 bars — stronger neon */}
+                    <g fill="#D97C52" filter="url(#heroNeonBarHi)">
+                      <rect x="182" y="6" width="7" height="34" rx="1.5"/>
+                      <rect x="191" y="4" width="7" height="36" rx="1.5"/>
+                    </g>
+                    {/* X labels */}
+                    <text x="3"   y="43" fill="rgba(255,255,255,0.15)" fontSize="5.5" fontFamily="monospace">01</text>
+                    <text x="83"  y="43" fill="rgba(255,255,255,0.15)" fontSize="5.5" fontFamily="monospace">10</text>
+                    <text x="155" y="43" fill="rgba(255,255,255,0.15)" fontSize="5.5" fontFamily="monospace">20</text>
+                    <text x="191" y="43" fill="rgba(255,255,255,0.15)" fontSize="5.5" fontFamily="monospace">30</text>
                   </svg>
                   <div
                     className="text-[#6B9C7A] text-[10px] font-semibold mt-1"
