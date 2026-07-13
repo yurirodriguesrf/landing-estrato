@@ -70,7 +70,7 @@ export default function HeroSection() {
                 className="text-[#F2F0E9]/70 text-xs"
                 style={{ fontFamily: "var(--font-sans)" }}
               >
-                Gestão em camadas para cafeterias
+                Inteligência de gestão para cafeterias
               </span>
             </div>
 
@@ -78,17 +78,15 @@ export default function HeroSection() {
               className="hero-stagger text-[#F2F0E9] text-4xl md:text-5xl lg:text-6xl leading-tight mb-6"
               style={{ fontFamily: "var(--font-serif)" }}
             >
-              Sem planilha.<br />
-              Sem <em className="text-[#C16B45] italic">feeling.</em><br />
-              Sem fim de mês<br />
-              surpresa.
+              Sem achismo. Sem <em className="text-[#C16B45] italic">feeling.</em><br />
+              Só dados que viram decisão.
             </h1>
 
             <p
               className="hero-stagger text-[#F2F0E9]/70 text-lg leading-relaxed mb-8"
               style={{ fontFamily: "var(--font-sans)" }}
             >
-              Quatro camadas de gestão para que cada decisão da sua cafeteria seja tomada com dado — não com impressão.
+              O Método Estrato transforma o movimento do dia a dia em inteligência de gestão — para você saber exatamente onde está perdendo dinheiro, o que está funcionando e qual é o próximo passo.
             </p>
 
             <div className="hero-stagger flex flex-wrap gap-3 mb-6">
