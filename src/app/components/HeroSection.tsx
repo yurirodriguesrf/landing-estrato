@@ -244,25 +244,54 @@ export default function HeroSection() {
                   </div>
                 </Card>
 
-                {/* Tile 3 — Ticket Médio (col 1, row 2) */}
-                <Card className="col-span-1 row-span-1 bg-[#272A2E]/70 backdrop-blur-md border-[#C16B45]/20 flex flex-col justify-center p-4">
+                {/* Tile 3 — Formas de pagamento / donut (col 1, row 2) */}
+                <Card className="col-span-1 row-span-1 bg-[#272A2E]/70 backdrop-blur-md border-[#2E3237]/60 flex flex-col justify-between p-3">
                   <div
-                    className="text-[#F2F0E9]/50 text-[9px] uppercase tracking-wider mb-2"
+                    className="text-[#F2F0E9]/40 text-[8px] uppercase tracking-wider mb-1.5"
                     style={{ fontFamily: "var(--font-mono)" }}
                   >
-                    Ticket Médio
+                    Formas de pagamento
                   </div>
-                  <div
-                    className="text-[#F2F0E9] text-xl font-bold tabular-nums"
-                    style={{ fontFamily: "var(--font-mono)" }}
-                  >
-                    R$ 26,90
-                  </div>
-                  <div
-                    className="text-[#C16B45] text-[9px] font-semibold mt-1"
-                    style={{ fontFamily: "var(--font-mono)" }}
-                  >
-                    ↑ vs mês anterior
+                  <div className="flex items-center gap-2 flex-1">
+                    {/* Donut SVG with neon */}
+                    <svg width="52" height="52" viewBox="0 0 52 52" fill="none" aria-hidden="true" style={{ flexShrink: 0, filter: 'drop-shadow(0 0 5px rgba(193,107,69,.65)) drop-shadow(0 0 12px rgba(193,107,69,.25))' }}>
+                      <defs>
+                        <filter id="donutNeon" x="-40%" y="-40%" width="180%" height="180%">
+                          <feGaussianBlur stdDeviation="2.5" result="blur"/>
+                          <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+                        </filter>
+                      </defs>
+                      {/* Track */}
+                      <circle cx="26" cy="26" r="18" fill="none" stroke="#34373D" strokeWidth="9"/>
+                      {/* PIX 39% — #C16B45 */}
+                      <circle cx="26" cy="26" r="18" fill="none" stroke="#C16B45" strokeWidth="9"
+                        strokeDasharray="44.2 69" strokeLinecap="butt"
+                        transform="rotate(-90 26 26)" filter="url(#donutNeon)"/>
+                      {/* Crédito 22% — #E8A838 */}
+                      <circle cx="26" cy="26" r="18" fill="none" stroke="#E8A838" strokeWidth="9"
+                        strokeDasharray="24.9 88.3" strokeLinecap="butt" strokeDashoffset="-44.2"
+                        transform="rotate(-90 26 26)"/>
+                      {/* Débito 25% — #6B9EC1 */}
+                      <circle cx="26" cy="26" r="18" fill="none" stroke="#6B9EC1" strokeWidth="9"
+                        strokeDasharray="28.3 84.9" strokeLinecap="butt" strokeDashoffset="-69.1"
+                        transform="rotate(-90 26 26)"/>
+                      {/* Dinheiro 11% — #7CB87C */}
+                      <circle cx="26" cy="26" r="18" fill="none" stroke="#7CB87C" strokeWidth="9"
+                        strokeDasharray="12.4 100.8" strokeLinecap="butt" strokeDashoffset="-97.4"
+                        transform="rotate(-90 26 26)"/>
+                      {/* Center label */}
+                      <text x="26" y="29" textAnchor="middle" fill="#F2F0E9" fontFamily="monospace" fontSize="8" fontWeight="700">39%</text>
+                    </svg>
+                    {/* Legend */}
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: 3, flex: 1, minWidth: 0 }}>
+                      {[['#C16B45','PIX','39%'],['#E8A838','Crédito','22%'],['#6B9EC1','Débito','25%'],['#7CB87C','Dinheiro','11%']].map(([color, label, pct]) => (
+                        <div key={label} style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
+                          <span style={{ width: 6, height: 6, borderRadius: 1.5, background: color, flexShrink: 0 }}/>
+                          <span style={{ fontFamily: 'monospace', fontSize: 8, color: 'rgba(242,240,233,0.5)', flex: 1 }}>{label}</span>
+                          <span style={{ fontFamily: 'monospace', fontSize: 8, color: 'rgba(242,240,233,0.8)' }}>{pct}</span>
+                        </div>
+                      ))}
+                    </div>
                   </div>
                 </Card>
 
