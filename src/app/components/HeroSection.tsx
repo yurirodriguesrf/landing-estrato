@@ -220,7 +220,7 @@ export default function HeroSection() {
                       </div>
 
                       {/* Donut chart card */}
-                      <div className="flex flex-col rounded p-2 flex-shrink-0" style={{ background: '#272A2E', width: 96 }}>
+                      <div className="flex flex-col rounded p-2 flex-shrink-0 overflow-hidden" style={{ background: '#272A2E', width: 96 }}>
                         <div className="flex justify-between items-center mb-1.5 flex-shrink-0">
                           <span style={{ fontFamily: 'monospace', fontSize: 6.5, color: '#F2F0E9', fontWeight: 600 }}>Formas de pagamento</span>
                           <span style={{ fontFamily: 'monospace', fontSize: 6, color: 'rgba(242,240,233,0.35)' }}>no mês</span>
@@ -252,7 +252,7 @@ export default function HeroSection() {
                           </svg>
                         </div>
                         {/* Legend */}
-                        <div className="flex flex-col gap-1 mt-1">
+                        <div className="hidden md:flex flex-col gap-1 mt-1">
                           {[['#C16B45','PIX','39%'],['#E8A838','Crédito','22%'],['#7EB8C9','Débito','25%'],['#7DBF8E','Dinheiro','11%'],['#6B7280','Outros','3%']].map(([color, label, pct]) => (
                             <div key={label} className="flex items-center gap-1">
                               <span style={{ width: 5, height: 5, borderRadius: '50%', background: color, flexShrink: 0, display: 'inline-block' }}/>
