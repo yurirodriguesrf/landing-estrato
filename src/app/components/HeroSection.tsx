@@ -249,7 +249,6 @@ export default function HeroSection() {
                             <circle cx="28" cy="28" r="20" fill="none" stroke="#6B7280" strokeWidth="9"
                               strokeDasharray="3.8 121.9" strokeLinecap="butt" strokeDashoffset="-121.8"
                               transform="rotate(-90 28 28)"/>
-                            <text x="28" y="31" textAnchor="middle" fill="#F2F0E9" fontFamily="monospace" fontSize="8" fontWeight="700">39%</text>
                           </svg>
                         </div>
                         {/* Legend */}
