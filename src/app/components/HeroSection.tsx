@@ -227,7 +227,7 @@ export default function HeroSection() {
                         </div>
                         {/* Donut */}
                         <div className="flex-1 flex items-center justify-center" style={{ filter: 'drop-shadow(0 0 5px rgba(193,107,69,.6)) drop-shadow(0 0 12px rgba(193,107,69,.22))' }}>
-                          <svg width="56" height="56" viewBox="0 0 56 56" fill="none" aria-hidden="true">
+                          <svg width="44" height="44" viewBox="0 0 56 56" fill="none" aria-hidden="true">
                             <circle cx="28" cy="28" r="20" fill="none" stroke="#34373D" strokeWidth="9"/>
                             {/* PIX 39% — começa às 12h */}
                             <circle cx="28" cy="28" r="20" fill="none" stroke="#C16B45" strokeWidth="9"
