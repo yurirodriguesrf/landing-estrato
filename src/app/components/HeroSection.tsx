@@ -229,25 +229,25 @@ export default function HeroSection() {
                         <div className="flex-1 flex items-center justify-center" style={{ filter: 'drop-shadow(0 0 5px rgba(193,107,69,.6)) drop-shadow(0 0 12px rgba(193,107,69,.22))' }}>
                           <svg width="56" height="56" viewBox="0 0 56 56" fill="none" aria-hidden="true">
                             <circle cx="28" cy="28" r="20" fill="none" stroke="#34373D" strokeWidth="9"/>
-                            {/* PIX 39% */}
+                            {/* PIX 39% — começa às 12h */}
                             <circle cx="28" cy="28" r="20" fill="none" stroke="#C16B45" strokeWidth="9"
                               strokeDasharray="49.0 76.6" strokeLinecap="butt"
                               transform="rotate(-90 28 28)"/>
-                            {/* Crédito 22% */}
-                            <circle cx="28" cy="28" r="20" fill="none" stroke="#E8A838" strokeWidth="9"
-                              strokeDasharray="27.6 98.1" strokeLinecap="butt" strokeDashoffset="-49.0"
-                              transform="rotate(-90 28 28)"/>
-                            {/* Débito 25% */}
-                            <circle cx="28" cy="28" r="20" fill="none" stroke="#7EB8C9" strokeWidth="9"
-                              strokeDasharray="31.4 94.2" strokeLinecap="butt" strokeDashoffset="-76.6"
+                            {/* Outros 3% */}
+                            <circle cx="28" cy="28" r="20" fill="none" stroke="#6B7280" strokeWidth="9"
+                              strokeDasharray="3.8 121.9" strokeLinecap="butt" strokeDashoffset="-49.0"
                               transform="rotate(-90 28 28)"/>
                             {/* Dinheiro 11% */}
                             <circle cx="28" cy="28" r="20" fill="none" stroke="#7DBF8E" strokeWidth="9"
-                              strokeDasharray="13.8 111.8" strokeLinecap="butt" strokeDashoffset="-108.0"
+                              strokeDasharray="13.8 111.9" strokeLinecap="butt" strokeDashoffset="-52.8"
                               transform="rotate(-90 28 28)"/>
-                            {/* Outros 3% */}
-                            <circle cx="28" cy="28" r="20" fill="none" stroke="#6B7280" strokeWidth="9"
-                              strokeDasharray="3.8 121.9" strokeLinecap="butt" strokeDashoffset="-121.8"
+                            {/* Débito 25% */}
+                            <circle cx="28" cy="28" r="20" fill="none" stroke="#7EB8C9" strokeWidth="9"
+                              strokeDasharray="31.4 94.3" strokeLinecap="butt" strokeDashoffset="-66.6"
+                              transform="rotate(-90 28 28)"/>
+                            {/* Crédito 22% */}
+                            <circle cx="28" cy="28" r="20" fill="none" stroke="#E8A838" strokeWidth="9"
+                              strokeDasharray="27.6 98.1" strokeLinecap="butt" strokeDashoffset="-98.0"
                               transform="rotate(-90 28 28)"/>
                           </svg>
                         </div>
