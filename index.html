@@ -3,1215 +3,893 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Landing pages de alta conversão, agentes de IA no WhatsApp e tráfego pago para comércios locais que querem crescer.">
-  <title>Silverback Media Co. — Marketing Digital para Comércios Locais</title>
+  <title>Método Estrato — Gestão em Camadas para Cafeterias e Negócios de Alimentação</title>
+  <meta name="description" content="Sistema de inteligência de gestão para cafeterias, bistrôs, docerias e padarias artesanais. Quatro camadas — do operacional ao crescimento — para decisões com dado, não com impressão. 14 dias grátis, sem cartão.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://assine.metodoestrato.com/">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@500;600&family=Inter:wght@300;400&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+  <!-- Open Graph -->
+  <meta property="og:title" content="Método Estrato — Gestão em Camadas para Cafeterias">
+  <meta property="og:description" content="Sem planilha. Sem feeling. Sem fim de mês surpresa. Sistema de inteligência de gestão com IA para o seu café.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://assine.metodoestrato.com">
+  <meta property="og:image" content="https://assine.metodoestrato.com/og-image.png">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Método Estrato">
 
-  <style>
-    :root {
-      --white:   #FFFFFF;
-      --off:     #F5F5F5;
-      --surface: #F0F0F0;
-      --border:  rgba(0,0,0,0.08);
-      --border2: rgba(0,0,0,0.15);
-      --black:   #0A0A0A;
-      --gray:    #5A5A5A;
-      --silver:  #A8AAA9;
-      --silver2: #6B6B6B;
-      --ease:    cubic-bezier(0.22,1,0.36,1);
-    }
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Método Estrato — Gestão em Camadas para Cafeterias">
+  <meta name="twitter:description" content="Sem planilha. Sem feeling. Sem fim de mês surpresa.">
+  <meta name="twitter:image" content="https://assine.metodoestrato.com/og-image.png">
 
-    * { margin: 0; padding: 0; box-sizing: border-box; }
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="theme-color" content="#1F2124">
 
-    html { scroll-behavior: smooth; }
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com/">
+  <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Manrope:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 
-    body {
-      background: var(--white);
-      color: var(--black);
-      font-family: 'Inter', sans-serif;
-      font-weight: 300;
-      font-size: 16px;
-      line-height: 1.75;
-      -webkit-font-smoothing: antialiased;
-    }
+  <link rel="stylesheet" href="styles.css">
 
-    ::-webkit-scrollbar { width: 3px; }
-    ::-webkit-scrollbar-track { background: var(--off); }
-    ::-webkit-scrollbar-thumb { background: var(--silver); }
-
-    img { max-width: 100%; }
-    a { text-decoration: none; color: inherit; }
-    ul { list-style: none; }
-
-    .wrap {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 0 10vw;
-    }
-
-    /* ---------- Tipografia base ---------- */
-    .eyebrow {
-      font-family: 'Barlow Condensed', sans-serif;
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.28em;
-      text-transform: uppercase;
-      color: var(--silver2);
-    }
-
-    h2.section-title {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: clamp(52px, 8vw, 110px);
-      line-height: 0.95;
-      font-weight: 400;
-      letter-spacing: 0.01em;
-      color: var(--black);
-    }
-
-    /* ---------- Reveal ---------- */
-    [data-reveal] {
-      opacity: 0;
-      transform: translateY(24px);
-      transition: opacity 0.75s cubic-bezier(0.22,1,0.36,1),
-                  transform 0.75s cubic-bezier(0.22,1,0.36,1);
-      transition-delay: var(--d, 0s);
-    }
-    [data-reveal].in { opacity: 1; transform: translateY(0); }
-
-    /* ---------- Header ---------- */
-    .site-header {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      z-index: 100;
-      background: rgba(255,255,255,0.94);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border-bottom: 1px solid var(--border);
-      height: 72px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 0 48px;
-    }
-
-    .site-nav { display: flex; gap: 36px; }
-    .site-nav a {
-      font-family: 'Barlow Condensed', sans-serif;
-      font-size: 13px;
-      font-weight: 500;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      color: var(--silver2);
-      transition: color 0.25s;
-    }
-    .site-nav a:hover { color: var(--black); }
-
-    .header-cta {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 13px;
-      font-weight: 600;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      background: var(--black);
-      color: var(--white);
-      padding: 10px 26px;
-      transition: background 0.3s, color 0.3s;
-    }
-    .header-cta:hover { background: var(--silver); color: var(--black); }
-
-    /* ---------- Hero ---------- */
-    .hero {
-      min-height: 100vh;
-      padding-top: 72px;
-      background: var(--white);
-      overflow: hidden;
-      display: grid;
-      grid-template-columns: 55% 45%;
-      align-items: center;
-      gap: 0;
-    }
-
-    .hero-content { padding: 80px 48px 80px 10vw; }
-
-    .hero-eyebrow {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-    }
-    .hero-eyebrow::before {
-      content: '';
-      width: 40px;
-      height: 1px;
-      background: var(--silver);
-      opacity: 0.6;
-    }
-
-    .hero-vline {
-      width: 1px;
-      height: 72px;
-      background: var(--silver);
-      opacity: 0.3;
-      margin: 32px 0;
-    }
-
-    .hero h1 {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: clamp(80px, 13vw, 170px);
-      line-height: 0.9;
-      letter-spacing: 0.01em;
-      font-weight: 400;
-      color: var(--black);
-    }
-    .hero h1 .line { display: block; white-space: nowrap; }
-    .hero h1 .accent { color: var(--silver); }
-
-    .hero-sub {
-      font-family: 'Inter', sans-serif;
-      font-weight: 300;
-      font-size: 17px;
-      color: var(--gray);
-      max-width: 420px;
-      margin: 32px 0 48px;
-    }
-
-    .hero-ctas {
-      display: flex;
-      gap: 28px;
-      align-items: center;
-      flex-wrap: wrap;
-    }
-
-    .btn-primary {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 13px;
-      font-weight: 600;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      background: var(--black);
-      color: var(--white);
-      padding: 18px 44px;
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-      transition: background 0.3s, transform 0.3s;
-    }
-    .btn-primary:hover { background: var(--silver2); transform: translateY(-2px); }
-    .btn-primary svg { width: 18px; height: 18px; fill: var(--white); flex-shrink: 0; }
-
-    .link-secondary {
-      font-family: 'Inter', sans-serif;
-      font-weight: 400;
-      font-size: 14px;
-      color: var(--gray);
-      transition: color 0.25s;
-    }
-    .link-secondary:hover { color: var(--black); }
-
-    .hero-visual {
-      position: relative;
-      height: 100vh;
-      overflow: hidden;
-    }
-    .hero-visual img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center top;
-      display: block;
-    }
-    .hero-visual::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(to right, var(--white) 0%, transparent 30%);
-      z-index: 1;
-      pointer-events: none;
-    }
-
-    /* ---------- Problema ---------- */
-    .problema {
-      padding: 160px 0;
-      background: var(--white);
-      border-top: 1px solid var(--border);
-    }
-    .problema-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 80px;
-      align-items: start;
-    }
-    .problema h2 { margin: 24px 0 28px; }
-    .problema-text {
-      font-weight: 300;
-      color: var(--gray);
-      max-width: 460px;
-    }
-    .problema-quote {
-      margin-top: 40px;
-      border-left: 2px solid var(--silver);
-      padding-left: 28px;
-      font-family: 'Inter', sans-serif;
-      font-weight: 400;
-      font-size: 16px;
-      color: var(--black);
-      font-style: italic;
-    }
-
-    .pain-cards {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-    .pain-card {
-      background: var(--off);
-      border: 1px solid var(--border);
-      border-radius: 2px;
-      padding: 28px 32px;
-      display: flex;
-      gap: 20px;
-      align-items: flex-start;
-      transition: border-color 0.3s var(--ease), transform 0.3s var(--ease), box-shadow 0.3s var(--ease);
-    }
-    .pain-card:hover {
-      border-color: var(--silver);
-      transform: translateY(-4px);
-      box-shadow: 0 20px 48px rgba(0,0,0,0.06);
-    }
-    .pain-card svg {
-      width: 18px;
-      height: 18px;
-      stroke: var(--silver);
-      fill: none;
-      stroke-width: 1.5;
-      flex-shrink: 0;
-      margin-top: 4px;
-    }
-    .pain-card h3 {
-      font-family: 'Barlow Condensed', sans-serif;
-      font-weight: 600;
-      font-size: 20px;
-      color: var(--black);
-      margin-bottom: 6px;
-    }
-    .pain-card p {
-      font-weight: 300;
-      font-size: 13px;
-      color: var(--gray);
-      line-height: 1.65;
-    }
-
-    /* ---------- Manifesto ---------- */
-    .manifesto {
-      min-height: 85vh;
-      background: var(--off);
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      padding: 140px 0;
-    }
-    .manifesto-overlay {
-      position: absolute;
-      inset: 0;
-      z-index: 1;
-      background: radial-gradient(ellipse 55% 55% at 50% 50%,
-        rgba(245,245,245,0.6) 0%, transparent 70%);
-      pointer-events: none;
-    }
-    .manifesto-content {
-      position: relative;
-      z-index: 2;
-      text-align: center;
-      padding: 0 20px;
-    }
-    .manifesto h2 {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: clamp(60px, 10vw, 130px);
-      line-height: 0.95;
-      font-weight: 400;
-      color: var(--black);
-      margin: 24px 0 32px;
-    }
-    .manifesto p {
-      font-weight: 300;
-      font-size: 17px;
-      color: var(--gray);
-      max-width: 500px;
-      margin: 0 auto;
-      line-height: 1.8;
-    }
-
-    /* ---------- Serviços ---------- */
-    .servicos {
-      padding: 160px 0;
-      background: var(--white);
-      border-top: 1px solid var(--border);
-    }
-    .servicos-header {
-      max-width: 680px;
-      margin-bottom: 72px;
-    }
-    .servicos-header h2 { margin: 24px 0 20px; }
-    .servicos-header p { font-weight: 300; color: var(--gray); }
-
-    .bento {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      grid-template-areas:
-        "card1 card2"
-        "card1 card3"
-        "card4 card4";
-      gap: 16px;
-    }
-
-    .bento-card {
-      border: 1px solid var(--border);
-      padding: 48px 44px;
-      display: flex;
-      flex-direction: column;
-      transition: border-color 0.3s var(--ease), transform 0.3s var(--ease), box-shadow 0.3s var(--ease);
-    }
-    .bento-card:hover {
-      border-color: var(--silver);
-      transform: translateY(-6px);
-      box-shadow: 0 24px 64px rgba(0,0,0,0.08);
-    }
-
-    .card1 { grid-area: card1; background: var(--white); border-left: 2px solid var(--silver); }
-    .card2 { grid-area: card2; background: var(--off); }
-    .card3 { grid-area: card3; background: var(--off); }
-    .card4 {
-      grid-area: card4;
-      background: linear-gradient(135deg, var(--off), var(--white));
-      border-top: 2px solid var(--silver);
-    }
-
-    .card-label {
-      font-family: 'Barlow Condensed', sans-serif;
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.28em;
-      text-transform: uppercase;
-      color: var(--silver2);
-      margin-bottom: 16px;
-    }
-    .card-title {
-      font-family: 'Barlow Condensed', sans-serif;
-      font-weight: 600;
-      font-size: clamp(22px, 3vw, 34px);
-      line-height: 1.15;
-      color: var(--black);
-      margin-bottom: 16px;
-    }
-    .card-text {
-      font-weight: 300;
-      color: var(--gray);
-      margin-bottom: 28px;
-    }
-
-    .deliver-list {
-      margin-bottom: 32px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .deliver-list li {
-      display: flex;
-      gap: 16px;
-      align-items: center;
-      font-family: 'Inter', sans-serif;
-      font-size: 13px;
-      color: var(--gray);
-    }
-    .deliver-list li::before {
-      content: '';
-      width: 18px;
-      height: 1px;
-      background: var(--silver);
-      flex-shrink: 0;
-    }
-
-    .wireframe {
-      border: 1px solid var(--border);
-      background: var(--surface);
-      border-radius: 6px;
-      overflow: hidden;
-      margin-bottom: 32px;
-    }
-    .wireframe-bar {
-      padding: 10px 14px;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      gap: 6px;
-    }
-    .wireframe-bar i {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: rgba(0,0,0,0.12);
-    }
-    .wireframe-body {
-      padding: 20px 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .wf-line {
-      height: 8px;
-      border-radius: 2px;
-      background: rgba(0,0,0,0.08);
-    }
-    .wf-line.w70 { width: 70%; }
-    .wf-line.w85 { width: 85%; }
-    .wf-btn {
-      height: 22px;
-      width: 38%;
-      background: rgba(0,0,0,0.12);
-      border-radius: 2px;
-    }
-
-    .card-cta {
-      margin-top: auto;
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--black);
-      transition: color 0.25s;
-      align-self: flex-start;
-    }
-    .card-cta:hover { color: var(--silver2); }
-
-    .card3 svg.circles { align-self: center; margin-top: 28px; }
-
-    .report-grid {
-      display: grid;
-      grid-template-columns: 1.2fr 1fr;
-      gap: 48px;
-      align-items: center;
-    }
-    .report-badge {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      background: rgba(168,170,169,0.12);
-      border: 1px solid var(--border);
-      padding: 6px 16px;
-      color: var(--silver2);
-      display: inline-block;
-      margin-bottom: 20px;
-    }
-
-    .dashboard {
-      display: flex;
-      align-items: flex-end;
-      gap: 28px;
-      justify-content: center;
-      height: 160px;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 0;
-    }
-    .bar-wrap {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 10px;
-      height: 100%;
-      justify-content: flex-end;
-    }
-    .bar {
-      width: 38px;
-      background: var(--silver);
-      border-radius: 2px 2px 0 0;
-    }
-    .bar.b1 { height: 42%; opacity: 0.5; }
-    .bar.b2 { height: 68%; opacity: 0.75; }
-    .bar.b3 { height: 92%; opacity: 1; }
-    .bar-label {
-      font-family: 'Inter', sans-serif;
-      font-size: 10px;
-      color: var(--gray);
-      padding-bottom: 8px;
-    }
-
-    /* ---------- Chat ---------- */
-    .typing i {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: #8696a0;
-      animation: dotB 1.2s ease-in-out infinite;
-    }
-    .typing i:nth-child(2) { animation-delay: 0.15s; }
-    .typing i:nth-child(3) { animation-delay: 0.3s; }
-    @keyframes dotB {
-      0%, 60%, 100% { transform: scale(0.6); opacity: 0.5; }
-      30% { transform: scale(1); opacity: 1; }
-    }
-
-    .chat.play .msg { animation: msgIn 0.45s var(--ease) forwards; }
-    .chat.play .m1 { animation-delay: 0.4s; }
-    .chat.play .m3 { animation-delay: 2.8s; }
-    .chat.play .m4 { animation-delay: 4.2s; }
-    .chat.play .m5 { animation-delay: 5.8s; }
-    .chat.play .typing { animation: typingShow 7s linear forwards; }
-    @keyframes msgIn {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    @keyframes typingShow {
-      0%, 12% { opacity: 0; }
-      15%, 30% { opacity: 1; }
-      33%, 100% { opacity: 0; }
-    }
-
-    /* ---------- Automação ---------- */
-    .automacao {
-      padding: 160px 0;
-      background: var(--off);
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-    }
-    .automacao-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 80px;
-      align-items: center;
-    }
-    .automacao h2 { margin: 24px 0 24px; }
-    .automacao-text {
-      font-weight: 300;
-      color: var(--gray);
-      max-width: 480px;
-      margin-bottom: 36px;
-    }
-    .automacao-list {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      margin-bottom: 48px;
-    }
-    .automacao-list li {
-      display: flex;
-      gap: 18px;
-      align-items: flex-start;
-      font-family: 'Inter', sans-serif;
-      font-size: 15px;
-      color: var(--gray);
-    }
-    .automacao-list svg {
-      width: 16px;
-      height: 16px;
-      stroke: var(--silver);
-      fill: none;
-      stroke-width: 1.5;
-      flex-shrink: 0;
-      margin-top: 5px;
-    }
-
-    .btn-automacao {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 13px;
-      font-weight: 600;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      background: var(--black);
-      color: var(--white);
-      padding: 16px 40px;
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-      transition: background 0.3s;
-    }
-    .btn-automacao:hover { background: var(--silver2); }
-
-    /* ---------- CTA Final ---------- */
-    .cta-final {
-      padding: 180px 0;
-      background: var(--black);
-      text-align: center;
-      position: relative;
-      overflow: hidden;
-    }
-    .cta-final::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(ellipse 50% 60% at 50% 50%,
-        rgba(168,170,169,0.06) 0%, transparent 70%);
-      pointer-events: none;
-    }
-    .cta-final-content {
-      position: relative;
-      z-index: 1;
-      max-width: 680px;
-      margin: 0 auto;
-      padding: 0 20px;
-    }
-    .cta-final .eyebrow { color: var(--silver); }
-    .cta-final h2 {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: clamp(60px, 10vw, 120px);
-      line-height: 0.95;
-      font-weight: 400;
-      margin: 24px 0 24px;
-    }
-    .cta-final p {
-      font-weight: 300;
-      color: rgba(255,255,255,0.55);
-      max-width: 440px;
-      margin: 0 auto 52px;
-    }
-    .btn-final {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 13px;
-      font-weight: 600;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      background: var(--white);
-      color: var(--black);
-      padding: 20px 60px;
-      display: inline-flex;
-      align-items: center;
-      gap: 14px;
-      transition: background 0.3s, transform 0.3s;
-    }
-    .btn-final:hover { background: var(--silver); transform: translateY(-2px); }
-    .btn-final svg { width: 20px; height: 20px; fill: var(--black); flex-shrink: 0; }
-
-    /* ---------- Footer ---------- */
-    .site-footer {
-      background: var(--white);
-      border-top: 1px solid var(--border);
-      padding: 88px 0 52px;
-    }
-    .footer-grid {
-      display: grid;
-      grid-template-columns: 1.5fr 1fr 1fr;
-      gap: 64px;
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 0 10vw;
-    }
-    .footer-about {
-      font-weight: 300;
-      font-size: 14px;
-      color: var(--gray);
-      max-width: 280px;
-      line-height: 1.7;
-    }
-    .footer-tagline {
-      font-family: 'Barlow Condensed', sans-serif;
-      font-size: 13px;
-      color: var(--silver);
-      margin-top: 20px;
-      letter-spacing: 0.08em;
-    }
-    .footer-label {
-      font-family: 'Barlow Condensed', sans-serif;
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.25em;
-      text-transform: uppercase;
-      color: var(--silver2);
-      margin-bottom: 24px;
-    }
-    .footer-link, .footer-item {
-      font-family: 'Inter', sans-serif;
-      font-weight: 300;
-      font-size: 14px;
-      color: var(--gray);
-      display: block;
-      padding: 6px 0;
-    }
-    a.footer-link { transition: color 0.25s; }
-    a.footer-link:hover { color: var(--black); }
-    .footer-bottom {
-      border-top: 1px solid var(--border);
-      padding-top: 36px;
-      margin-top: 56px;
-      max-width: 1200px;
-      margin-left: auto;
-      margin-right: auto;
-      padding-left: 10vw;
-      padding-right: 10vw;
-      font-size: 11px;
-      color: var(--silver2);
-      letter-spacing: 0.04em;
-    }
-
-    /* ---------- Floating WhatsApp ---------- */
-    .wa-float {
-      position: fixed;
-      bottom: 32px;
-      right: 32px;
-      z-index: 200;
-      width: 60px;
-      height: 60px;
-      border-radius: 50%;
-      background: #25d366;
-      box-shadow: 0 8px 32px rgba(37,211,102,0.3);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: transform 0.3s var(--ease);
-    }
-    .wa-float:hover { transform: scale(1.08); }
-    .wa-float svg { width: 30px; height: 30px; fill: #fff; }
-    .wa-float::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      border-radius: 50%;
-      border: 1px solid rgba(37,211,102,0.3);
-      animation: waPulse 2s ease-out infinite;
-    }
-    @keyframes waPulse {
-      from { transform: scale(1); opacity: 1; }
-      to { transform: scale(1.65); opacity: 0; }
-    }
-
-    /* ---------- Responsivo ---------- */
-    @media (max-width: 900px) {
-      .site-header { padding: 0 20px; }
-      .site-nav { display: none; }
-
-      .hero {
-        grid-template-columns: 1fr;
-        min-height: auto;
-      }
-      .hero-content { padding: 120px 20px 80px; }
-      .hero-visual { display: none; }
-      .hero h1 .line { white-space: normal; }
-
-      .problema { padding: 96px 20px; }
-      .problema .wrap { padding: 0; }
-      .problema-grid { grid-template-columns: 1fr; gap: 52px; }
-
-      .manifesto { padding: 100px 20px; min-height: auto; }
-
-      .servicos { padding: 96px 20px; }
-      .servicos .wrap { padding: 0; }
-      .bento {
-        grid-template-columns: 1fr;
-        grid-template-areas:
-          "card1"
-          "card2"
-          "card3"
-          "card4";
-      }
-      .bento-card { padding: 32px 24px; }
-      .report-grid { grid-template-columns: 1fr; }
-
-      .automacao { padding: 96px 20px; }
-      .automacao .wrap { padding: 0; }
-      .automacao-grid { grid-template-columns: 1fr; gap: 52px; }
-
-      .cta-final { padding: 120px 20px; }
-
-      .site-footer { padding: 72px 20px 48px; }
-      .footer-grid { grid-template-columns: 1fr; gap: 44px; padding: 0; }
-      .footer-bottom { padding-left: 0; padding-right: 0; }
-
-      .wrap { padding: 0 20px; }
-    }
-  </style>
+  <!-- Structured data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Método Estrato",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web",
+    "description": "Sistema de gestão em camadas para cafeterias, docerias, padarias artesanais e bistrôs — controle operacional, financeiro, resultado e crescimento com apoio de inteligência artificial.",
+    "url": "https://assine.metodoestrato.com",
+    "offers": [
+      { "@type": "Offer", "name": "Plus", "price": "197.00", "priceCurrency": "BRL", "category": "monthly" },
+      { "@type": "Offer", "name": "Premium", "price": "447.00", "priceCurrency": "BRL", "category": "monthly" },
+      { "@type": "Offer", "name": "Pro", "price": "797.00", "priceCurrency": "BRL", "category": "monthly" },
+      { "@type": "Offer", "name": "Black", "price": "1497.00", "priceCurrency": "BRL", "category": "monthly" }
+    ],
+    "publisher": { "@type": "Organization", "name": "Silverback Media Co." }
+  }
+  </script>
 </head>
 <body>
+  <a href="#conteudo" class="skip-link">Pular para o conteúdo</a>
 
-  <!-- ================= HEADER ================= -->
-  <header class="site-header">
-    <a href="#" aria-label="Silverback Media Co.">
-      <img src="./logo.png" alt="Silverback Media Co."
-           style="height:44px; width:auto; display:block;">
-    </a>
-    <nav class="site-nav" aria-label="Navegação principal">
-      <a href="#servicos">Serviços</a>
-      <a href="#automacao">Automação</a>
-      <a href="#portfolio">Portfólio</a>
-      <a href="#contato">Contato</a>
-    </nav>
-    <a class="header-cta" href="https://wa.me/5521994790803?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Silverback%20Media%20Co.%20e%20quero%20saber%20mais%20sobre%20os%20servi%C3%A7os." target="_blank" rel="noopener noreferrer">Falar Agora</a>
-  </header>
-
-  <main>
-
-    <!-- ================= HERO ================= -->
-    <section class="hero">
-      <div class="hero-content">
-        <p class="eyebrow hero-eyebrow">Agência de Marketing Digital</p>
-        <div class="hero-vline" aria-hidden="true"></div>
-        <h1>
-          <span class="line">SEU NEGÓCIO</span>
-          <span class="line"><span class="accent">VISTO.</span> SEU</span>
-          <span class="line">CLIENTE</span>
-          <span class="line">ATENDIDO.</span>
-        </h1>
-        <p class="hero-sub">Landing pages, automação com IA e tráfego pago para
-comércios locais que querem crescer de verdade.</p>
-        <div class="hero-ctas">
-          <a class="btn-primary" href="https://wa.me/5521994790803?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Silverback%20Media%20Co.%20e%20quero%20saber%20mais%20sobre%20os%20servi%C3%A7os." target="_blank" rel="noopener noreferrer">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-            Falar no WhatsApp
-          </a>
-          <a class="link-secondary" href="#servicos">Ver serviços →</a>
-        </div>
-      </div>
-      <div class="hero-visual">
-        <img src="./hero.png" alt="">
-      </div>
-    </section>
-
-    <!-- ================= PROBLEMA ================= -->
-    <section class="problema">
-      <div class="wrap problema-grid">
-        <div data-reveal>
-          <p class="eyebrow">— O Problema</p>
-          <h2 class="section-title">SER BOM NÃO É SUFICIENTE</h2>
-          <p class="problema-text">Todos os dias, comércios locais excelentes perdem clientes
-para concorrentes que aparecem primeiro no digital.
-Não porque são melhores — mas porque são vistos.
-Quem não constrói presença, depende da sorte.</p>
-          <blockquote class="problema-quote">"O cliente que não encontra você, encontra outra pessoa."</blockquote>
-        </div>
-        <div class="pain-cards">
-          <article class="pain-card" data-reveal>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
-            <div>
-              <h3>Invisível no digital</h3>
-              <p>Seu negócio existe, mas quem procura online não encontra.
-Cada busca sem resposta é um cliente que foi para o concorrente.</p>
-            </div>
-          </article>
-          <article class="pain-card" data-reveal style="--d:0.1s">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-            <div>
-              <h3>Atendimento lento</h3>
-              <p>Mensagem sem resposta é venda perdida.
-Quem responde em horas compete com quem responde em segundos.</p>
-            </div>
-          </article>
-          <article class="pain-card" data-reveal style="--d:0.2s">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
-            <div>
-              <h3>Sem dados para decidir</h3>
-              <p>Investir sem medir é apostar no escuro.
-Sem números claros, cada decisão de marketing vira achismo.</p>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= MANIFESTO ================= -->
-    <section class="manifesto" id="manifesto">
-      <div id="parallax-gorilla" style="position:absolute;inset:0;
-        display:flex;align-items:center;justify-content:center;z-index:0;">
-        <img src="./olhos-do-gorila.png" alt=""
-             style="width:min(75vw,680px);height:auto;
-                    opacity:0.1;
-                    filter:grayscale(100%);
-                    mix-blend-mode:multiply;">
-      </div>
-      <div class="manifesto-overlay" aria-hidden="true"></div>
-      <div class="manifesto-content" data-reveal>
-        <p class="eyebrow">— Nossa Essência</p>
-        <h2>PRESENÇA REAL.<br>RESULTADO CONCRETO.</h2>
-        <p>Não fazemos marketing de aparência. Construímos percepção
-de valor para que o cliente certo encontre você,
-confie em você e escolha você.</p>
-      </div>
-    </section>
-
-    <!-- ================= SERVIÇOS ================= -->
-    <section class="servicos" id="servicos">
-      <div class="wrap">
-        <div class="servicos-header" data-reveal>
-          <p class="eyebrow">— O Que Fazemos</p>
-          <h2 class="section-title">SOLUÇÕES QUE GERAM RESULTADO</h2>
-          <p>Três frentes que trabalham juntas: atrair, atender e converter.</p>
-        </div>
-
-        <div class="bento">
-
-          <!-- CARD 01 -->
-          <article class="bento-card card1" data-reveal>
-            <p class="card-label">01 / Conversão</p>
-            <h3 class="card-title">Landing Page de Alta Conversão</h3>
-            <p class="card-text">Uma página construída para transformar visitante em cliente.
-Design intencional, copy estratégico e entrega rápida. Sem enrolação.</p>
-            <ul class="deliver-list">
-              <li>Design responsivo (mobile e desktop)</li>
-              <li>Copy orientado a resultado</li>
-              <li>Integração com WhatsApp</li>
-              <li>Revisões incluídas até aprovação</li>
-              <li>Entrega em até 7 dias úteis</li>
-            </ul>
-            <div class="wireframe" aria-hidden="true">
-              <div class="wireframe-bar"><i></i><i></i><i></i></div>
-              <div class="wireframe-body">
-                <div class="wf-line w70"></div>
-                <div class="wf-line w85"></div>
-                <div class="wf-line w70"></div>
-                <div class="wf-btn"></div>
-              </div>
-            </div>
-            <a class="card-cta" href="https://wa.me/5521994790803?text=Ol%C3%A1!%20Quero%20um%20or%C3%A7amento%20de%20landing%20page." target="_blank" rel="noopener noreferrer">Solicitar Orçamento →</a>
-          </article>
-
-          <!-- CARD 02 -->
-          <article class="bento-card card2" data-reveal style="--d:0.1s">
-            <p class="card-label">02 / Automação</p>
-            <h3 class="card-title">Agente de IA no WhatsApp</h3>
-            <p class="card-text">Seu negócio atendendo 24h, capturando leads e nunca
-deixando cliente sem resposta.</p>
-
-            <div class="phone chat" style="max-width:280px;margin:0 auto;
-              background:#0b141a;border-radius:18px;overflow:hidden;
-              box-shadow:0 24px 64px rgba(0,0,0,0.18);">
-
-              <div style="background:#1f2c34;display:flex;align-items:center;
-                gap:12px;padding:14px 16px;">
-                <div style="width:34px;height:34px;border-radius:50%;
-                  background:#005c4b;color:#fff;font-family:'Space Grotesk';
-                  font-size:12px;font-weight:600;display:flex;
-                  align-items:center;justify-content:center;flex-shrink:0;">SB</div>
-                <div>
-                  <div style="font-family:'Inter';font-size:13px;
-                    color:#e9edef;line-height:1.3;">Silverback</div>
-                  <div style="font-family:'Inter';font-size:10px;
-                    color:#25d366;">online</div>
-                </div>
-              </div>
-
-              <div class="chat-body" style="padding:16px 14px 20px;
-                display:flex;flex-direction:column;gap:10px;min-height:240px;
-                background:#0b141a;">
-                <div class="msg in m1" style="background:#1f2c34;color:#e9edef;
-                  border-radius:8px 8px 8px 2px;padding:9px 12px;
-                  font-family:'Inter';font-size:12.5px;max-width:82%;
-                  align-self:flex-start;opacity:0;transform:translateY(8px);">
-                  Oi! Vocês atendem fora do horário comercial?
-                </div>
-                <div class="typing" style="background:#1f2c34;align-self:flex-start;
-                  border-radius:8px 8px 8px 2px;padding:12px 14px;
-                  display:flex;gap:5px;opacity:0;">
-                  <i></i><i></i><i></i>
-                </div>
-                <div class="msg out m3" style="background:#005c4b;color:#e9edef;
-                  border-radius:8px 8px 2px 8px;padding:9px 12px;
-                  font-family:'Inter';font-size:12.5px;max-width:82%;
-                  align-self:flex-end;opacity:0;transform:translateY(8px);">
-                  Olá! Atendemos sim — nosso agente responde a qualquer hora.
-                </div>
-                <div class="msg in m4" style="background:#1f2c34;color:#e9edef;
-                  border-radius:8px 8px 8px 2px;padding:9px 12px;
-                  font-family:'Inter';font-size:12.5px;max-width:82%;
-                  align-self:flex-start;opacity:0;transform:translateY(8px);">
-                  Quero saber sobre agendamento
-                </div>
-                <div class="msg out m5" style="background:#005c4b;color:#e9edef;
-                  border-radius:8px 8px 2px 8px;padding:9px 12px;
-                  font-family:'Inter';font-size:12.5px;max-width:82%;
-                  align-self:flex-end;opacity:0;transform:translateY(8px);">
-                  Perfeito! Me diz seu nome e já organizo tudo por aqui.
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <!-- CARD 03 -->
-          <article class="bento-card card3" data-reveal style="--d:0.15s">
-            <p class="card-label">03 / Performance</p>
-            <h3 class="card-title">Tráfego Pago</h3>
-            <p class="card-text">Google e Meta Ads para colocar seu negócio na frente de
-quem já procura o que você oferece. Cada real com destino certo.</p>
-            <svg class="circles" viewBox="0 0 160 160" width="160" height="160" aria-hidden="true">
-              <circle cx="80" cy="80" r="18" fill="none" stroke="#A8AAA9" stroke-width="1.5" stroke-opacity="0.9"/>
-              <circle cx="80" cy="80" r="44" fill="none" stroke="#A8AAA9" stroke-width="1" stroke-opacity="0.45"/>
-              <circle cx="80" cy="80" r="70" fill="none" stroke="#A8AAA9" stroke-width="1" stroke-opacity="0.18"/>
-              <circle cx="80" cy="80" r="5" fill="#A8AAA9"/>
-            </svg>
-          </article>
-
-          <!-- CARD 04 -->
-          <article class="bento-card card4" data-reveal style="--d:0.1s">
-            <div class="report-grid">
-              <div>
-                <span class="report-badge">Incluso no Tráfego Pago</span>
-                <p class="card-label">04 / Transparência</p>
-                <h3 class="card-title">Relatório de Performance</h3>
-                <p class="card-text" style="margin-bottom:0;">Você sabe exatamente onde cada real foi, quantos clientes
-chegaram e o que está funcionando. Sem achismo, sem surpresa
-no fim do mês. Incluído em todo contrato de tráfego.</p>
-              </div>
-              <div class="dashboard" aria-hidden="true">
-                <div class="bar-wrap">
-                  <div class="bar b1"></div>
-                  <span class="bar-label">Alcance</span>
-                </div>
-                <div class="bar-wrap">
-                  <div class="bar b2"></div>
-                  <span class="bar-label">Cliques</span>
-                </div>
-                <div class="bar-wrap">
-                  <div class="bar b3"></div>
-                  <span class="bar-label">Contatos</span>
-                </div>
-              </div>
-            </div>
-          </article>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= AUTOMAÇÃO ================= -->
-    <section class="automacao" id="automacao">
-      <div class="wrap automacao-grid">
-        <div data-reveal>
-          <div style="display:flex;justify-content:center;align-items:center;">
-            <img src="./telefone.png" alt="Atendimento automatizado no WhatsApp"
-                 style="width:100%;max-width:380px;object-fit:contain;
-                        filter:drop-shadow(0 24px 64px rgba(0,0,0,0.14));
-                        display:block;">
-          </div>
-        </div>
-        <div data-reveal style="--d:0.1s">
-          <p class="eyebrow">— Tecnologia Aplicada</p>
-          <h2 class="section-title">A VELOCIDADE DITA QUEM LIDERA</h2>
-          <p class="automacao-text">Implementamos agentes de inteligência artificial que assumem
-o atendimento do seu negócio no WhatsApp. Respostas rápidas,
-qualificação de leads e encaminhamento de vendas, 24 horas por dia.</p>
-          <ul class="automacao-list">
-            <li>
-              <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-              Resposta ao cliente em segundos, a qualquer hora
-            </li>
-            <li>
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><polyline points="17 11 19 13 23 9"/></svg>
-              Qualificação automática e captura de leads
-            </li>
-            <li>
-              <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
-              Transferência para humano quando necessário
-            </li>
-            <li>
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-              Histórico de conversas organizado
-            </li>
-          </ul>
-          <a class="btn-automacao" href="https://wa.me/5521994790803?text=Quero%20automatizar%20meu%20atendimento%20com%20IA." target="_blank" rel="noopener noreferrer">Quero Automatizar</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= CTA FINAL ================= -->
-    <section class="cta-final" id="contato">
-      <div class="cta-final-content" data-reveal>
-        <p class="eyebrow">— Próximo Passo</p>
-        <h2>
-          <span style="color:#f0ede8">PRONTO PARA</span><br>
-          <span style="color:var(--silver)">CRESCER?</span>
-        </h2>
-        <p>Uma conversa rápida no WhatsApp é suficiente para começar.
-Sem formulário longo, sem compromisso.</p>
-        <a class="btn-final" href="https://wa.me/5521994790803?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Silverback%20Media%20Co.%20e%20quero%20saber%20mais%20sobre%20os%20servi%C3%A7os." target="_blank" rel="noopener noreferrer">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-          Falar no WhatsApp Agora
-        </a>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- ================= FOOTER ================= -->
-  <footer class="site-footer">
-    <div class="footer-grid">
-      <div>
-        <img src="./logo.png" alt="Silverback Media Co."
-             style="height:52px;width:auto;display:block;margin-bottom:24px;">
-        <p class="footer-about">Agência de marketing digital para comércios locais que querem
-crescer com presença, automação e performance.</p>
-        <p class="footer-tagline">Presença Digital · Automação com IA · Marketing de Performance</p>
-      </div>
-      <div>
-        <p class="footer-label">Navegação</p>
-        <a class="footer-link" href="#servicos">Serviços</a>
-        <a class="footer-link" href="#automacao">Automação</a>
-        <a class="footer-link" href="#portfolio">Portfólio</a>
-        <a class="footer-link" href="#contato">Contato</a>
-      </div>
-      <div>
-        <p class="footer-label">Contato</p>
-        <span class="footer-item">silverbackmedia.co@gmail.com</span>
-        <span class="footer-item">@silverbackmedia.co</span>
-        <span class="footer-item">(21) 99479-0803</span>
+  <!-- ═══════════════════════════════════════════
+       NAVBAR
+  ═══════════════════════════════════════════ -->
+  <header class="navbar" id="navbar">
+    <div class="navbar-inner">
+      <a href="#" class="brand" aria-label="Método Estrato — página inicial">
+        <span class="logo-mark" aria-hidden="true">ME</span>
+        <span class="brand-word">Método Estrato</span>
+      </a>
+      <div class="navbar-links">
+        <nav class="navbar-nav" aria-label="Navegação principal">
+          <a href="#camadas">As Camadas</a>
+          <a href="#estela">Estela IA</a>
+          <a href="#segmentos">Para quem é</a>
+          <a href="#planos">Planos</a>
+        </nav>
+        <a href="https://metodoestrato.com/criar-conta" class="btn-primary">Começar grátis</a>
+        <button class="nav-toggle" id="navToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobileDrawer">
+          <span class="nav-toggle-icon"><span></span><span></span><span></span></span>
+        </button>
       </div>
     </div>
-    <div class="footer-bottom">
-      © 2026 Silverback Media Co. Todos os direitos reservados.
+  </header>
+
+  <!-- Fora do <header> propositalmente: o header usa backdrop-filter, que cria um
+       novo containing block para descendentes position:fixed e quebraria este drawer. -->
+  <div class="mobile-drawer" id="mobileDrawer">
+    <nav aria-label="Navegação mobile">
+      <a href="#camadas">As Camadas</a>
+      <a href="#estela">Estela IA</a>
+      <a href="#comparativo">Comparativo</a>
+      <a href="#segmentos">Para quem é</a>
+      <a href="#planos">Planos</a>
+      <a href="#faq">Dúvidas</a>
+      <a href="https://metodoestrato.com/criar-conta" class="btn-primary">Começar 14 dias grátis</a>
+    </nav>
+  </div>
+
+  <main id="conteudo">
+    <!-- ═══════════════════════════════════════════
+         HERO
+    ═══════════════════════════════════════════ -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <div class="hero-badge reveal visible">
+              <span class="hero-badge-dot" aria-hidden="true"></span>
+              <span class="hero-badge-text">Gestão em camadas para cafeterias</span>
+            </div>
+            <h1 class="hero-headline reveal reveal-d1 visible">
+              Sem planilha.<br>
+              Sem <span class="italic-terracota">feeling.</span><br>
+              Sem fim de mês<br>
+              surpresa.
+            </h1>
+            <p class="hero-subtitle reveal reveal-d2 visible">
+              Quatro camadas de gestão para que cada decisão da sua cafeteria seja tomada com dado — não com impressão.
+            </p>
+            <div class="hero-cta-group reveal reveal-d3 visible">
+              <a href="https://metodoestrato.com/criar-conta" class="btn-primary btn-primary-lg">Começar 14 dias grátis →</a>
+              <a href="#como-funciona" class="btn-ghost">Ver como funciona</a>
+            </div>
+            <div class="hero-trust-row reveal reveal-d3 visible">
+              <span class="hero-trust-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>
+                Sem cartão de crédito
+              </span>
+              <span class="hero-trust-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>
+                Cancele quando quiser
+              </span>
+              <span class="hero-trust-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>
+                Dados protegidos — LGPD
+              </span>
+            </div>
+          </div>
+
+          <div class="reveal reveal-d2 visible">
+            <div class="mockup-window" role="img" aria-label="Ilustração do painel do Método Estrato mostrando faturamento, CMV, ticket médio e um insight da Estela">
+              <div class="mockup-titlebar" aria-hidden="true">
+                <span class="mockup-dot mockup-dot-red"></span>
+                <span class="mockup-dot mockup-dot-yellow"></span>
+                <span class="mockup-dot mockup-dot-green"></span>
+              </div>
+              <div class="mockup-body">
+                <div class="mockup-eyebrow mono">CAMADA 03 · RESULTADO</div>
+                <div class="mockup-title">Dashboard — junho de 2026</div>
+                <div class="mockup-kpi-grid">
+                  <div class="mockup-kpi">
+                    <div class="mockup-kpi-label">Faturamento</div>
+                    <div class="mockup-kpi-value">R$ 32.480</div>
+                    <div class="mockup-kpi-sub green">↑ 8% da meta</div>
+                  </div>
+                  <div class="mockup-kpi">
+                    <div class="mockup-kpi-label">CMV Médio</div>
+                    <div class="mockup-kpi-value">29,4%</div>
+                    <div class="mockup-kpi-sub green">↓ abaixo da meta</div>
+                  </div>
+                  <div class="mockup-kpi">
+                    <div class="mockup-kpi-label">Ticket Médio</div>
+                    <div class="mockup-kpi-value">R$ 26,90</div>
+                    <div class="mockup-kpi-sub terracota">↑ vs mês anterior</div>
+                  </div>
+                  <div class="mockup-kpi">
+                    <div class="mockup-kpi-label">Margem Op.</div>
+                    <div class="mockup-kpi-value">18,2%</div>
+                    <div class="mockup-kpi-sub green">meta: 15,0% ✓</div>
+                  </div>
+                </div>
+
+                <div class="mockup-chart">
+                  <div class="mockup-chart-header">
+                    <span class="mockup-chart-title mono">Faturamento diário</span>
+                    <span class="mockup-chart-period mono">33 dias</span>
+                  </div>
+                  <svg viewBox="0 0 480 110" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <defs>
+                      <filter id="neonBar" x="-60%" y="-60%" width="220%" height="220%">
+                        <feGaussianBlur stdDeviation="3.5" result="blur"/>
+                        <feMerge>
+                          <feMergeNode in="blur"/>
+                          <feMergeNode in="SourceGraphic"/>
+                        </feMerge>
+                      </filter>
+                      <filter id="neonBarHigh" x="-80%" y="-80%" width="260%" height="260%">
+                        <feGaussianBlur stdDeviation="7" result="blur"/>
+                        <feMerge>
+                          <feMergeNode in="blur"/>
+                          <feMergeNode in="SourceGraphic"/>
+                        </feMerge>
+                      </filter>
+                    </defs>
+                    <!-- Grid lines -->
+                    <line x1="36" y1="10" x2="476" y2="10" stroke="rgba(255,255,255,0.05)" stroke-width="0.5"/>
+                    <line x1="36" y1="35" x2="476" y2="35" stroke="rgba(255,255,255,0.05)" stroke-width="0.5"/>
+                    <line x1="36" y1="60" x2="476" y2="60" stroke="rgba(255,255,255,0.05)" stroke-width="0.5"/>
+                    <line x1="36" y1="85" x2="476" y2="85" stroke="rgba(255,255,255,0.07)" stroke-width="0.5"/>
+                    <!-- Y axis labels -->
+                    <text x="0" y="13" fill="rgba(255,255,255,0.22)" font-size="7" font-family="monospace">R$2k</text>
+                    <text x="0" y="38" fill="rgba(255,255,255,0.22)" font-size="7" font-family="monospace">R$1k</text>
+                    <text x="4" y="63" fill="rgba(255,255,255,0.22)" font-size="7" font-family="monospace">R$0k</text>
+                    <!-- Bars — neon orange/terracota -->
+                    <g fill="#C16B45" filter="url(#neonBar)">
+                      <rect x="36"  y="47" width="11" height="38" rx="2"/>
+                      <rect x="56"  y="43" width="11" height="42" rx="2"/>
+                      <rect x="76"  y="53" width="11" height="32" rx="2"/>
+                      <rect x="96"  y="38" width="11" height="47" rx="2"/>
+                      <rect x="116" y="35" width="11" height="50" rx="2"/>
+                      <rect x="136" y="48" width="11" height="37" rx="2"/>
+                      <rect x="156" y="30" width="11" height="55" rx="2"/>
+                      <rect x="176" y="33" width="11" height="52" rx="2"/>
+                      <rect x="196" y="27" width="11" height="58" rx="2"/>
+                      <rect x="216" y="40" width="11" height="45" rx="2"/>
+                      <rect x="236" y="20" width="11" height="65" rx="2"/>
+                      <rect x="256" y="24" width="11" height="61" rx="2"/>
+                      <rect x="276" y="30" width="11" height="55" rx="2"/>
+                      <rect x="296" y="28" width="11" height="57" rx="2"/>
+                      <rect x="316" y="36" width="11" height="49" rx="2"/>
+                      <rect x="336" y="22" width="11" height="63" rx="2"/>
+                      <rect x="356" y="27" width="11" height="58" rx="2"/>
+                      <rect x="376" y="15" width="11" height="70" rx="2"/>
+                      <rect x="396" y="18" width="11" height="67" rx="2"/>
+                      <rect x="416" y="23" width="11" height="62" rx="2"/>
+                    </g>
+                    <!-- Last bars — stronger neon highlight -->
+                    <g fill="#D97C52" filter="url(#neonBarHigh)">
+                      <rect x="436" y="13" width="11" height="72" rx="2"/>
+                      <rect x="456" y="10" width="11" height="75" rx="2"/>
+                    </g>
+                    <!-- X axis labels -->
+                    <text x="37"  y="101" fill="rgba(255,255,255,0.18)" font-size="6.5" font-family="monospace">01</text>
+                    <text x="137" y="101" fill="rgba(255,255,255,0.18)" font-size="6.5" font-family="monospace">08</text>
+                    <text x="237" y="101" fill="rgba(255,255,255,0.18)" font-size="6.5" font-family="monospace">15</text>
+                    <text x="337" y="101" fill="rgba(255,255,255,0.18)" font-size="6.5" font-family="monospace">22</text>
+                    <text x="437" y="101" fill="rgba(255,255,255,0.18)" font-size="6.5" font-family="monospace">29</text>
+                  </svg>
+                </div>
+
+                <div class="mockup-bottom-row">
+                  <div class="mockup-card-small">
+                    <div class="mockup-card-small-title mono">Eng. de cardápio</div>
+                    <div class="mockup-card-product">Cappuccino</div>
+                    <span class="badge-star mono">★ Estrela</span>
+                  </div>
+                  <div class="mockup-card-small">
+                    <div class="mockup-card-small-title mono">Estela IA</div>
+                    <div class="mockup-estela-row">
+                      <span class="avatar-estela avatar-estela--sm" aria-hidden="true">Estela</span>
+                      <div class="mockup-estela-text">CMV do espresso subiu 4% no período. Revise o fornecedor de grãos.</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         STATS BAR
+    ═══════════════════════════════════════════ -->
+    <section class="stats-bar" aria-label="Números do método">
+      <div class="stats-grid">
+        <div class="stat-item reveal">
+          <div class="stat-number mono" data-count="14">0</div>
+          <div class="stat-label">Dias grátis</div>
+        </div>
+        <div class="stat-item reveal reveal-d1">
+          <div class="stat-number mono" data-count="4">0</div>
+          <div class="stat-label">Camadas de gestão</div>
+        </div>
+        <div class="stat-item reveal reveal-d2">
+          <div class="stat-number mono" data-count="3" data-suffix="min">0</div>
+          <div class="stat-label">Por dia de fechamento</div>
+        </div>
+        <div class="stat-item reveal reveal-d3">
+          <div class="stat-number mono" data-count="0">0</div>
+          <div class="stat-label">Planilhas necessárias</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         PROBLEMA
+    ═══════════════════════════════════════════ -->
+    <section class="section" id="problema">
+      <div class="container">
+        <h2 class="section-title reveal">Faturamento alto não é<br>sinônimo de lucro.</h2>
+        <div class="problema-grid">
+          <div class="problema-card reveal reveal-d1">
+            <span class="problema-number mono">01</span>
+            <h3 class="problema-question">O cappuccino mais vendido pode ser o que mais te prejudica.</h3>
+            <p class="problema-text">Sem CMV real por produto, você nunca vai saber. E quando souber, pode ser tarde.</p>
+          </div>
+          <div class="problema-card reveal reveal-d2">
+            <span class="problema-number mono">02</span>
+            <h3 class="problema-question">O preço do insumo subiu. Você ainda não sabe o quanto isso custou.</h3>
+            <p class="problema-text">Sem controle de custos em tempo real, o impacto de cada reajuste só aparece no prejuízo do mês.</p>
+          </div>
+          <div class="problema-card reveal reveal-d3">
+            <span class="problema-number mono">03</span>
+            <h3 class="problema-question">Você descobre se bateu a meta só no dia 30.</h3>
+            <p class="problema-text">Sem acompanhamento diário, o fim do mês é sempre surpresa. E surpresas, no caixa, raramente são boas.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         COMO FUNCIONA
+    ═══════════════════════════════════════════ -->
+    <section class="section section-surface" id="como-funciona">
+      <div class="container">
+        <h2 class="section-title reveal">Do cadastro ao primeiro CMV real<br>em poucos minutos.</h2>
+        <div class="passos-grid">
+          <div class="passo-item reveal">
+            <div class="passo-num mono">1</div>
+            <h3 class="passo-title">Crie sua conta</h3>
+            <p class="passo-desc">14 dias grátis, sem cartão. O guia de início te acompanha etapa por etapa.</p>
+          </div>
+          <div class="passo-item reveal reveal-d1">
+            <div class="passo-num mono">2</div>
+            <h3 class="passo-title">Cadastre produtos e custos</h3>
+            <p class="passo-desc">Fichas técnicas com insumos reais. O sistema calcula o CMV de cada item.</p>
+          </div>
+          <div class="passo-item reveal reveal-d2">
+            <div class="passo-num mono">3</div>
+            <h3 class="passo-title">Feche o dia em 3 minutos</h3>
+            <p class="passo-desc">Faturamento, formas de pagamento e pronto. O hábito que alimenta tudo.</p>
+          </div>
+          <div class="passo-item reveal reveal-d3">
+            <div class="passo-num mono">4</div>
+            <h3 class="passo-title">Receba a análise da Estela</h3>
+            <p class="passo-desc">Insight semanal no e-mail, laudo completo todo mês. Sem precisar ir buscar.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         CAMADAS
+    ═══════════════════════════════════════════ -->
+    <section class="section section-surface" id="camadas">
+      <div class="container">
+        <span class="section-eyebrow reveal">O método</span>
+        <h2 class="section-title reveal">Gestão em Camadas.<br>Uma base para cada decisão.</h2>
+        <p class="section-subtitle reveal reveal-d1">Não é possível analisar resultado sem controle financeiro. Não é possível controlar finanças sem conhecer a operação. O Método Estrato estrutura essa lógica em quatro camadas interdependentes.</p>
+
+        <div class="camadas-stack">
+          <div class="camadas-line" aria-hidden="true">
+            <div class="camadas-line-pulse"></div>
+          </div>
+
+          <div class="camada-item reveal">
+            <div class="camada-number-wrap">
+              <div class="camada-number mono">01</div>
+            </div>
+            <div class="camada-content">
+              <div class="camada-label mono">CAMADA 01 · FUNDAÇÃO</div>
+              <h3 class="camada-name">Operacional</h3>
+              <p class="camada-desc">A fundação de tudo. Sem conhecer o custo real de cada produto, qualquer análise financeira é imprecisa. Aqui o sistema aprende o que sua cafeteria produz e quanto cada item verdadeiramente custa.</p>
+              <p class="camada-frase">"Sem ficha técnica precisa, qualquer análise financeira é um palpite."</p>
+              <div class="camada-tags">
+                <span class="camada-tag">Fornecedores</span>
+                <span class="camada-tag">Insumos com histórico de custo</span>
+                <span class="camada-tag">Fichas técnicas</span>
+                <span class="camada-tag">Parâmetros de extração</span>
+                <span class="camada-tag">Produtos do cardápio</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="camada-item reveal">
+            <div class="camada-number-wrap">
+              <div class="camada-number mono">02</div>
+            </div>
+            <div class="camada-content">
+              <div class="camada-label mono">CAMADA 02 · DISCIPLINA</div>
+              <h3 class="camada-name">Financeiro</h3>
+              <p class="camada-desc">A disciplina que sustenta o negócio. Com base operacional sólida, o controle financeiro vira uma rotina de 3 minutos por dia.</p>
+              <p class="camada-frase">"O fechamento de 3 minutos por dia é o hábito que separa quem sobrevive de quem cresce."</p>
+              <div class="camada-tags">
+                <span class="camada-tag">Fechamento diário</span>
+                <span class="camada-tag">Formas de pagamento</span>
+                <span class="camada-tag">Despesas por categoria</span>
+                <span class="camada-tag">DRE gerencial</span>
+                <span class="camada-tag">Metas mensais</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="camada-item reveal">
+            <div class="camada-number-wrap">
+              <div class="camada-number mono">03</div>
+            </div>
+            <div class="camada-content">
+              <div class="camada-label mono">CAMADA 03 · INTELIGÊNCIA</div>
+              <h3 class="camada-name">Resultado</h3>
+              <p class="camada-desc">A inteligência que transforma dado em decisão. CMV real por produto, alertas automáticos e o laudo da Estela — a IA que lê os números e diz o que fazer.</p>
+              <p class="camada-frase">"O resultado não é só um número. É o diagnóstico que orienta o próximo movimento."</p>
+              <div class="camada-tags">
+                <span class="camada-tag">Dashboard de indicadores</span>
+                <span class="camada-tag">CMV real</span>
+                <span class="camada-tag">Alertas automáticos</span>
+                <span class="camada-tag">Laudo mensal Estela</span>
+                <span class="camada-tag">Insights semanais por e-mail</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="camada-item reveal">
+            <div class="camada-number-wrap">
+              <div class="camada-number mono">04</div>
+            </div>
+            <div class="camada-content">
+              <div class="camada-label mono">CAMADA 04 · ESTRATÉGIA</div>
+              <h3 class="camada-name">Crescimento</h3>
+              <p class="camada-desc">A estratégia que só é possível com as três camadas anteriores funcionando. Quando operação, financeiro e resultado estão alinhados, a pergunta muda: não é mais "quanto sobrou?" — é "como crescer com sustentabilidade?"</p>
+              <p class="camada-frase">"Crescer sem base é construir sobre areia. Com as camadas alinhadas, escalar vira estratégia."</p>
+              <div class="camada-tags">
+                <span class="camada-tag">Plano de crescimento personalizado</span>
+                <span class="camada-tag">Reunião estratégica mensal</span>
+                <span class="camada-tag">Simulação de cenários</span>
+                <span class="camada-tag">Consultoria especializada</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         MANIFESTO — banda editorial (sem foto de banco de imagem)
+    ═══════════════════════════════════════════ -->
+    <!-- Quando houver uma foto real (dono de cafeteria, balcão, equipe), substituir
+         esta seção por uma imagem com overlay de contraste, conforme o Manual de
+         Marca (regra: nunca colocar o wordmark sobre foto sem overlay suficiente).
+         Autenticidade converte mais que banco de imagens. -->
+    <section class="manifesto">
+      <div class="manifesto-inner">
+        <span class="manifesto-label reveal">Nos bastidores, todos os dias</span>
+        <p class="manifesto-quote reveal reveal-d1">A gestão acontece depois que as luzes apagam e o caixa fecha. <em>É aí que o Método Estrato trabalha com você.</em></p>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         ESTELA
+    ═══════════════════════════════════════════ -->
+    <section class="section section-surface" id="estela">
+      <div class="container">
+        <div class="estela-grid">
+          <div>
+            <div class="estela-badge reveal">
+              <span class="avatar-estela" aria-hidden="true">Estela</span>
+              <div>
+                <div class="estela-badge-text" style="color: var(--text-main); font-weight: 600;">Estela</div>
+                <div class="estela-badge-text">Assistente de inteligência artificial</div>
+              </div>
+            </div>
+            <h2 class="estela-title reveal reveal-d1">Análise que entende<br>de cafeteria.</h2>
+            <p class="estela-para reveal reveal-d2">A Estela não é um chatbot genérico. Ela lê os dados reais do seu estabelecimento, cruzando as quatro camadas — operacional, financeiro, resultado e crescimento — para gerar insights que fazem sentido no contexto do seu negócio.</p>
+            <p class="estela-para reveal reveal-d3">Toda semana, um insight direto no seu e-mail. Todo mês, um laudo completo com diagnóstico e recomendações. Sem precisar ir buscar — o dado vem até você.</p>
+          </div>
+
+          <div class="reveal reveal-d2">
+            <div class="email-preview" role="img" aria-label="Exemplo de e-mail semanal enviado pela Estela com resumo de faturamento e um alerta de CMV">
+              <div class="email-header">
+                <div class="email-header-left">
+                  <span class="avatar-estela" aria-hidden="true">Estela</span>
+                  <div>
+                    <div class="email-sender">Estela · Método Estrato</div>
+                    <div class="email-address">naoresponda@metodoestrato.com</div>
+                  </div>
+                </div>
+                <div class="email-time mono">seg, 08:08</div>
+              </div>
+              <div class="email-subject">Seu insight da semana — Café Aurora</div>
+              <div class="email-body">
+                <p>Boa semana, Pedro. Você faturou R$ 8.420 — 12% acima da semana anterior. Sexta foi seu melhor dia (R$ 1.680). O PIX representou 58% das vendas.</p>
+                <div class="email-alert">
+                  <p>⚠ Atenção: sua ficha técnica do cappuccino 200ml está há 22 dias sem revisão. CMV teórico em 33,8%, acima da meta de 31%. A diferença equivale a R$ 142 de margem por semana.</p>
+                </div>
+                <a href="https://metodoestrato.com/criar-conta" class="email-cta">Ver no painel →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         COMPARATIVO
+    ═══════════════════════════════════════════ -->
+    <section class="section" id="comparativo">
+      <div class="container">
+        <h2 class="section-title reveal">O que muda com o Método Estrato.</h2>
+        <p class="section-subtitle reveal reveal-d1">A diferença entre decidir com dado e decidir no escuro.</p>
+
+        <div class="comparativo-grid">
+          <div class="comparativo-col sem reveal">
+            <div class="comparativo-heading">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+              Sem Método Estrato
+            </div>
+            <ul class="comparativo-list">
+              <li><svg class="comparativo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>Planilha desatualizada — ou nenhum controle</li>
+              <li><svg class="comparativo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>CMV estimado "no olho"</li>
+              <li><svg class="comparativo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>Resultado só no fechamento do mês</li>
+              <li><svg class="comparativo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>Preço definido no feeling</li>
+              <li><svg class="comparativo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>Reajuste de insumo descoberto tarde</li>
+              <li><svg class="comparativo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>Crescimento na tentativa, sem plano</li>
+            </ul>
+          </div>
+          <div class="comparativo-col com reveal reveal-d1">
+            <div class="comparativo-heading">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>
+              Com Método Estrato
+            </div>
+            <ul class="comparativo-list">
+              <li><svg class="comparativo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Fechamento diário em 3 minutos</li>
+              <li><svg class="comparativo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>CMV real, por produto, sempre atualizado</li>
+              <li><svg class="comparativo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Dashboard com resultado em tempo real</li>
+              <li><svg class="comparativo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Precificação com margem calculada</li>
+              <li><svg class="comparativo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Alerta automático de variação de custo</li>
+              <li><svg class="comparativo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Plano de crescimento com a Estela</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         SEGMENTOS — Para quem é
+    ═══════════════════════════════════════════ -->
+    <section class="section section-surface" id="segmentos">
+      <div class="container">
+        <h2 class="section-title reveal">Nascido no café.<br>Feito para o balcão.</h2>
+        <p class="section-subtitle reveal reveal-d1">O Método Estrato foi construído dentro da realidade das cafeterias — mas a lógica das camadas funciona para qualquer negócio de alimentação artesanal onde ficha técnica, CMV e margem decidem o jogo.</p>
+
+        <div class="segmentos-grid">
+          <div class="segmento-card destaque-segmento reveal">
+            <div class="segmento-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h13a3 3 0 0 1 0 6h-1"/><path d="M4 9v6a4 4 0 0 0 4 4h4a4 4 0 0 0 4-4V9"/><path d="M8 2c-.5 1 0 1.5-1 3M12 2c-.5 1 0 1.5-1 3"/></svg>
+            </div>
+            <h3 class="segmento-name">Cafeterias</h3>
+            <p class="segmento-desc">Do espresso ao método, cada extração com custo conhecido e margem calculada.</p>
+            <span class="segmento-tag-origem mono">Onde tudo começou</span>
+          </div>
+          <div class="segmento-card reveal reveal-d1">
+            <div class="segmento-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 10c0-3.5 2.7-6 6-6s6 2.5 6 6"/><path d="M4 10h16l-1.2 8.4a2 2 0 0 1-2 1.6H7.2a2 2 0 0 1-2-1.6L4 10Z"/><path d="M9 14h6"/></svg>
+            </div>
+            <h3 class="segmento-name">Padarias artesanais</h3>
+            <p class="segmento-desc">Fermentação longa, insumo caro, margem apertada. Cada grama de farinha tem que justificar o preço.</p>
+          </div>
+          <div class="segmento-card reveal reveal-d2">
+            <div class="segmento-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c1.5 0 2 1.2 2 2s-.7 1.6-.7 2.4c0 .6.4 1 1 1 .8 0 1.5-.6 2.2-.6 1 0 1.5.8 1.5 1.7 0 1-.7 1.5-1 2.5H7c-.3-1-1-1.5-1-2.5 0-.9.5-1.7 1.5-1.7.7 0 1.4.6 2.2.6.6 0 1-.4 1-1C10.7 8.6 10 8.2 10 7.2c0-.9.5-1.9 2-1.9Z"/><path d="M5 12h14l-1 7a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2l-1-7Z"/></svg>
+            </div>
+            <h3 class="segmento-name">Docerias &amp; confeitarias</h3>
+            <p class="segmento-desc">Fichas técnicas complexas e sazonalidade forte pedem controle de custo por receita.</p>
+          </div>
+          <div class="segmento-card reveal reveal-d3">
+            <div class="segmento-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3v7a2 2 0 0 0 2 2v9M7 3v9M9 3v9M17 3c-1.7 0-3 1.8-3 4s1 4 1 4v11"/></svg>
+            </div>
+            <h3 class="segmento-name">Bistrôs &amp; brunch</h3>
+            <p class="segmento-desc">Cardápio enxuto e experiência premium exigem saber exatamente o que dá lucro.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         PLANOS (com Garantia / risk-reversal antes do preço)
+    ═══════════════════════════════════════════ -->
+    <section class="section" id="planos">
+      <div class="container">
+        <div class="garantia reveal" style="margin-bottom: 72px;">
+          <div class="garantia-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l8 3v6c0 5-3.4 8.4-8 11-4.6-2.6-8-6-8-11V5l8-3z"/><path d="M9 12l2 2 4-4"/></svg>
+          </div>
+          <h2>Comece sem risco.</h2>
+          <p>Você só assina se enxergar valor real na operação do seu negócio. Sem burocracia para sair, sem multa, sem letra miúda.</p>
+          <div class="garantia-pillars">
+            <span class="garantia-pillar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>14 dias grátis</span>
+            <span class="garantia-pillar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Sem cartão de crédito</span>
+            <span class="garantia-pillar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Cancele quando quiser</span>
+            <span class="garantia-pillar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Pagamento seguro via Asaas</span>
+          </div>
+        </div>
+
+        <h2 class="section-title reveal">Escolha sua camada de entrada.</h2>
+        <p class="section-subtitle reveal reveal-d1">Cada plano inclui tudo do anterior. Comece pela base — ou vá direto para onde a Estela entra em campo no primeiro mês.</p>
+
+        <div class="planos-grid">
+          <div class="plano-card reveal">
+            <h3 class="plano-name">Plus</h3>
+            <div class="plano-price mono">R$ <span>197</span>/mês</div>
+            <p class="plano-desc">O controle que você precisa, sem o feeling.</p>
+            <ul class="plano-features">
+              <li>Dashboard financeiro</li>
+              <li>CMV por produto</li>
+              <li>Despesas e DRE</li>
+              <li>Calculadora de precificação</li>
+              <li>Produtos ilimitados</li>
+              <li>1 usuário</li>
+            </ul>
+            <a href="https://metodoestrato.com/criar-conta" class="plano-cta plano-cta-filled">Começar grátis →</a>
+          </div>
+
+          <div class="plano-card destaque reveal reveal-d1">
+            <span class="plano-badge mono">MAIS ESCOLHIDO</span>
+            <h3 class="plano-name">Premium</h3>
+            <div class="plano-price mono">R$ <span>447</span>/mês</div>
+            <p class="plano-desc">Tudo do Plus com a Estela em campo.</p>
+            <ul class="plano-features">
+              <li>Tudo do Plus</li>
+              <li>Laudo mensal da Estela (IA)</li>
+              <li>Insights semanais por e-mail</li>
+              <li>Alertas automáticos</li>
+              <li>Metas e acompanhamento</li>
+              <li>Até 3 usuários</li>
+            </ul>
+            <a href="https://metodoestrato.com/criar-conta" class="plano-cta plano-cta-filled">Começar grátis →</a>
+          </div>
+
+          <div class="plano-card reveal reveal-d2">
+            <h3 class="plano-name">Pro</h3>
+            <div class="plano-price mono">R$ <span>797</span>/mês</div>
+            <p class="plano-desc">Para quem quer escalar com acompanhamento.</p>
+            <ul class="plano-features">
+              <li>Tudo do Premium</li>
+              <li>Onboarding individual com consultor</li>
+              <li>Revisão trimestral</li>
+              <li>Até 5 usuários</li>
+            </ul>
+            <a href="https://metodoestrato.com/criar-conta" class="plano-cta plano-cta-filled">Começar grátis →</a>
+          </div>
+
+          <div class="plano-card reveal reveal-d3">
+            <h3 class="plano-name">Black</h3>
+            <div class="plano-price mono">R$ <span>1.497</span>/mês</div>
+            <p class="plano-desc">Co-gestão estratégica contínua.</p>
+            <ul class="plano-features">
+              <li>Tudo do Pro</li>
+              <li>Reunião estratégica mensal</li>
+              <li>Plano de crescimento personalizado</li>
+              <li>Análises de cenário sob demanda</li>
+            </ul>
+            <a href="https://metodoestrato.com/criar-conta" class="plano-cta plano-cta-filled">Começar grátis →</a>
+          </div>
+        </div>
+        <p class="planos-note reveal">14 dias de avaliação gratuita · Sem cartão de crédito · Cancele quando quiser</p>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         FAQ
+    ═══════════════════════════════════════════ -->
+    <section class="section section-surface" id="faq">
+      <div class="container section-header-center">
+        <h2 class="section-title reveal">Dúvidas comuns.</h2>
+        <p class="section-subtitle reveal reveal-d1">Se a sua não estiver aqui, escreva para contato@metodoestrato.com.</p>
+
+        <div class="faq-list">
+          <div class="faq-item reveal">
+            <button class="faq-question" id="faq-btn-1" aria-expanded="false" aria-controls="faq-answer-1">
+              <span>Preciso ter experiência em gestão financeira para usar?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer" id="faq-answer-1" role="region" aria-labelledby="faq-btn-1">
+              <div class="faq-answer-inner">Não. O Método Estrato foi desenhado para donos de cafeteria que não são financistas. O sistema guia você camada por camada, com linguagem clara e sem jargão. A Estela traduz os números em recomendações práticas — você toma a decisão, ela prepara o caminho.</div>
+            </div>
+          </div>
+
+          <div class="faq-item reveal">
+            <button class="faq-question" id="faq-btn-2" aria-expanded="false" aria-controls="faq-answer-2">
+              <span>Por que gestão em camadas? Não posso começar pelo resultado?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer" id="faq-answer-2" role="region" aria-labelledby="faq-btn-2">
+              <div class="faq-answer-inner">Pode — mas o resultado sem base é um número sem contexto. Sem saber o custo real de cada produto (Camada 01) e sem controle financeiro diário (Camada 02), os indicadores de resultado são imprecisos. As camadas existem para que cada dado construa sobre o anterior. É assim que a gestão deixa de ser reativa e vira estratégica.</div>
+            </div>
+          </div>
+
+          <div class="faq-item reveal">
+            <button class="faq-question" id="faq-btn-3" aria-expanded="false" aria-controls="faq-answer-3">
+              <span>Funciona para cafeteria pequena, com pouco movimento?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer" id="faq-answer-3" role="region" aria-labelledby="faq-btn-3">
+              <div class="faq-answer-inner">Especialmente para cafeterias pequenas. Quando o volume é baixo, cada ponto percentual de margem importa mais. O Método Estrato ajuda a identificar exatamente onde o dinheiro está indo — e onde ele poderia ficar. O fechamento diário leva 3 minutos, não importa o tamanho da operação.</div>
+            </div>
+          </div>
+
+          <div class="faq-item reveal">
+            <button class="faq-question" id="faq-btn-4" aria-expanded="false" aria-controls="faq-answer-4">
+              <span>O que é a Estela e como ela funciona?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer" id="faq-answer-4" role="region" aria-labelledby="faq-btn-4">
+              <div class="faq-answer-inner">A Estela é a assistente de inteligência artificial do Método Estrato. Ela analisa os dados das quatro camadas — operacional, financeiro, resultado e crescimento — e transforma isso em insights semanais enviados por e-mail e um laudo mensal completo. Ela não é um chatbot: é uma analista de dados especializada em cafeterias que trabalha nos bastidores para você.</div>
+            </div>
+          </div>
+
+          <div class="faq-item reveal">
+            <button class="faq-question" id="faq-btn-6" aria-expanded="false" aria-controls="faq-answer-6">
+              <span>Não tenho cafeteria — funciona para o meu negócio?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer" id="faq-answer-6" role="region" aria-labelledby="faq-btn-6">
+              <div class="faq-answer-inner">Se o seu negócio vive de produção artesanal com ficha técnica — padaria, doceria, confeitaria, bistrô, brunch — a lógica das camadas se aplica integralmente. O sistema foi construído dentro da realidade de cafeterias, mas o controle de insumos, CMV por produto e fechamento diário funciona da mesma forma para qualquer operação onde margem se decide no grama e no mililitro.</div>
+            </div>
+          </div>
+
+          <div class="faq-item reveal">
+            <button class="faq-question" id="faq-btn-7" aria-expanded="false" aria-controls="faq-answer-7">
+              <span>Meus dados estão seguros?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer" id="faq-answer-7" role="region" aria-labelledby="faq-btn-7">
+              <div class="faq-answer-inner">Sim. Seus dados são armazenados com criptografia em trânsito e em repouso, em conformidade com a LGPD. Não vendemos nem compartilhamos seus dados com terceiros para fins comerciais. Os pagamentos são processados com segurança pelo Asaas — não armazenamos dados de cartão de crédito.</div>
+            </div>
+          </div>
+
+          <div class="faq-item reveal">
+            <button class="faq-question" id="faq-btn-5" aria-expanded="false" aria-controls="faq-answer-5">
+              <span>Posso cancelar quando quiser?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer" id="faq-answer-5" role="region" aria-labelledby="faq-btn-5">
+              <div class="faq-answer-inner">Sim. Sem fidelidade, sem multa, sem burocracia. Você cancela direto no painel a qualquer momento. Acreditamos que, se o sistema entrega valor, você fica. Se não entrega, você não deveria ser obrigado a pagar por ele.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         CTA FINAL
+    ═══════════════════════════════════════════ -->
+    <section class="section cta-final">
+      <div class="container">
+        <div class="cta-final-content">
+          <h2 class="reveal">Construa a base.<br>Controle o resultado.<br>Cresça com estratégia.</h2>
+          <p class="cta-final-sub reveal reveal-d1">14 dias grátis. Sem cartão. Sem planilha. Sem fim de mês surpresa.</p>
+          <a href="https://metodoestrato.com/criar-conta" class="btn-primary btn-primary-lg reveal reveal-d2">Começar agora →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ═══════════════════════════════════════════
+       FOOTER
+  ═══════════════════════════════════════════ -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div>
+        <a href="#" class="brand" aria-label="Método Estrato — página inicial">
+          <span class="logo-mark logo-mark--sm" aria-hidden="true">ME</span>
+          <span class="brand-word brand-word--sm">Método Estrato</span>
+        </a>
+        <p class="footer-tagline">Feito no Brasil, para quem vive de balcão.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#" onclick="abrirModal('modal-termos');return false;">Termos de uso</a>
+        <a href="#" onclick="abrirModal('modal-privacidade');return false;">Política de privacidade</a>
+        <a href="mailto:contato@metodoestrato.com">Contato</a>
+        <a href="https://wa.me/5521920235398" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+    </div>
+    <div class="footer-bottom container">
+      © 2026 Método Estrato — Silverback Media Co. Todos os direitos reservados.
     </div>
   </footer>
 
-  <!-- ================= FLOATING WHATSAPP ================= -->
-  <a class="wa-float" href="https://wa.me/5521994790803" target="_blank" rel="noopener noreferrer" aria-label="Falar no WhatsApp">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  <!-- Sticky CTA mobile -->
+  <div class="sticky-cta" id="stickyCta">
+    <span class="sticky-cta-text">14 dias grátis<br>Sem cartão de crédito</span>
+    <a href="https://metodoestrato.com/criar-conta" class="btn-primary">Começar →</a>
+  </div>
+
+  <!-- WhatsApp Flutuante -->
+  <a href="https://wa.me/5521920235398?text=Ol%C3%A1%21%20Tenho%20interesse%20no%20M%C3%A9todo%20Estrato." class="whatsapp-float" target="_blank" rel="noopener" aria-label="Falar com a equipe pelo WhatsApp">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="white" aria-hidden="true">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+    </svg>
+    <span>Falar com a equipe</span>
   </a>
 
-  <script>
-    (function() {
-      var reduced = window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+  <!-- Modal Termos de Uso -->
+  <div class="modal-overlay" id="modal-termos" role="dialog" aria-modal="true" aria-labelledby="termos-titulo">
+    <div class="modal-box">
+      <div class="modal-header">
+        <button class="modal-fechar" onclick="fecharModal('modal-termos')" aria-label="Fechar">×</button>
+        <div class="modal-eyebrow">Documento legal</div>
+        <h1 class="modal-titulo" id="termos-titulo">Termos de Uso</h1>
+        <p class="modal-data">Última atualização: julho de 2026</p>
+      </div>
+      <div class="modal-body-scroll">
+      <div class="modal-corpo">
+        <p>Ao criar uma conta e utilizar o Método Estrato, você concorda com os termos descritos neste documento. Leia com atenção.</p>
 
-      /* Scroll reveal */
-      var els = document.querySelectorAll('[data-reveal]');
-      if (reduced || !('IntersectionObserver' in window)) {
-        els.forEach(function(e){ e.style.opacity=1; e.style.transform='none'; });
-      } else {
-        var io = new IntersectionObserver(function(entries){
-          entries.forEach(function(e){
-            if(e.isIntersecting){
-              e.target.classList.add('in');
-              io.unobserve(e.target);
-            }
-          });
-        },{ threshold:0.1, rootMargin:'0px 0px -60px 0px' });
-        els.forEach(function(e){ io.observe(e); });
-      }
+        <h2>1. Sobre o serviço</h2>
+        <p>O Método Estrato é um sistema de gestão em camadas desenvolvido pela Silverback Media Co., voltado para cafeterias, docerias, padarias artesanais e negócios de alimentação. O sistema oferece controle operacional, financeiro, análise de resultados e ferramentas de crescimento.</p>
 
-      /* Chat loop */
-      var chats = document.querySelectorAll('.chat');
-      function replayChat(){
-        chats.forEach(function(c){
-          c.classList.remove('play');
-          void c.offsetWidth;
-          c.classList.add('play');
-        });
-      }
-      if(!reduced){ replayChat(); setInterval(replayChat,11000); }
+        <h2>2. Conta e acesso</h2>
+        <p>Você é responsável pela segurança das suas credenciais de acesso. Não compartilhe sua senha. Caso identifique uso não autorizado da sua conta, entre em contato imediatamente pelo e-mail <a href="mailto:contato@metodoestrato.com">contato@metodoestrato.com</a>.</p>
 
-      /* Parallax gorila */
-      var pg = document.getElementById('parallax-gorilla');
-      var manifesto = document.getElementById('manifesto');
-      if(pg && manifesto && !reduced){
-        window.addEventListener('scroll',function(){
-          var r = manifesto.getBoundingClientRect();
-          if(r.bottom<0||r.top>window.innerHeight) return;
-          var p = (window.innerHeight-r.top)/(window.innerHeight+r.height)-0.5;
-          pg.style.transform='translateY('+Math.max(-40,Math.min(40,p*80))+'px)';
-        },{ passive:true });
-      }
-    })();
-  </script>
+        <h2>3. Planos e pagamento</h2>
+        <p>O Método Estrato oferece um período de avaliação gratuita de 14 dias, sem necessidade de cartão de crédito. Após esse período, a continuidade do serviço está condicionada à assinatura de um dos planos disponíveis. Os valores vigentes são os exibidos na tela de assinatura no momento da contratação.</p>
+        <p>Os pagamentos são processados com segurança pelo Asaas. Não armazenamos dados de cartão de crédito.</p>
 
+        <h2>4. Cancelamento</h2>
+        <p>Você pode cancelar sua assinatura a qualquer momento diretamente no painel, sem multa ou burocracia. O acesso permanece ativo até o fim do período já pago. Não há reembolso proporcional por dias não utilizados.</p>
+
+        <h2>5. Dados e privacidade</h2>
+        <p>O tratamento dos seus dados pessoais é regido pela nossa <a href="#" onclick="fecharModal('modal-termos');abrirModal('modal-privacidade');return false;">Política de Privacidade</a>. Não vendemos nem compartilhamos seus dados com terceiros para fins comerciais.</p>
+
+        <h2>6. Limitação de responsabilidade</h2>
+        <p>O Método Estrato é uma ferramenta de gestão e não substitui a orientação de um contador ou consultor financeiro. As análises geradas pela Estela (IA) são baseadas nos dados inseridos pelo usuário e têm caráter informativo.</p>
+
+        <h2>7. Alterações nestes termos</h2>
+        <p>Podemos atualizar estes termos periodicamente. Notificaremos usuários ativos sobre mudanças relevantes por e-mail com pelo menos 15 dias de antecedência.</p>
+
+        <h2>8. Contato</h2>
+        <p>Dúvidas sobre estes termos? Escreva para <a href="mailto:contato@metodoestrato.com">contato@metodoestrato.com</a>.</p>
+      </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Política de Privacidade -->
+  <div class="modal-overlay" id="modal-privacidade" role="dialog" aria-modal="true" aria-labelledby="privacidade-titulo">
+    <div class="modal-box">
+      <div class="modal-header">
+        <button class="modal-fechar" onclick="fecharModal('modal-privacidade')" aria-label="Fechar">×</button>
+        <div class="modal-eyebrow">Documento legal</div>
+        <h1 class="modal-titulo" id="privacidade-titulo">Política de Privacidade</h1>
+        <p class="modal-data">Última atualização: julho de 2026</p>
+      </div>
+      <div class="modal-body-scroll">
+      <div class="modal-corpo">
+        <p>Esta política descreve como a Silverback Media Co. coleta, usa e protege as informações pessoais dos usuários do Método Estrato, em conformidade com a Lei Geral de Proteção de Dados (LGPD — Lei 13.709/2018).</p>
+
+        <h2>1. Dados que coletamos</h2>
+        <ul>
+          <li><strong>Dados de cadastro:</strong> nome, e-mail e senha.</li>
+          <li><strong>Dados fiscais:</strong> CPF ou CNPJ, coletados apenas no momento da contratação de um plano pago, processados pelo Asaas.</li>
+          <li><strong>Dados operacionais:</strong> produtos, insumos, fichas técnicas, fechamentos diários e demais informações inseridas por você no sistema.</li>
+          <li><strong>Dados de uso:</strong> informações técnicas sobre como você utiliza o sistema (páginas acessadas, horários, dispositivo), usadas para melhorar a experiência.</li>
+        </ul>
+
+        <h2>2. Como usamos seus dados</h2>
+        <ul>
+          <li>Operar e melhorar o serviço.</li>
+          <li>Gerar análises e insights da Estela (IA), baseados nos dados que você inseriu.</li>
+          <li>Processar pagamentos e emitir cobranças, através do Asaas.</li>
+          <li>Enviar comunicações sobre o serviço (insights semanais, laudos mensais, avisos importantes).</li>
+        </ul>
+
+        <h2>3. Compartilhamento de dados</h2>
+        <p>Não vendemos seus dados. Compartilhamos informações apenas com:</p>
+        <ul>
+          <li><strong>Asaas:</strong> processamento de pagamentos.</li>
+          <li><strong>Anthropic:</strong> processamento das análises da Estela, sem armazenamento permanente dos seus dados pela Anthropic.</li>
+          <li><strong>Resend:</strong> envio de e-mails transacionais.</li>
+        </ul>
+
+        <h2>4. Armazenamento e segurança</h2>
+        <p>Seus dados são armazenados em servidores seguros (Supabase/AWS). Utilizamos criptografia em trânsito (HTTPS) e em repouso. Realizamos backups periódicos para prevenir perda de informações.</p>
+
+        <h2>5. Seus direitos (LGPD)</h2>
+        <p>Você tem direito a confirmar a existência de tratamento dos seus dados, acessar, corrigir, eliminar ou solicitar a portabilidade dos seus dados. Para exercer qualquer um desses direitos, entre em contato por <a href="mailto:contato@metodoestrato.com">contato@metodoestrato.com</a>.</p>
+
+        <h2>6. Cookies</h2>
+        <p>Utilizamos cookies essenciais para o funcionamento do sistema (sessão de login). Não utilizamos cookies de rastreamento publicitário.</p>
+
+        <h2>7. Retenção de dados</h2>
+        <p>Seus dados operacionais são mantidos enquanto sua conta estiver ativa. Após o cancelamento, os dados são retidos por 90 dias e então eliminados, salvo obrigação legal em contrário.</p>
+
+        <h2>8. Contato e DPO</h2>
+        <p>Para questões relacionadas à privacidade dos seus dados, entre em contato pelo e-mail <a href="mailto:contato@metodoestrato.com">contato@metodoestrato.com</a>.</p>
+      </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js" defer></script>
 </body>
 </html>
