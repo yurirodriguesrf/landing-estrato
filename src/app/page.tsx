@@ -204,6 +204,13 @@ function Manifesto() {
 // ─── Estela ───────────────────────────────────────────────────────────────────
 
 function EstelaSection() {
+  const chips = [
+    "Como está minha margem este mês?",
+    "Quais são minhas maiores despesas?",
+    "Estou no caminho para bater a meta?",
+    "O que posso fazer para melhorar o resultado?",
+  ];
+
   return (
     <section className="py-14 md:py-24 bg-[#272A2E]" id="estela">
       <div className="max-w-6xl mx-auto px-6">
@@ -237,11 +244,36 @@ function EstelaSection() {
               A Estela não é um chatbot genérico. Ela lê os dados reais do seu estabelecimento, cruzando as quatro camadas — operacional, financeiro, resultado e crescimento — para gerar insights que fazem sentido no contexto do seu negócio.
             </p>
             <p
-              className="text-[#F2F0E9]/70 text-base leading-relaxed"
+              className="text-[#F2F0E9]/70 text-base leading-relaxed mb-8"
               style={{ fontFamily: "var(--font-sans)" }}
             >
               Toda semana, um insight direto no seu e-mail. Todo mês, um laudo completo com diagnóstico e recomendações — gerado a partir dos seus fechamentos reais, disponível a partir de 7 dias de dados. Sem precisar ir buscar — o dado vem até você.
             </p>
+
+            {/* Chat conversacional */}
+            <h3
+              className="text-[#F2F0E9] text-xl md:text-2xl mb-3"
+              style={{ fontFamily: "var(--font-serif)" }}
+            >
+              Pergunte. A Estela responde com os seus dados.
+            </h3>
+            <p
+              className="text-[#F2F0E9]/70 text-base leading-relaxed mb-5"
+              style={{ fontFamily: "var(--font-sans)" }}
+            >
+              Além dos laudos mensais e insights semanais, a Estela responde perguntas em tempo real sobre o seu negócio. Sem precisar saber qual relatório abrir.
+            </p>
+            <div className="flex flex-wrap gap-2">
+              {chips.map((chip) => (
+                <span
+                  key={chip}
+                  className="text-xs px-3 py-1.5 rounded-full border border-[#C16B45]/40 text-[#F2F0E9]/70"
+                  style={{ fontFamily: "var(--font-sans)" }}
+                >
+                  {chip}
+                </span>
+              ))}
+            </div>
           </div>
 
           {/* Right — Email preview (proporção 4:5) */}
@@ -315,6 +347,69 @@ function EstelaSection() {
   );
 }
 
+// ─── Estela Em Ação ───────────────────────────────────────────────────────────
+
+function EstelaEmAcao() {
+  const messages = [
+    { role: "user", text: "Como está minha margem este mês?" },
+    { role: "estela", text: "Sua margem bruta em julho está em 61,3% — R$2.840 acima da meta. O Cappuccino 200ml está puxando bem. 👍" },
+    { role: "user", text: "Qual produto menos lucra?" },
+    { role: "estela", text: "O Americano tem CMV de 78% — está classificado como Abacaxi. Com o volume atual, você perde R$4,20 por unidade vendida." },
+    { role: "user", text: "O que eu faço com isso?" },
+    { role: "estela", text: "Reajuste o Americano em R$3 ou retire do cardápio. Com o volume atual, um reajuste de R$3 representa +R$420 no resultado do mês." },
+  ];
+
+  return (
+    <section className="py-14 md:py-24 bg-[#1F2124]" id="estela-em-acao">
+      <div className="max-w-6xl mx-auto px-6">
+        <h2
+          className="text-[#F2F0E9] text-3xl md:text-4xl text-center mb-3"
+          style={{ fontFamily: "var(--font-serif)" }}
+        >
+          Veja a Estela em ação.
+        </h2>
+        <p
+          className="text-[#F2F0E9]/60 text-center mb-12 text-base"
+          style={{ fontFamily: "var(--font-sans)" }}
+        >
+          Uma conversa real, com dados reais do seu negócio.
+        </p>
+
+        <div className="max-w-[480px] mx-auto flex flex-col gap-3">
+          {messages.map((msg, i) => (
+            msg.role === "user" ? (
+              <div key={i} className="flex justify-end">
+                <div
+                  className="bg-[#C16B45] text-white text-sm leading-relaxed px-4 py-3 rounded-2xl rounded-tr-sm max-w-[80%]"
+                  style={{ fontFamily: "var(--font-sans)" }}
+                >
+                  {msg.text}
+                </div>
+              </div>
+            ) : (
+              <div key={i} className="flex items-end gap-2.5">
+                <span
+                  className="w-8 h-8 min-w-[32px] rounded-full bg-[#C16B45] flex items-center justify-center text-[#F2F0E9] flex-shrink-0"
+                  style={{ fontFamily: "'DM Serif Display', serif", fontSize: 6.5, letterSpacing: "-0.02em", paddingTop: "0.1em" }}
+                  aria-hidden="true"
+                >
+                  Estela
+                </span>
+                <div
+                  className="bg-[#2E3237] text-[#F2F0E9]/90 text-sm leading-relaxed px-4 py-3 rounded-2xl rounded-bl-sm max-w-[80%]"
+                  style={{ fontFamily: "var(--font-sans)" }}
+                >
+                  {msg.text}
+                </div>
+              </div>
+            )
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 // ─── Comparativo ──────────────────────────────────────────────────────────────
 
 function Comparativo() {
@@ -333,6 +428,9 @@ function Comparativo() {
     "Precificação com margem calculada",
     "Alerta automático de variação de custo",
     "Plano de crescimento com a Estela",
+    "A Estela responde suas perguntas com os seus próprios dados, em tempo real",
+    "Você sabe o EBITDA real do seu café, não só o faturamento",
+    "Simula o impacto de qualquer reajuste de preço antes de decidir",
   ];
 
   return (
@@ -522,7 +620,7 @@ function Planos() {
       price: "197",
       subtitle: "O ponto de partida.",
       desc: "Você para de operar no escuro.",
-      features: ["Dashboard financeiro", "CMV por produto", "Despesas e DRE", "Calculadora de precificação", "Produtos ilimitados", "1 usuário"],
+      features: ["Dashboard financeiro", "CMV por produto", "Despesas e DRE", "Calculadora de precificação", "Desperdício diário", "Faturamento por turno", "Produtos ilimitados", "1 usuário"],
     },
     {
       name: "Premium",
@@ -531,7 +629,7 @@ function Planos() {
       desc: "Você não precisa mais saber qual pergunta fazer.",
       badge: "MAIS ESCOLHIDO",
       destaque: true,
-      features: ["Tudo do Plus", "Laudo mensal da Estela (IA)", "Insights semanais por e-mail", "Alertas automáticos", "Metas e acompanhamento", "Até 3 usuários"],
+      features: ["Tudo do Plus", "Estela conversacional em tempo real", "Laudo mensal da Estela (IA)", "Insights semanais por e-mail", "Alertas automáticos", "EBITDA e margens destacadas no DRE", "Simulador de cenário de precificação", "Abertura e fechamento de loja", "Faturamento por hora operada", "Metas e acompanhamento", "Até 3 usuários"],
     },
     {
       name: "Pro",
@@ -784,6 +882,7 @@ export default function Page() {
         <EstratoNome />
         <Manifesto />
         <EstelaSection />
+        <EstelaEmAcao />
         <Comparativo />
         <Segmentos />
         <Planos />
