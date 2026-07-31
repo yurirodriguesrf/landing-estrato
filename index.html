@@ -46,10 +46,7 @@
     "description": "Sistema de gestão em camadas para cafeterias, docerias, padarias artesanais e bistrôs — controle operacional, financeiro, resultado e crescimento com apoio de inteligência artificial.",
     "url": "https://assine.metodoestrato.com",
     "offers": [
-      { "@type": "Offer", "name": "Plus", "price": "197.00", "priceCurrency": "BRL", "category": "monthly" },
-      { "@type": "Offer", "name": "Premium", "price": "447.00", "priceCurrency": "BRL", "category": "monthly" },
-      { "@type": "Offer", "name": "Pro", "price": "797.00", "priceCurrency": "BRL", "category": "monthly" },
-      { "@type": "Offer", "name": "Black", "price": "1497.00", "priceCurrency": "BRL", "category": "monthly" }
+      { "@type": "Offer", "name": "Método Estrato", "price": "197.00", "priceCurrency": "BRL", "category": "monthly" }
     ],
     "publisher": { "@type": "Organization", "name": "Silverback Media Co." }
   }
@@ -594,66 +591,39 @@
         </div>
 
         <h2 class="section-title reveal">Escolha sua camada de entrada.</h2>
-        <p class="section-subtitle reveal reveal-d1">Cada plano inclui tudo do anterior. Comece pela base — ou vá direto para onde a Estela entra em campo no primeiro mês.</p>
+        <p class="section-subtitle reveal reveal-d1">Acesso completo a todas as camadas e à Estela desde o primeiro dia. Escolha entre mensal ou anual com desconto.</p>
 
-        <div class="planos-grid">
-          <div class="plano-card reveal">
-            <h3 class="plano-name">Plus</h3>
-            <div class="plano-price mono">R$ <span>197</span>/mês</div>
-            <p class="plano-desc">O controle que você precisa, sem o feeling.</p>
-            <ul class="plano-features">
-              <li>Dashboard financeiro</li>
-              <li>CMV por produto</li>
-              <li>Despesas e DRE</li>
-              <li>Calculadora de precificação</li>
-              <li>Produtos ilimitados</li>
-              <li>1 usuário</li>
-            </ul>
-            <a href="https://metodoestrato.com/criar-conta" class="plano-cta plano-cta-filled">Começar grátis →</a>
-          </div>
+        <div class="planos-toggle-wrap reveal reveal-d1">
+          <button class="planos-toggle-btn active" id="toggle-mensal" onclick="setPlanoToggle('mensal')">Mensal</button>
+          <button class="planos-toggle-btn" id="toggle-anual" onclick="setPlanoToggle('anual')">Anual</button>
+        </div>
 
+        <div class="planos-grid planos-grid-single">
           <div class="plano-card destaque reveal reveal-d1">
-            <span class="plano-badge mono">MAIS ESCOLHIDO</span>
-            <h3 class="plano-name">Premium</h3>
-            <div class="plano-price mono">R$ <span>447</span>/mês</div>
-            <p class="plano-desc">Tudo do Plus com a Estela em campo.</p>
+            <span class="plano-badge mono plano-economia" id="plano-economia" style="display:none;">Economize R$ 600 no ano</span>
+            <h3 class="plano-name">Método Estrato</h3>
+            <div class="plano-price mono" id="plano-price">R$ <span>197</span>/mês</div>
+            <p class="plano-desc">Todas as camadas. A Estela em campo. Sem planos confusos.</p>
             <ul class="plano-features">
-              <li>Tudo do Plus</li>
+              <li>Dashboard financeiro completo (DRE e Despesas)</li>
+              <li>CMV real por produto, sempre atualizado</li>
+              <li>Fichas técnicas e produtos ilimitados</li>
               <li>Laudo mensal da Estela (IA)</li>
               <li>Insights semanais por e-mail</li>
-              <li>Alertas automáticos</li>
-              <li>Metas e acompanhamento</li>
+              <li>Alertas automáticos de variação de custo</li>
+              <li>Fechamento diário em 3 minutos</li>
               <li>Até 3 usuários</li>
             </ul>
-            <a href="https://metodoestrato.com/criar-conta" class="plano-cta plano-cta-filled">Começar grátis →</a>
-          </div>
-
-          <div class="plano-card reveal reveal-d2">
-            <h3 class="plano-name">Pro</h3>
-            <div class="plano-price mono">R$ <span>797</span>/mês</div>
-            <p class="plano-desc">Para quem quer escalar com acompanhamento.</p>
-            <ul class="plano-features">
-              <li>Tudo do Premium</li>
-              <li>Onboarding individual com consultor</li>
-              <li>Revisão trimestral</li>
-              <li>Até 5 usuários</li>
-            </ul>
-            <a href="https://metodoestrato.com/criar-conta" class="plano-cta plano-cta-filled">Começar grátis →</a>
-          </div>
-
-          <div class="plano-card reveal reveal-d3">
-            <h3 class="plano-name">Black</h3>
-            <div class="plano-price mono">R$ <span>1.497</span>/mês</div>
-            <p class="plano-desc">Co-gestão estratégica contínua.</p>
-            <ul class="plano-features">
-              <li>Tudo do Pro</li>
-              <li>Reunião estratégica mensal</li>
-              <li>Plano de crescimento personalizado</li>
-              <li>Análises de cenário sob demanda</li>
-            </ul>
-            <a href="https://metodoestrato.com/criar-conta" class="plano-cta plano-cta-filled">Começar grátis →</a>
+            <a href="https://metodoestrato.com/criar-conta" class="plano-cta plano-cta-filled">Começar 14 dias grátis →</a>
           </div>
         </div>
+
+        <div class="planos-consultoria reveal">
+          <h3 class="planos-consultoria-title">Quer um olhar técnico no seu negócio?</h3>
+          <p class="planos-consultoria-text">Para quem já fatura bem e quer análise especializada diretamente nos números da sua operação. A consultoria estratégica é vendida separadamente.</p>
+          <a href="https://wa.me/5521920235398" class="plano-cta" target="_blank" rel="noopener">Falar sobre consultoria</a>
+        </div>
+
         <p class="planos-note reveal">14 dias de avaliação gratuita · Sem cartão de crédito · Cancele quando quiser</p>
       </div>
     </section>

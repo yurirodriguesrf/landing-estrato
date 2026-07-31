@@ -201,3 +201,23 @@
     }
   });
 })();
+
+
+window.setPlanoToggle = function (modo) {
+  var priceEl = document.getElementById('plano-price');
+  var economiaEl = document.getElementById('plano-economia');
+  var btnMensal = document.getElementById('toggle-mensal');
+  var btnAnual = document.getElementById('toggle-anual');
+  if (!priceEl) return;
+  if (modo === 'anual') {
+    priceEl.innerHTML = '12x de R$ <span>147</span>';
+    if (economiaEl) economiaEl.style.display = '';
+    if (btnMensal) btnMensal.classList.remove('active');
+    if (btnAnual) btnAnual.classList.add('active');
+  } else {
+    priceEl.innerHTML = 'R$ <span>197</span>/mês';
+    if (economiaEl) economiaEl.style.display = 'none';
+    if (btnMensal) btnMensal.classList.add('active');
+    if (btnAnual) btnAnual.classList.remove('active');
+  }
+};
