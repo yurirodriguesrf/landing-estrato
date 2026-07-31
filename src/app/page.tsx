@@ -5,6 +5,7 @@ import StickyCtaMobile from "./components/StickyCtaMobile";
 import FooterWithModals from "./components/FooterWithModals";
 import HeroSection from "./components/HeroSection";
 import CamadasSection from "./components/CamadasSection";
+import PlanosSection from "./components/PlanosSection";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 
@@ -513,180 +514,7 @@ function Segmentos() {
   );
 }
 
-// ─── Planos ───────────────────────────────────────────────────────────────────
-
-function Planos() {
-  const planos = [
-    {
-      name: "Plus",
-      price: "197",
-      subtitle: "O ponto de partida.",
-      desc: "Você para de operar no escuro.",
-      features: ["Dashboard financeiro", "CMV por produto", "Despesas e DRE", "Calculadora de precificação", "Produtos ilimitados", "1 usuário"],
-    },
-    {
-      name: "Premium",
-      price: "447",
-      subtitle: "Onde os dados viram decisão.",
-      desc: "Você não precisa mais saber qual pergunta fazer.",
-      badge: "MAIS ESCOLHIDO",
-      destaque: true,
-      features: ["Tudo do Plus", "Laudo mensal da Estela (IA)", "Insights semanais por e-mail", "Alertas automáticos", "Metas e acompanhamento", "Até 3 usuários"],
-    },
-    {
-      name: "Pro",
-      price: "797",
-      subtitle: "Para quem está pronto para crescer.",
-      desc: "Um consultor no seu time, sem o custo de um consultor.",
-      features: ["Tudo do Premium", "Onboarding individual com consultor", "Revisão trimestral", "Até 5 usuários"],
-    },
-    {
-      name: "Black",
-      price: "1.497",
-      subtitle: "Co-gestão estratégica contínua.",
-      desc: "Para quem já entende que gestão séria precisa de olhar externo e direcionamento constante.",
-      features: ["Tudo do Pro", "Reunião estratégica mensal", "Plano de crescimento personalizado", "Análises de cenário sob demanda"],
-    },
-  ];
-
-  return (
-    <section className="py-14 md:py-24" id="planos">
-      <div className="max-w-6xl mx-auto px-6">
-        {/* Garantia */}
-        <Card className="mb-16 max-w-2xl mx-auto text-center">
-          <CardHeader className="items-center pb-2">
-            <div
-              className="w-12 h-12 rounded-full border-2 border-[#C16B45] flex items-center justify-center mb-2 text-[#C16B45]"
-              aria-hidden="true"
-            >
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                <path d="M12 2l8 3v6c0 5-3.4 8.4-8 11-4.6-2.6-8-6-8-11V5l8-3z" />
-                <path d="M9 12l2 2 4-4" />
-              </svg>
-            </div>
-            <CardTitle
-              className="text-2xl"
-              style={{ fontFamily: "var(--font-serif)", fontWeight: 400 }}
-            >
-              Comece sem risco.
-            </CardTitle>
-            <CardDescription
-              className="text-sm leading-relaxed max-w-sm"
-              style={{ fontFamily: "var(--font-sans)" }}
-            >
-              Você só assina se enxergar valor real na operação do seu negócio. Sem burocracia para sair, sem multa, sem letra miúda.
-            </CardDescription>
-          </CardHeader>
-          <CardContent className="flex flex-wrap justify-center gap-4 pt-2">
-            {["14 dias grátis", "Sem cartão de crédito", "Cancele quando quiser", "Pagamento seguro via Asaas"].map((item) => (
-              <span
-                key={item}
-                className="flex items-center gap-1.5 text-[#F2F0E9]/70 text-sm"
-                style={{ fontFamily: "var(--font-sans)" }}
-              >
-                <CheckIcon className="text-[#C16B45]" />
-                {item}
-              </span>
-            ))}
-          </CardContent>
-        </Card>
-
-        <h2
-          className="text-[#F2F0E9] text-3xl md:text-4xl text-center mb-3"
-          style={{ fontFamily: "var(--font-serif)" }}
-        >
-          Escolha sua camada de entrada.
-        </h2>
-        <p
-          className="text-[#F2F0E9]/60 text-center mb-12 text-base"
-          style={{ fontFamily: "var(--font-sans)" }}
-        >
-          Cada plano inclui tudo do anterior. Comece pela base — ou vá direto para onde a Estela entra em campo no primeiro mês.
-        </p>
-
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          {planos.map(({ name, price, subtitle, desc, features, badge, destaque }) => (
-            <Card
-              key={name}
-              className={`flex flex-col relative ${
-                destaque ? "border-[#C16B45]" : ""
-              }`}
-            >
-              {badge && (
-                <span
-                  className="absolute -top-3 left-1/2 -translate-x-1/2 bg-[#C16B45] text-white text-[10px] font-semibold px-3 py-1 rounded-full uppercase tracking-wider whitespace-nowrap"
-                  style={{ fontFamily: "var(--font-mono)" }}
-                >
-                  {badge}
-                </span>
-              )}
-              <CardHeader className="pb-3">
-                <CardTitle
-                  className="text-lg"
-                  style={{ fontFamily: "var(--font-sans)" }}
-                >
-                  {name}
-                </CardTitle>
-                <div
-                  className="text-[#F2F0E9] text-2xl font-bold tabular-nums"
-                  style={{ fontFamily: "var(--font-mono)" }}
-                >
-                  R$ <span className="text-3xl">{price}</span>/mês
-                </div>
-                {subtitle && (
-                  <p
-                    className="text-[#F2F0E9]/90 text-sm font-semibold mt-1"
-                    style={{ fontFamily: "var(--font-sans)" }}
-                  >
-                    {subtitle}
-                  </p>
-                )}
-                <CardDescription style={{ fontFamily: "var(--font-sans)" }}>
-                  {desc}
-                </CardDescription>
-              </CardHeader>
-              <CardContent className="flex-1">
-                <ul className="flex flex-col gap-2.5">
-                  {features.map((f) => (
-                    <li
-                      key={f}
-                      className="flex items-start gap-2 text-[#F2F0E9]/70 text-sm"
-                      style={{ fontFamily: "var(--font-sans)" }}
-                    >
-                      <CheckIcon className="text-[#C16B45] mt-0.5" />
-                      {f}
-                    </li>
-                  ))}
-                </ul>
-              </CardContent>
-              <CardFooter>
-                <Button
-                  variant={destaque ? "default" : "outline"}
-                  className="w-full"
-                  asChild
-                >
-                  <a
-                    href="https://metodoestrato.com/criar-conta"
-                    style={{ fontFamily: "var(--font-sans)" }}
-                  >
-                    Começar grátis →
-                  </a>
-                </Button>
-              </CardFooter>
-            </Card>
-          ))}
-        </div>
-
-        <p
-          className="text-center text-[#F2F0E9]/40 text-xs mt-8"
-          style={{ fontFamily: "var(--font-sans)" }}
-        >
-          14 dias de avaliação gratuita · Sem cartão de crédito · Cancele quando quiser · Trial inclui até 30 produtos
-        </p>
-      </div>
-    </section>
-  );
-}
+// ─── Planos — ver src/app/components/PlanosSection.tsx ───────────────────────
 
 // ─── FAQ ──────────────────────────────────────────────────────────────────────
 
@@ -786,7 +614,7 @@ export default function Page() {
         <EstelaSection />
         <Comparativo />
         <Segmentos />
-        <Planos />
+        <PlanosSection />
         <Faq />
         <CtaFinal />
       </main>
