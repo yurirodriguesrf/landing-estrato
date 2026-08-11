@@ -25,7 +25,12 @@ const camadas = [
     name: "Operacional",
     desc: "Primeiro, organizar o chão de fábrica. Produtos, insumos, fichas técnicas, tempo de preparo. Sem isso, qualquer número financeiro é mentira.",
     quote: '"Sem ficha técnica precisa, qualquer análise financeira é um palpite."',
-    tags: ["Fornecedores", "Insumos com histórico de custo", "Fichas técnicas", "Parâmetros de extração", "Produtos do cardápio"],
+    tags: ["Fornecedores", "Insumos com histórico de custo", "Fichas técnicas", "Produtos do cardápio"],
+    extraBlock: {
+      title: "Perfil de Café (exclusivo para cafeterias de especialidade)",
+      body: "Grão, origem, processo, pontuação SCA — vinculados ao produto do cardápio. Dose, moagem, temperatura, tempo de extração e rendimento registrados por bebida. A ficha técnica que o barista reproduz. O protocolo que o dono controla.",
+      tags: ["Origem", "Processo", "Pontuação SCA", "Método de preparo", "Parâmetros de extração", "Composição da bebida"],
+    },
   },
   {
     num: "02",
@@ -40,8 +45,13 @@ const camadas = [
     label: "CAMADA 03",
     name: "Resultado",
     desc: "Agora os dados falam. Quais produtos lucram de verdade. Onde está o desperdício. O que está puxando a margem para baixo. A Estela traduz tudo isso em ações concretas.",
-    quote: '"O resultado não é só um número. É o diagnóstico que orienta o próximo movimento."',
-    tags: ["Dashboard de indicadores", "CMV real", "Alertas automáticos", "Laudo mensal Estela", "Insights semanais por e-mail"],
+    quote: '"Saber o faturamento não basta. Você precisa saber qual produto no seu cardápio está pagando a conta — e qual está comendo a margem dos outros."',
+    tags: ["Dashboard de indicadores", "CMV real por produto", "Alertas automáticos de variação de custo", "Engenharia de Cardápio", "Laudo mensal Estela", "Insights semanais por e-mail"],
+    extraBlock: {
+      title: "Engenharia de Cardápio",
+      body: "Todo produto do seu cardápio classificado por margem e volume: Campeões, Âncoras, Apostas e Revisão Urgente. Você vê de um olhar o que defender, o que comunicar melhor e o que reformular. E quando um produto muda de categoria — o sistema avisa antes que você perceba no caixa.",
+      tags: [],
+    },
   },
   {
     num: "04",
@@ -121,7 +131,7 @@ export default function CamadasSection() {
           />
 
           <div className="flex flex-col gap-12">
-            {camadas.map(({ num, label, name, desc, quote, tags }) => (
+            {camadas.map(({ num, label, name, desc, quote, tags, extraBlock }) => (
               <div key={num} className="camada-card relative">
                 {/* Dot */}
                 <div
@@ -161,6 +171,29 @@ export default function CamadasSection() {
                       <Tag key={t}>{t}</Tag>
                     ))}
                   </div>
+                  {extraBlock && (
+                    <div className="mt-5 border-t border-[#2E3237] pt-5">
+                      <p
+                        className="text-[#C16B45] text-xs font-semibold uppercase tracking-widest mb-2"
+                        style={{ fontFamily: "var(--font-mono)" }}
+                      >
+                        {extraBlock.title}
+                      </p>
+                      <p
+                        className="text-[#F2F0E9]/60 text-sm leading-relaxed mb-3"
+                        style={{ fontFamily: "var(--font-sans)" }}
+                      >
+                        {extraBlock.body}
+                      </p>
+                      {extraBlock.tags.length > 0 && (
+                        <div className="flex flex-wrap gap-2">
+                          {extraBlock.tags.map((t) => (
+                            <Tag key={t}>{t}</Tag>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  )}
                 </div>
               </div>
             ))}

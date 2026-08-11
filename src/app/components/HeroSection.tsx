@@ -70,7 +70,7 @@ export default function HeroSection() {
                 className="text-[#F2F0E9]/70 text-xs"
                 style={{ fontFamily: "var(--font-sans)" }}
               >
-                Inteligência de gestão para cafeterias
+                Inteligência de gestão para cafeterias de especialidade e confeitarias artesanais
               </span>
             </div>
 
@@ -87,7 +87,7 @@ export default function HeroSection() {
               className="hero-stagger text-[#F2F0E9]/70 text-lg leading-relaxed mb-8"
               style={{ fontFamily: "var(--font-sans)" }}
             >
-              O Método Estrato transforma o movimento do dia a dia em inteligência de gestão — para você saber exatamente onde está perdendo dinheiro, o que está funcionando e qual é o próximo passo.
+              O Método Estrato transforma o movimento do dia a dia em inteligência de gestão — para o dono de cafeteria ou confeitaria saber exatamente onde está perdendo margem, o que está funcionando e qual é o próximo passo.
             </p>
 
             <div className="hero-stagger flex flex-wrap gap-3 mb-6">

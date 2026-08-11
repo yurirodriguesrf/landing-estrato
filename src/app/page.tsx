@@ -71,6 +71,11 @@ function Problema() {
       question: "Você descobre se bateu a meta só no dia 30.",
       text: "Sem acompanhamento diário, o fim do mês é sempre surpresa. E surpresas, no caixa, raramente são boas.",
     },
+    {
+      num: "04",
+      question: "Você fecha a encomenda pelo WhatsApp e só descobre o prejuízo depois que entrega.",
+      text: "Sem ficha técnica atualizada por receita, o preço que você cobrou semana passada pode não cobrir o insumo que você comprou essa semana. E você não tem como saber até fechar o mês — ou até perceber que o caixa não fecha.",
+    },
   ];
 
   return (
@@ -82,7 +87,7 @@ function Problema() {
         >
           Faturamento alto não é<br />sinônimo de lucro.
         </h2>
-        <div className="grid md:grid-cols-3 gap-6">
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
           {cards.map(({ num, question, text }) => (
             <div
               key={num}
@@ -300,6 +305,28 @@ function EstelaSection() {
                     ⚠ Atenção: sua ficha técnica do cappuccino 200ml está há 22 dias sem revisão. CMV teórico em 33,8%, acima da meta de 31%. A diferença equivale a R$ 142 de margem por semana.
                   </p>
                 </div>
+                {/* Date anticipation block */}
+                <div className="border-t border-[#2E3237]" />
+                <div className="bg-[#272A2E] border border-[#C16B45]/30 rounded-lg p-4">
+                  <p
+                    className="text-[#F2F0E9]/80 text-sm font-semibold leading-relaxed mb-2"
+                    style={{ fontFamily: "var(--font-sans)" }}
+                  >
+                    PRÓXIMA DATA: DIA DAS MÃES — 18 dias
+                  </p>
+                  <p
+                    className="text-[#F2F0E9]/70 text-sm leading-relaxed"
+                    style={{ fontFamily: "var(--font-sans)" }}
+                  >
+                    Operacional: confira o estoque de leite integral e cápsulas descartáveis — os insumos com maior saída nesse período. Um pedido feito essa semana evita ruptura no pico.
+                  </p>
+                  <p
+                    className="text-[#F2F0E9]/70 text-sm leading-relaxed mt-2"
+                    style={{ fontFamily: "var(--font-sans)" }}
+                  >
+                    Comercial: se você trabalha com reserva de horário ou menu especial para a data, comunique agora. A semana que antecede o feriado tende a ser a de maior volume de tentativa de reserva — e a de maior frustração quando está lotado.
+                  </p>
+                </div>
                 <a
                   href="https://metodoestrato.com/criar-conta"
                   className="inline-block bg-[#C16B45] hover:bg-[#A85A38] text-white text-sm font-semibold px-5 py-2.5 rounded transition-colors no-underline text-center"
@@ -438,7 +465,7 @@ function Segmentos() {
     },
     {
       name: "Docerias & confeitarias",
-      desc: "Fichas técnicas complexas e sazonalidade forte pedem controle de custo por receita.",
+      desc: "Quem vende por encomenda precisa saber o custo de cada receita antes de mandar o preço no WhatsApp — não depois de entregar o bolo. Ficha técnica atualizada, CMV por receita e alerta quando o insumo sobe são o que separa a confeiteira que cresce da que trabalha muito e não sabe por que não sobra.",
       icon: (
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-8 h-8">
           <path d="M12 3c1.5 0 2 1.2 2 2s-.7 1.6-.7 2.4c0 .6.4 1 1 1 .8 0 1.5-.6 2.2-.6 1 0 1.5.8 1.5 1.7 0 1-.7 1.5-1 2.5H7c-.3-1-1-1.5-1-2.5 0-.9.5-1.7 1.5-1.7.7 0 1.4.6 2.2.6.6 0 1-.4 1-1C10.7 8.6 10 8.2 10 7.2c0-.9.5-1.9 2-1.9Z" />

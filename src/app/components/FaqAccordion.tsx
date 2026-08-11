@@ -21,6 +21,12 @@ const FAQS = [
       "Pode — mas o resultado sem base é um número sem contexto. Sem saber o custo real de cada produto (Camada 01) e sem controle financeiro diário (Camada 02), os indicadores de resultado são imprecisos. As camadas existem para que cada dado construa sobre o anterior. É assim que a gestão deixa de ser reativa e vira estratégica.",
   },
   {
+    id: "2b",
+    question: "Sou confeiteira, vendo pelo WhatsApp e ainda uso planilha. Isso funciona para mim?",
+    answer:
+      "Funciona — e é exatamente para esse momento. O sistema começa pelo que você já tem: os produtos que você vende e os insumos que você compra. A partir daí, as fichas técnicas calculam o CMV real de cada receita. Quando o preço do chocolate subir, você sabe em quantos reais isso impactou a sua caixa de brigadeiro antes de mandar a tabela nova para o cliente.\n\nO fechamento diário leva 3 minutos — você registra o que entrou e o que foi vendido. A Estela consolida tudo e te avisa quando algo saiu do lugar. Não substitui sua planilha com uma planilha maior. Substitui com um hábito de 3 minutos que alimenta análise real.",
+  },
+  {
     id: "3",
     question: "Funciona para cafeteria pequena, com pouco movimento?",
     answer:

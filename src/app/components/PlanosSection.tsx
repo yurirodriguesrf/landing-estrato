@@ -116,6 +116,13 @@ export default function PlanosSection() {
           </div>
         </div>
 
+        <p
+          className="text-[#F2F0E9]/60 text-center mb-10 text-sm max-w-xl mx-auto leading-relaxed"
+          style={{ fontFamily: "var(--font-sans)" }}
+        >
+          Ferramentas isoladas de ficha técnica custam entre R$ 15 e R$ 80 por mês — e param na precificação. O Método Estrato cobre operacional, financeiro, resultado e crescimento em uma estrutura integrada, com a Estela analisando tudo junto. O preço reflete isso.
+        </p>
+
         {/* Card único */}
         <div className="max-w-md mx-auto">
           <Card className="flex flex-col relative border-[#C16B45]">
