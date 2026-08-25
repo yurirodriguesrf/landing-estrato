@@ -90,7 +90,7 @@ export default function PlanosSection() {
 
         {/* Toggle */}
         <div className="flex justify-center mb-10">
-          <div className="flex bg-[#272A2E] border border-[#2E3237] rounded-full p-1 gap-1">
+          <div className="flex bg-[#15171A] border border-[#262B2E] rounded-full p-1 gap-1">
             <button
               onClick={() => setModo("mensal")}
               className={`px-6 py-2 rounded-full text-sm font-semibold transition-colors ${
@@ -178,7 +178,7 @@ export default function PlanosSection() {
         </div>
 
         {/* Consultoria */}
-        <div className="max-w-md mx-auto mt-8 text-center bg-[#272A2E] border border-[#2E3237] rounded-xl p-7">
+        <div className="max-w-md mx-auto mt-8 text-center bg-[#15171A] border border-[#262B2E] rounded-xl p-7">
           <h3
             className="text-[#F2F0E9] font-semibold text-base mb-2"
             style={{ fontFamily: "var(--font-sans)" }}

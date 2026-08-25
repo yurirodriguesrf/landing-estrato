@@ -17,14 +17,14 @@
 }
 
 @theme inline {
-  /* Brand Colors */
-  --color-estrato-black: #1F2124;
+  /* Brand Colors — corte mineral: rocha fria, terracota como único calor */
+  --color-estrato-black: #0B0C0D;
   --color-estrato-cream: #F2F0E9;
   --color-estrato-terracota: #C16B45;
-  --color-estrato-surface: #2A2D32;
-  --color-estrato-elevated: #34373D;
-  --color-estrato-border: #3A3D42;
-  --color-estrato-muted: #7C7972;
+  --color-estrato-surface: #15171A;
+  --color-estrato-elevated: #1C2023;
+  --color-estrato-border: #262B2E;
+  --color-estrato-muted: #6E7679;
   --color-estrato-green: #6B9C7A;
   --color-estrato-warning: #C9923A;
   --color-estrato-danger: #A85252;
@@ -35,15 +35,172 @@
   --font-mono: "JetBrains Mono", "Courier New", monospace;
 }
 
+:root {
+  /* Ground — rocha, do mais raso ao mais profundo */
+  --rock: #0B0C0D;
+  --sediment: #15171A;
+  --silt: #1C2023;
+  --seam: #262B2E;
+
+  /* Bandas tonais das camadas: esfria na superfície, esquenta no fundo */
+  --strata-01: #101315;
+  --strata-02: #14181A;
+  --strata-03: #1A1B1B;
+  --strata-04: #1F1B18;
+
+  /* Minério — o único calor */
+  --ore: #C16B45;
+  --ore-deep: #A85A38;
+  --ember: #E8A838;
+
+  /* Texto */
+  --bone: #F2F0E9;
+  --ash: #949A9C;
+  --ash-dim: #6E7679;
+
+  --rail: 0px;
+  --ease: cubic-bezier(.22,.61,.36,1);
+  --ease-out: cubic-bezier(.16,1,.3,1);
+}
+
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 88px;
 }
 
 body {
-  background-color: #1F2124;
-  color: #F2F0E9;
+  background-color: var(--rock);
+  color: var(--bone);
   font-family: "Manrope", system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
+  /* "clip", não "hidden": hidden cria contexto de rolagem e quebra todo
+     position:sticky da página — a base do empilhamento das seções. */
+  overflow-x: clip;
+}
+
+/* Grão sutil — dá matéria à rocha, evita o "flat digital" */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: .5;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.32'/%3E%3C/svg%3E");
+}
+
+/* ── Empilhamento (sticky stacking) ──────────────────────────────
+   Deposição sedimentar: cada seção prende no topo e a seguinte desliza
+   por cima, cobrindo a anterior — do hero até a camada 04. O efeito É
+   a metáfora do Estrato, não um enfeite (mesmo mecanismo da floema.com).
+
+   Só acima de 900px de largura e 620px de altura: no mobile as seções
+   ficam mais altas que a viewport e prender no topo cortaria conteúdo.
+   Lá o fluxo é normal. */
+.stack {
+  position: relative;
+  isolation: isolate;
+}
+
+@media (min-width: 901px) and (min-height: 620px) {
+  :root { --rail: 56px; }
+
+  section.layer {
+    position: sticky;
+    top: 0;
+    z-index: var(--z, 1);
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  /* Véu que escurece a camada conforme ela é soterrada pela próxima */
+  section.layer::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 40;
+    background: #050708;
+    opacity: var(--bury, 0);
+    pointer-events: none;
+  }
+}
+
+.shell {
+  padding-left: var(--rail);
+  transition: padding-left .3s var(--ease);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  section.layer { position: static; min-height: 0; }
+  section.layer::before { display: none; }
+}
+
+/* ── Medidor de profundidade — a página lida como um furo de sondagem ──
+   Acompanha o mesmo mecanismo do empilhamento (hero → camada 04): fica
+   fixo, mostra a % de rolagem como "profundidade" e o nome da camada
+   atual. Some junto com o efeito de empilhamento fora da faixa em que
+   ele funciona (mobile / telas baixas / prefers-reduced-motion). */
+.depth-gauge {
+  position: fixed;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: var(--rail);
+  z-index: 90;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  pointer-events: none;
+  border-right: 1px solid var(--seam);
+  background: linear-gradient(180deg, rgba(11,12,13,.9), rgba(11,12,13,.4));
+}
+.depth-gauge-track {
+  position: relative;
+  width: 1px;
+  height: min(42vh, 320px);
+  background: var(--seam);
+}
+.depth-gauge-fill {
+  position: absolute;
+  top: 0;
+  left: -1px;
+  width: 3px;
+  height: 0%;
+  background: var(--ore);
+  box-shadow: 0 0 12px rgba(193,107,69,.55);
+}
+.depth-gauge-ticks {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.depth-gauge-tick {
+  width: 9px;
+  height: 1px;
+  margin-left: -4px;
+  background: var(--seam);
+}
+.depth-gauge-read {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 10px;
+  letter-spacing: .1em;
+  color: var(--ash-dim);
+  font-variant-numeric: tabular-nums;
+  writing-mode: vertical-rl;
+  white-space: nowrap;
+}
+.depth-gauge-read b { color: var(--ore); font-weight: 500; }
+
+@media (min-width: 901px) and (min-height: 620px) {
+  .depth-gauge { display: flex; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .depth-gauge { display: none !important; }
 }
 
 /* Reveal animation — o estado (visível/oculto) é controlado via inline
@@ -114,7 +271,7 @@ body {
   position: fixed;
   inset: 0;
   top: 64px;
-  background: #1F2124;
+  background: var(--rock);
   z-index: 90;
   padding: 2rem 1.5rem;
   flex-direction: column;
@@ -140,7 +297,7 @@ body.nav-open .mobile-drawer {
   top: 0;
   bottom: 0;
   width: 2px;
-  background: #2E3237;
+  background: var(--seam);
 }
 .camadas-line-pulse {
   position: absolute;

@@ -36,7 +36,7 @@ export default function Navbar() {
       <header
         className={`fixed top-0 left-0 right-0 z-[100] transition-all duration-300 ${
           scrolled
-            ? "bg-[#1F2124]/95 backdrop-blur-sm border-b border-[#2E3237]"
+            ? "bg-[#0B0C0D]/95 backdrop-blur-sm border-b border-[#262B2E]"
             : "bg-transparent"
         }`}
         id="navbar"
@@ -115,7 +115,7 @@ export default function Navbar() {
 
       {/* Mobile Drawer — fora do header para não herdar backdrop-filter */}
       <div
-        className={`fixed inset-0 top-16 bg-[#1F2124] z-[90] flex flex-col gap-6 px-6 py-8 md:hidden transition-all duration-300 ${
+        className={`fixed inset-0 top-16 bg-[#0B0C0D] z-[90] flex flex-col gap-6 px-6 py-8 md:hidden transition-all duration-300 ${
           isOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
         }`}
         aria-hidden={!isOpen}
@@ -133,7 +133,7 @@ export default function Navbar() {
               key={href}
               href={href}
               onClick={(e) => handleAnchor(e, href)}
-              className="text-[#F2F0E9] text-lg font-medium no-underline border-b border-[#2E3237] pb-4"
+              className="text-[#F2F0E9] text-lg font-medium no-underline border-b border-[#262B2E] pb-4"
               style={{ fontFamily: "var(--font-sans)" }}
             >
               {label}

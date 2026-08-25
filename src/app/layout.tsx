@@ -63,7 +63,7 @@ export default function RootLayout({
       className={`${dmSerifDisplay.variable} ${manrope.variable} ${jetbrainsMono.variable}`}
     >
       <head>
-        <meta name="theme-color" content="#1F2124" />
+        <meta name="theme-color" content="#0B0C0D" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
