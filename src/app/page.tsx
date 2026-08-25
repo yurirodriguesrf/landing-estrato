@@ -5,7 +5,6 @@ import FaqAccordion from "./components/FaqAccordion";
 import StickyCtaMobile from "./components/StickyCtaMobile";
 import FooterWithModals from "./components/FooterWithModals";
 import HeroSection from "./components/HeroSection";
-import DashboardPreview from "./components/DashboardPreview";
 import CamadasSection from "./components/CamadasSection";
 import PlanosSection from "./components/PlanosSection";
 import Reveal from "./components/RevealWrapper";
@@ -634,7 +633,6 @@ export default function Page() {
       <Navbar />
       <main id="conteudo">
         <HeroSection />
-        <DashboardPreview />
         <Problema />
         <ComoFunciona />
         <CamadasSection />

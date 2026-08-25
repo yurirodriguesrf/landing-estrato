@@ -68,7 +68,6 @@ export default function Navbar() {
               aria-label="Navegação principal"
             >
               {[
-                { href: "#dashboard", label: "O painel" },
                 { href: "#camadas", label: "As Camadas" },
                 { href: "#estela", label: "Estela IA" },
                 { href: "#segmentos", label: "Para quem é" },
@@ -123,7 +122,6 @@ export default function Navbar() {
       >
         <nav className="flex flex-col gap-5" aria-label="Navegação mobile">
           {[
-            { href: "#dashboard", label: "O painel" },
             { href: "#camadas", label: "As Camadas" },
             { href: "#estela", label: "Estela IA" },
             { href: "#comparativo", label: "Comparativo" },

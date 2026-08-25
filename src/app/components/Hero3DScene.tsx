@@ -28,12 +28,12 @@ function StrataLayer({ index, radius, color }: { index: number; radius: number; 
       <torusGeometry args={[radius, 0.09 - index * 0.008, 20, 64]} />
       <meshPhysicalMaterial
         color={color}
-        metalness={0.4}
-        roughness={0.28}
-        clearcoat={1}
-        clearcoatRoughness={0.15}
+        metalness={0.3}
+        roughness={0.4}
+        clearcoat={0.6}
+        clearcoatRoughness={0.25}
         emissive={color}
-        emissiveIntensity={0.05}
+        emissiveIntensity={0.04}
       />
     </mesh>
   );
@@ -55,7 +55,10 @@ function StrataGroup() {
   );
 
   return (
-    <group ref={groupRef}>
+    // Deslocado e ampliado pra direita — a cena vira atmosfera atrás do
+    // texto (que ocupa a metade esquerda do hero), nunca um objeto central
+    // competindo pela atenção.
+    <group ref={groupRef} position={[2.4, 0, -1]} scale={1.35}>
       {layers.map((layer, i) => (
         <StrataLayer key={i} index={i} radius={layer.radius} color={layer.color} />
       ))}
@@ -66,13 +69,13 @@ function StrataGroup() {
 export default function Hero3DScene() {
   return (
     <Canvas
-      camera={{ position: [0, 0.5, 4.4], fov: 38 }}
+      camera={{ position: [0, 0.5, 4.4], fov: 45 }}
       gl={{ alpha: true, antialias: true }}
       dpr={[1, 1.75]}
     >
-      <ambientLight intensity={0.55} color="#F2F0E9" />
-      <directionalLight position={[3, 3, 4]} intensity={1.5} color="#FFE8D6" />
-      <pointLight position={[-3, -1.5, 2]} intensity={0.7} color="#C16B45" />
+      <ambientLight intensity={0.5} color="#F2F0E9" />
+      <directionalLight position={[3, 3, 4]} intensity={1.2} color="#FFE8D6" />
+      <pointLight position={[-3, -1.5, 2]} intensity={0.5} color="#C16B45" />
       <StrataGroup />
     </Canvas>
   );

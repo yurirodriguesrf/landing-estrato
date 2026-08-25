@@ -45,13 +45,15 @@ export default function Hero3D() {
 
   return (
     <div ref={wrapperRef} className="relative w-full h-full" aria-hidden="true">
-      {/* Glow de fallback — sempre presente, funciona mesmo sem JS/WebGL */}
+      {/* Glow de fallback — sempre presente, funciona mesmo sem JS/WebGL.
+          Posicionado à direita, onde a cena 3D também fica, pra combinar
+          com o texto ocupando a esquerda do hero. */}
       <div
         className="absolute inset-0 pointer-events-none"
         style={{
           background:
-            "radial-gradient(ellipse 60% 55% at 50% 50%, rgba(193,107,69,0.30) 0%, rgba(232,168,56,0.12) 45%, transparent 75%)",
-          filter: "blur(20px)",
+            "radial-gradient(ellipse 55% 65% at 72% 45%, rgba(193,107,69,0.28) 0%, rgba(232,168,56,0.10) 45%, transparent 75%)",
+          filter: "blur(30px)",
         }}
       />
       {shouldRender && inView && (
