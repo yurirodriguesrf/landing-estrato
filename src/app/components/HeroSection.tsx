@@ -5,6 +5,7 @@ import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import { Wallet, Percent, Receipt, PieChart, Target } from "lucide-react";
 
 gsap.registerPlugin(useGSAP);
 
@@ -136,21 +137,38 @@ export default function HeroSection() {
                 <div className="flex-1 min-w-0 flex flex-col overflow-hidden">
 
                     {/* KPI strip */}
-                    <div className="grid grid-cols-4 gap-2 px-3 pt-3 pb-2 flex-shrink-0">
+                    <div className="grid grid-cols-5 gap-1.5 px-3 pt-3 pb-2 flex-shrink-0">
                       {[
-                        { label: 'FATURAMENTO', value: 'R$ 47.890,00', sub: '↑ 92% da meta', subColor: '#7CB87C', border: '#C16B45' },
-                        { label: 'CMV MÉDIO', value: '2.6%', sub: '↓ +27.4% · vs meta', subColor: '#C16B45', border: '#E8A838' },
-                        { label: 'TICKET MÉDIO', value: 'R$ 34,50', sub: '↑ vs mês anterior', subColor: '#7CB87C', border: '#6B9EC1' },
-                        { label: 'MARGEM OP.', value: '74.2%', sub: '↑ meta: 15.0%', subColor: '#7CB87C', border: '#7CB87C' },
-                      ].map(({ label, value, sub, subColor, border }) => (
+                        { icon: Wallet, label: 'FATURAMENTO', value: 'R$ 33.255,00', note: '66.5% da meta', accent: '#C16B45' },
+                        { icon: Percent, label: 'CMV MÉDIO', value: '2.6%', note: 'Meta: 30.0%', accent: '#E8A838', pill: '+27.4%' },
+                        { icon: Receipt, label: 'TICKET MÉDIO', value: 'R$ 28,09', note: 'Sem mês anterior', accent: '#5B8CDB' },
+                        { icon: PieChart, label: 'MARGEM OP.', value: '61.6%', note: 'Meta: 15.0%', accent: '#7CB87C' },
+                        { icon: Target, label: 'PROJ. MÊS', value: 'R$ 41.236,20', note: '82.5% da meta', accent: '#E8A838' },
+                      ].map(({ icon: Icon, label, value, note, accent, pill }) => (
                         <div
                           key={label}
-                          className="rounded p-1.5 flex flex-col gap-0.5"
-                          style={{ background: '#272A2E', borderTop: `2px solid ${border}` }}
+                          className="rounded p-1.5 flex flex-col gap-1 min-w-0"
+                          style={{ background: '#272A2E' }}
                         >
-                          <span className="leading-none" style={{ fontFamily: 'monospace', fontSize: 6.5, color: 'rgba(242,240,233,0.4)', letterSpacing: '0.04em' }}>{label}</span>
-                          <span className="leading-none font-bold tabular-nums" style={{ fontFamily: 'monospace', fontSize: 11, color: '#F2F0E9' }}>{value}</span>
-                          <span className="leading-none" style={{ fontFamily: 'monospace', fontSize: 6, color: subColor }}>{sub}</span>
+                          <div className="flex items-start justify-between gap-1">
+                            <span
+                              className="flex items-center justify-center flex-shrink-0 rounded-[3px]"
+                              style={{ width: 13, height: 13, background: `${accent}1F`, border: `1px solid ${accent}38`, color: accent }}
+                            >
+                              <Icon style={{ width: 8, height: 8 }} strokeWidth={2.5} />
+                            </span>
+                            {pill && (
+                              <span
+                                className="leading-none whitespace-nowrap"
+                                style={{ fontFamily: 'monospace', fontSize: 5, color: '#E05C5C', background: 'rgba(224,92,92,0.15)', borderRadius: 999, padding: '1.5px 3px' }}
+                              >
+                                ↓{pill}
+                              </span>
+                            )}
+                          </div>
+                          <span className="leading-none whitespace-nowrap" style={{ fontFamily: 'monospace', fontSize: 5.5, color: 'rgba(242,240,233,0.4)', letterSpacing: '0.03em' }}>{label}</span>
+                          <span className="leading-none font-bold tabular-nums whitespace-nowrap" style={{ fontFamily: 'monospace', fontSize: 8.5, color: '#F2F0E9' }}>{value}</span>
+                          <span className="leading-none whitespace-nowrap" style={{ fontFamily: 'monospace', fontSize: 5, color: 'rgba(242,240,233,0.35)' }}>{note}</span>
                         </div>
                       ))}
                     </div>
@@ -158,63 +176,49 @@ export default function HeroSection() {
                     {/* Charts row */}
                     <div className="flex gap-2 px-3 pb-2 flex-1 min-h-0">
 
-                      {/* Bar chart card */}
+                      {/* Revenue chart card */}
                       <div className="flex flex-col rounded p-2 flex-1 min-w-0" style={{ background: '#272A2E' }}>
-                        <div className="flex justify-between items-center mb-1 flex-shrink-0">
-                          <span style={{ fontFamily: 'monospace', fontSize: 6.5, color: '#F2F0E9', fontWeight: 600 }}>Faturamento diário</span>
-                          <span style={{ fontFamily: 'monospace', fontSize: 6, color: 'rgba(242,240,233,0.35)' }}>23 dias</span>
+                        <div className="flex justify-between items-start mb-1 flex-shrink-0 gap-1">
+                          <div className="flex flex-col leading-none">
+                            <span style={{ fontFamily: 'monospace', fontSize: 6.5, color: '#F2F0E9', fontWeight: 600 }}>Faturamento diário</span>
+                            <span className="mt-1" style={{ fontFamily: 'monospace', fontSize: 5, color: 'rgba(242,240,233,0.35)' }}>23 dias com fechamento</span>
+                          </div>
+                          <span className="leading-none flex-shrink-0" style={{ fontFamily: 'monospace', fontSize: 6.5, color: '#F2F0E9' }}>R$ 33.255,00</span>
                         </div>
-                        {/* Y-axis + bars */}
+                        {/* Y-axis + smooth area chart */}
                         <div className="flex flex-1 min-h-0 gap-1">
-                          <div className="flex flex-col justify-between items-end flex-shrink-0 pb-3" style={{ width: 18 }}>
-                            {['R$2k','R$1k','R$0k'].map(l => (
+                          <div className="flex flex-col justify-between items-end flex-shrink-0 pb-3" style={{ width: 12 }}>
+                            {['2k','1k','0'].map(l => (
                               <span key={l} style={{ fontFamily: 'monospace', fontSize: 5, color: 'rgba(242,240,233,0.25)' }}>{l}</span>
                             ))}
                           </div>
                           <div className="flex-1 min-w-0 flex flex-col">
                             <svg viewBox="0 0 160 52" fill="none" aria-hidden="true" className="w-full flex-1">
                               <defs>
-                                <filter id="lpNeonBar" x="-60%" y="-60%" width="220%" height="220%">
-                                  <feGaussianBlur stdDeviation="2" result="blur"/>
-                                  <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
-                                </filter>
+                                <linearGradient id="lpRevenueArea" x1="0" y1="0" x2="0" y2="1">
+                                  <stop offset="0%" stopColor="#C16B45" stopOpacity="0.35"/>
+                                  <stop offset="100%" stopColor="#C16B45" stopOpacity="0"/>
+                                </linearGradient>
                               </defs>
                               {/* Grid lines */}
-                              <line x1="0" y1="1"  x2="160" y2="1"  stroke="rgba(255,255,255,0.05)" strokeWidth="0.4"/>
-                              <line x1="0" y1="18" x2="160" y2="18" stroke="rgba(255,255,255,0.05)" strokeWidth="0.4"/>
-                              <line x1="0" y1="35" x2="160" y2="35" stroke="rgba(255,255,255,0.05)" strokeWidth="0.4"/>
-                              {/* Bars */}
-                              <g fill="#C16B45" filter="url(#lpNeonBar)">
-                                <rect x="2"   y="28" width="5" height="16" rx="1"/>
-                                <rect x="9"   y="22" width="5" height="22" rx="1"/>
-                                <rect x="16"  y="30" width="5" height="14" rx="1"/>
-                                <rect x="23"  y="20" width="5" height="24" rx="1"/>
-                                <rect x="30"  y="18" width="5" height="26" rx="1"/>
-                                <rect x="37"  y="25" width="5" height="19" rx="1"/>
-                                <rect x="44"  y="15" width="5" height="29" rx="1"/>
-                                <rect x="51"  y="18" width="5" height="26" rx="1"/>
-                                <rect x="58"  y="12" width="5" height="32" rx="1"/>
-                                <rect x="65"  y="22" width="5" height="22" rx="1"/>
-                                <rect x="72"  y="10" width="5" height="34" rx="1"/>
-                                <rect x="79"  y="13" width="5" height="31" rx="1"/>
-                                <rect x="86"  y="16" width="5" height="28" rx="1"/>
-                                <rect x="93"  y="14" width="5" height="30" rx="1"/>
-                                <rect x="100" y="20" width="5" height="24" rx="1"/>
-                                <rect x="107" y="11" width="5" height="33" rx="1"/>
-                                <rect x="114" y="15" width="5" height="29" rx="1"/>
-                                <rect x="121" y="8"  width="5" height="36" rx="1"/>
-                                <rect x="128" y="10" width="5" height="34" rx="1"/>
-                                <rect x="135" y="6"  width="5" height="38" rx="1"/>
-                                <rect x="142" y="4"  width="5" height="40" rx="1"/>
-                                <rect x="149" y="3"  width="5" height="41" rx="1"/>
-                                <rect x="156" y="2"  width="4" height="42" rx="1"/>
-                              </g>
-                              {/* X labels */}
-                              <text x="2"   y="51" fill="rgba(255,255,255,0.2)" fontSize="4.5" fontFamily="monospace">01</text>
-                              <text x="65"  y="51" fill="rgba(255,255,255,0.2)" fontSize="4.5" fontFamily="monospace">10</text>
-                              <text x="128" y="51" fill="rgba(255,255,255,0.2)" fontSize="4.5" fontFamily="monospace">20</text>
-                              <text x="152" y="51" fill="rgba(255,255,255,0.2)" fontSize="4.5" fontFamily="monospace">23</text>
+                              <line x1="0" y1="4"  x2="160" y2="4"  stroke="rgba(255,255,255,0.05)" strokeWidth="0.4"/>
+                              <line x1="0" y1="22" x2="160" y2="22" stroke="rgba(255,255,255,0.05)" strokeWidth="0.4"/>
+                              <line x1="0" y1="40" x2="160" y2="40" stroke="rgba(255,255,255,0.05)" strokeWidth="0.4"/>
+                              {/* Area + line */}
+                              <path
+                                d="M0,25.2 C3.5,21.9 5.4,19.5 9,19.5 C12.6,19.5 12.9,25.7 16,25.7 C19.1,25.7 21,23.5 24,22.4 C27,21.3 28.7,17 32,17 C35.3,17 36.2,13.5 39,13.5 C41.8,13.5 43,17.9 46,19.5 C49,21.1 51.2,25 54,25 C56.8,25 57.4,29.8 60,31.8 C62.6,33.8 65.5,34.3 68,34.3 C70.5,34.3 71.5,32.6 74,31.4 C76.5,30.2 78.4,29.5 81,29.5 C83.6,29.5 84.6,25.6 87,23.4 C89.4,21.2 91.6,18.7 94,17.8 C96.4,16.9 98.3,20.7 101,21.6 C103.7,22.5 106.4,25.6 109,27.4 C111.6,29.2 113.2,31.4 116,31.4 C118.8,31.4 119.7,27.6 122,25.2 C124.3,22.8 126.6,20.8 129,19.5 C131.4,18.2 133.6,17.3 136,17 C138.4,16.7 139.6,20.4 142,21.6 C144.4,22.8 147,24 149,24 C151,24 152.9,21.9 156,20.4 L160,19.5 L160,44 L0,44 Z"
+                                fill="url(#lpRevenueArea)"
+                              />
+                              <path
+                                d="M0,25.2 C3.5,21.9 5.4,19.5 9,19.5 C12.6,19.5 12.9,25.7 16,25.7 C19.1,25.7 21,23.5 24,22.4 C27,21.3 28.7,17 32,17 C35.3,17 36.2,13.5 39,13.5 C41.8,13.5 43,17.9 46,19.5 C49,21.1 51.2,25 54,25 C56.8,25 57.4,29.8 60,31.8 C62.6,33.8 65.5,34.3 68,34.3 C70.5,34.3 71.5,32.6 74,31.4 C76.5,30.2 78.4,29.5 81,29.5 C83.6,29.5 84.6,25.6 87,23.4 C89.4,21.2 91.6,18.7 94,17.8 C96.4,16.9 98.3,20.7 101,21.6 C103.7,22.5 106.4,25.6 109,27.4 C111.6,29.2 113.2,31.4 116,31.4 C118.8,31.4 119.7,27.6 122,25.2 C124.3,22.8 126.6,20.8 129,19.5 C131.4,18.2 133.6,17.3 136,17 C138.4,16.7 139.6,20.4 142,21.6 C144.4,22.8 147,24 149,24 C151,24 152.9,21.9 156,20.4 L160,19.5"
+                                stroke="#C16B45" strokeWidth="1.4" strokeLinecap="round" fill="none"
+                              />
                             </svg>
+                            <div className="flex justify-between mt-0.5">
+                              {['01','','','','','06','','','','','11','','','','','16','','','','','21',''].map((l, i) => (
+                                <span key={i} style={{ fontFamily: 'monospace', fontSize: 4, color: 'rgba(255,255,255,0.2)', width: 6, textAlign: 'center' }}>{l}</span>
+                              ))}
+                            </div>
                           </div>
                         </div>
                       </div>
@@ -226,7 +230,7 @@ export default function HeroSection() {
                           <span style={{ fontFamily: 'monospace', fontSize: 6, color: 'rgba(242,240,233,0.35)' }}>no mês</span>
                         </div>
                         {/* Donut */}
-                        <div className="flex-1 flex items-center justify-center" style={{ filter: 'drop-shadow(0 0 5px rgba(193,107,69,.6)) drop-shadow(0 0 12px rgba(193,107,69,.22))' }}>
+                        <div className="flex-1 relative flex items-center justify-center" style={{ filter: 'drop-shadow(0 0 5px rgba(193,107,69,.6)) drop-shadow(0 0 12px rgba(193,107,69,.22))' }}>
                           <svg width="44" height="44" viewBox="0 0 56 56" fill="none" aria-hidden="true">
                             <circle cx="28" cy="28" r="20" fill="none" stroke="#34373D" strokeWidth="9"/>
                             {/* PIX 39% — começa às 12h */}
@@ -250,6 +254,10 @@ export default function HeroSection() {
                               strokeDasharray="27.6 98.1" strokeLinecap="butt" strokeDashoffset="-98.0"
                               transform="rotate(-90 28 28)"/>
                           </svg>
+                          <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
+                            <span className="leading-none" style={{ fontFamily: 'monospace', fontSize: 6.5, fontWeight: 700, color: '#F2F0E9' }}>33,3k</span>
+                            <span className="leading-none mt-0.5" style={{ fontFamily: 'monospace', fontSize: 3.5, letterSpacing: '0.08em', color: 'rgba(242,240,233,0.4)' }}>TOTAL</span>
+                          </div>
                         </div>
                         {/* Legend */}
                         <div className="hidden md:flex flex-col gap-1 mt-1">

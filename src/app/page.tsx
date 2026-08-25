@@ -4,6 +4,7 @@ import FaqAccordion from "./components/FaqAccordion";
 import StickyCtaMobile from "./components/StickyCtaMobile";
 import FooterWithModals from "./components/FooterWithModals";
 import HeroSection from "./components/HeroSection";
+import DashboardPreview from "./components/DashboardPreview";
 import CamadasSection from "./components/CamadasSection";
 import PlanosSection from "./components/PlanosSection";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from "@/components/ui/card";
@@ -605,6 +606,7 @@ export default function Page() {
       <Navbar />
       <main id="conteudo">
         <HeroSection />
+        <DashboardPreview />
         <StatsCounter />
         <Problema />
         <ComoFunciona />
