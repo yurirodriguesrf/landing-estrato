@@ -12,13 +12,17 @@ interface ModalProps {
 
 export default function Modal({ id, title, isOpen, onClose, children }: ModalProps) {
   const closeBtnRef = useRef<HTMLButtonElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const triggerRef = useRef<Element | null>(null);
 
   useEffect(() => {
     if (isOpen) {
+      triggerRef.current = document.activeElement;
       document.body.style.overflow = "hidden";
       closeBtnRef.current?.focus();
     } else {
       document.body.style.overflow = "";
+      (triggerRef.current as HTMLElement | null)?.focus?.();
     }
     return () => {
       document.body.style.overflow = "";
@@ -27,7 +31,26 @@ export default function Modal({ id, title, isOpen, onClose, children }: ModalPro
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
+      if (e.key === "Escape") {
+        onClose();
+        return;
+      }
+      if (e.key !== "Tab" || !dialogRef.current) return;
+
+      const focusable = dialogRef.current.querySelectorAll<HTMLElement>(
+        'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+      );
+      if (focusable.length === 0) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
     };
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
@@ -43,7 +66,7 @@ export default function Modal({ id, title, isOpen, onClose, children }: ModalPro
       aria-labelledby={`${id}-titulo`}
       onClick={(e) => e.target === e.currentTarget && onClose()}
     >
-      <div className="bg-[#272A2E] rounded-xl max-w-2xl w-full max-h-[85vh] flex flex-col overflow-hidden">
+      <div ref={dialogRef} className="bg-[#272A2E] rounded-xl max-w-2xl w-full max-h-[85vh] flex flex-col overflow-hidden">
         <div className="p-6 border-b border-[#2E3237] flex-shrink-0">
           <div className="flex items-start justify-between gap-4">
             <div>

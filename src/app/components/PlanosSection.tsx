@@ -141,11 +141,13 @@ export default function PlanosSection() {
                 {modo === "mensal" ? (
                   <>R$ <span className="text-3xl">197</span>/mês</>
                 ) : (
-                  <>12x de R$ <span className="text-3xl">147</span></>
+                  <>R$ <span className="text-3xl">147</span>/mês</>
                 )}
               </div>
               <CardDescription style={{ fontFamily: "var(--font-sans)" }}>
-                Todas as camadas. A Estela em campo. Sem planos confusos.
+                {modo === "mensal"
+                  ? "Todas as camadas. A Estela em campo. Sem planos confusos."
+                  : "Cobrança anual em 12x de R$147 no cartão — equivalente a R$147/mês."}
               </CardDescription>
             </CardHeader>
             <CardContent className="flex-1">
@@ -201,7 +203,7 @@ export default function PlanosSection() {
         </div>
 
         <p
-          className="text-center text-[#F2F0E9]/40 text-xs mt-8"
+          className="text-center text-[#F2F0E9]/60 text-xs mt-8"
           style={{ fontFamily: "var(--font-sans)" }}
         >
           14 dias de avaliação gratuita · Sem cartão de crédito · Cancele quando quiser

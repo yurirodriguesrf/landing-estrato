@@ -1,5 +1,6 @@
+import fs from "node:fs";
+import path from "node:path";
 import Navbar from "./components/Navbar";
-import StatsCounter from "./components/StatsCounter";
 import FaqAccordion from "./components/FaqAccordion";
 import StickyCtaMobile from "./components/StickyCtaMobile";
 import FooterWithModals from "./components/FooterWithModals";
@@ -7,8 +8,23 @@ import HeroSection from "./components/HeroSection";
 import DashboardPreview from "./components/DashboardPreview";
 import CamadasSection from "./components/CamadasSection";
 import PlanosSection from "./components/PlanosSection";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
+import Reveal from "./components/RevealWrapper";
+import FloatingImage from "./components/FloatingImage";
+
+/**
+ * As 6 imagens flutuantes (ver prompts de geração fornecidos ao cliente)
+ * ainda não existem no repo. Em vez de referenciar caminhos quebrados, cada
+ * seção checa em build/render time se o arquivo já foi colocado em public/ —
+ * assim que os PNGs chegarem, a troca do placeholder pela imagem real é
+ * automática, sem precisar editar código de novo.
+ */
+function publicImageExists(relPath: string): boolean {
+  try {
+    return fs.existsSync(path.join(process.cwd(), "public", relPath));
+  } catch {
+    return false;
+  }
+}
 
 // ─── Shared helpers ───────────────────────────────────────────────────────────
 
@@ -42,17 +58,6 @@ function XIcon({ className = "" }: { className?: string }) {
   );
 }
 
-function Tag({ children }: { children: React.ReactNode }) {
-  return (
-    <span
-      className="inline-block bg-[#2E3237] text-[#F2F0E9]/70 text-xs px-2.5 py-1 rounded"
-      style={{ fontFamily: "var(--font-mono)" }}
-    >
-      {children}
-    </span>
-  );
-}
-
 // ─── Problema ─────────────────────────────────────────────────────────────────
 
 function Problema() {
@@ -76,7 +81,7 @@ function Problema() {
 
   return (
     <section className="py-14 md:py-24" id="problema">
-      <div className="max-w-6xl mx-auto px-6">
+      <Reveal className="max-w-6xl mx-auto px-6" as="div">
         <h2
           className="text-[#F2F0E9] text-3xl md:text-4xl mb-12 text-center"
           style={{ fontFamily: "var(--font-serif)" }}
@@ -110,7 +115,7 @@ function Problema() {
             </div>
           ))}
         </div>
-      </div>
+      </Reveal>
     </section>
   );
 }
@@ -127,7 +132,7 @@ function ComoFunciona() {
 
   return (
     <section className="py-14 md:py-24 bg-[#272A2E]" id="como-funciona">
-      <div className="max-w-6xl mx-auto px-6">
+      <Reveal className="max-w-6xl mx-auto px-6" as="div">
         <h2
           className="text-[#F2F0E9] text-3xl md:text-4xl mb-14 text-center"
           style={{ fontFamily: "var(--font-serif)" }}
@@ -158,7 +163,7 @@ function ComoFunciona() {
             </div>
           ))}
         </div>
-      </div>
+      </Reveal>
     </section>
   );
 }
@@ -166,9 +171,15 @@ function ComoFunciona() {
 // ─── Estrato Nome ─────────────────────────────────────────────────────────────
 
 function EstratoNome() {
+  const image = "/images/estrato-camadas.png";
   return (
     <section className="py-14 md:py-24 bg-[#1F2124]">
-      <div className="max-w-3xl mx-auto px-6 text-center">
+      <Reveal className="max-w-3xl mx-auto px-6 text-center" as="div">
+        {publicImageExists(image) && (
+          <div className="flex justify-center mb-6">
+            <FloatingImage src={image} alt="Camadas de grãos de café, a metáfora do Estrato" size={160} />
+          </div>
+        )}
         <h2
           className="text-[#F2F0E9] text-3xl md:text-4xl mb-6"
           style={{ fontFamily: "var(--font-serif)" }}
@@ -179,9 +190,9 @@ function EstratoNome() {
           className="text-[#F2F0E9]/70 text-base md:text-lg leading-relaxed"
           style={{ fontFamily: "var(--font-sans)" }}
         >
-          Estrato vem de camadas. Assim como o solo é formado por camadas que sustentam tudo que cresce acima dele, um negócio sólido é construído camada por camada — do chão de fábrica ao crescimento planejado. O Método Estrato organiza essa construção para você.
+          Estrato vem do solo: formado por sedimentos que se acumulam ao longo do tempo, cada um sustentando o próximo. Um negócio sólido nasce do mesmo jeito — do chão de fábrica ao crescimento planejado. O Método Estrato organiza essa construção para você.
         </p>
-      </div>
+      </Reveal>
     </section>
   );
 }
@@ -191,14 +202,14 @@ function EstratoNome() {
 function Manifesto() {
   return (
     <section className="py-14 md:py-24 bg-[#C16B45]">
-      <div className="max-w-3xl mx-auto px-6 text-center">
+      <Reveal className="max-w-3xl mx-auto px-6 text-center" as="div">
         <p
           className="text-white text-2xl md:text-3xl leading-relaxed"
           style={{ fontFamily: "var(--font-serif)" }}
         >
           Todo conteúdo de gestão que existe em teoria — aqui vira ferramenta. Para o dono que domina o balcão mas não tem tempo para ser gestor. Para quem tem os números na mão mas não sabe o que eles estão dizendo. O Método Estrato não substitui o seu feeling. <em>Ele te dá o que o feeling não consegue: certeza.</em>
         </p>
-      </div>
+      </Reveal>
     </section>
   );
 }
@@ -206,20 +217,27 @@ function Manifesto() {
 // ─── Estela ───────────────────────────────────────────────────────────────────
 
 function EstelaSection() {
+  const markImage = "/images/estela-mark.png";
   return (
     <section className="py-14 md:py-24 bg-[#272A2E]" id="estela">
-      <div className="max-w-6xl mx-auto px-6">
+      <Reveal className="max-w-6xl mx-auto px-6" as="div">
         <div className="grid md:grid-cols-2 gap-12 items-center">
           {/* Left */}
           <div>
             <div className="flex items-center gap-3 mb-6">
-              <span
-                className="w-10 h-10 min-w-[40px] rounded-full bg-[#C16B45] flex items-center justify-center text-[#F2F0E9] text-[8.5px] tracking-[-0.02em] flex-shrink-0"
-                style={{ fontFamily: "'DM Serif Display', serif", paddingTop: "0.1em" }}
-                aria-hidden="true"
-              >
-                Estela
-              </span>
+              {publicImageExists(markImage) ? (
+                <div className="w-10 h-10 flex-shrink-0">
+                  <FloatingImage src={markImage} alt="" size={40} duration={5} />
+                </div>
+              ) : (
+                <span
+                  className="w-10 h-10 min-w-[40px] rounded-full bg-[#C16B45] flex items-center justify-center text-[#F2F0E9] text-lg flex-shrink-0"
+                  style={{ fontFamily: "'DM Serif Display', serif" }}
+                  aria-hidden="true"
+                >
+                  E
+                </span>
+              )}
               <div style={{ fontFamily: "var(--font-sans)" }}>
                 <div className="text-[#F2F0E9] font-semibold text-sm">Estela</div>
                 <div className="text-[#F2F0E9]/50 text-xs">Assistente de inteligência artificial</div>
@@ -258,19 +276,19 @@ function EstelaSection() {
               <div className="flex items-center justify-between px-5 py-4 border-b border-[#2E3237]">
                 <div className="flex items-center gap-3">
                   <span
-                    className="w-[26px] h-[26px] min-w-[26px] rounded-full bg-[#C16B45] flex items-center justify-center text-[#F2F0E9] text-[6px] tracking-[-0.02em] flex-shrink-0"
-                    style={{ fontFamily: "'DM Serif Display', serif", paddingTop: "0.1em" }}
+                    className="w-[26px] h-[26px] min-w-[26px] rounded-full bg-[#C16B45] flex items-center justify-center text-[#F2F0E9] text-xs flex-shrink-0"
+                    style={{ fontFamily: "'DM Serif Display', serif" }}
                     aria-hidden="true"
                   >
-                    Estela
+                    E
                   </span>
                   <div style={{ fontFamily: "var(--font-sans)" }}>
                     <div className="text-[#F2F0E9] text-xs font-semibold">Estela · Método Estrato</div>
-                    <div className="text-[#F2F0E9]/40 text-[10px]">naoresponda@metodoestrato.com</div>
+                    <div className="text-[#F2F0E9]/60 text-[10px]">naoresponda@metodoestrato.com</div>
                   </div>
                 </div>
                 <span
-                  className="text-[#F2F0E9]/40 text-[10px]"
+                  className="text-[#F2F0E9]/60 text-[10px]"
                   style={{ fontFamily: "var(--font-mono)" }}
                 >
                   seg, 08:08
@@ -312,7 +330,7 @@ function EstelaSection() {
             </div>
           </div>
         </div>
-      </div>
+      </Reveal>
     </section>
   );
 }
@@ -339,7 +357,7 @@ function Comparativo() {
 
   return (
     <section className="py-14 md:py-24" id="comparativo">
-      <div className="max-w-6xl mx-auto px-6">
+      <Reveal className="max-w-6xl mx-auto px-6" as="div">
         <h2
           className="text-[#F2F0E9] text-3xl md:text-4xl text-center mb-3"
           style={{ fontFamily: "var(--font-serif)" }}
@@ -372,7 +390,7 @@ function Comparativo() {
                   className="flex items-start gap-2.5 text-[#F2F0E9]/50 text-sm"
                   style={{ fontFamily: "var(--font-sans)" }}
                 >
-                  <XIcon className="text-[#F2F0E9]/30 mt-0.5" />
+                  <XIcon className="text-[#F2F0E9]/55 mt-0.5" />
                   {item}
                 </li>
               ))}
@@ -404,7 +422,7 @@ function Comparativo() {
             </ul>
           </div>
         </div>
-      </div>
+      </Reveal>
     </section>
   );
 }
@@ -418,6 +436,7 @@ function Segmentos() {
       desc: "Do espresso ao método, cada extração com custo conhecido e margem calculada.",
       tag: "Onde tudo começou",
       destaque: true,
+      image: "/images/segmentos/cafeterias.png",
       icon: (
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-8 h-8">
           <path d="M4 9h13a3 3 0 0 1 0 6h-1" />
@@ -429,6 +448,7 @@ function Segmentos() {
     {
       name: "Padarias artesanais",
       desc: "Fermentação longa, insumo caro, margem apertada. Cada grama de farinha tem que justificar o preço.",
+      image: "/images/segmentos/padarias.png",
       icon: (
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-8 h-8">
           <path d="M6 10c0-3.5 2.7-6 6-6s6 2.5 6 6" />
@@ -440,6 +460,7 @@ function Segmentos() {
     {
       name: "Docerias & confeitarias",
       desc: "Fichas técnicas complexas e sazonalidade forte pedem controle de custo por receita.",
+      image: "/images/segmentos/docerias.png",
       icon: (
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-8 h-8">
           <path d="M12 3c1.5 0 2 1.2 2 2s-.7 1.6-.7 2.4c0 .6.4 1 1 1 .8 0 1.5-.6 2.2-.6 1 0 1.5.8 1.5 1.7 0 1-.7 1.5-1 2.5H7c-.3-1-1-1.5-1-2.5 0-.9.5-1.7 1.5-1.7.7 0 1.4.6 2.2.6.6 0 1-.4 1-1C10.7 8.6 10 8.2 10 7.2c0-.9.5-1.9 2-1.9Z" />
@@ -450,6 +471,7 @@ function Segmentos() {
     {
       name: "Bistrôs & brunch",
       desc: "Cardápio enxuto e experiência premium exigem saber exatamente o que dá lucro.",
+      image: "/images/segmentos/bistros.png",
       icon: (
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-8 h-8">
           <path d="M7 3v7a2 2 0 0 0 2 2v9M7 3v9M9 3v9M17 3c-1.7 0-3 1.8-3 4s1 4 1 4v11" />
@@ -460,7 +482,7 @@ function Segmentos() {
 
   return (
     <section className="py-14 md:py-24" id="segmentos">
-      <div className="max-w-6xl mx-auto px-6">
+      <Reveal className="max-w-6xl mx-auto px-6" as="div">
         <h2
           className="text-[#F2F0E9] text-3xl md:text-4xl text-center mb-4"
           style={{ fontFamily: "var(--font-serif)" }}
@@ -475,7 +497,7 @@ function Segmentos() {
         </p>
 
         <div className="grid sm:grid-cols-2 md:grid-cols-4 gap-5">
-          {segmentos.map(({ name, desc, tag, destaque, icon }) => (
+          {segmentos.map(({ name, desc, tag, destaque, icon, image }, i) => (
             <div
               key={name}
               className={`rounded-xl p-6 border ${
@@ -484,9 +506,15 @@ function Segmentos() {
                   : "border-[#2E3237] bg-[#272A2E]"
               }`}
             >
-              <div className={`mb-4 ${destaque ? "text-[#C16B45]" : "text-[#F2F0E9]/50"}`} aria-hidden="true">
-                {icon}
-              </div>
+              {publicImageExists(image) ? (
+                <div className="mb-4 -mt-2 flex justify-center">
+                  <FloatingImage src={image} alt={name} size={120} delay={i * 0.7} />
+                </div>
+              ) : (
+                <div className={`mb-4 ${destaque ? "text-[#C16B45]" : "text-[#F2F0E9]/50"}`} aria-hidden="true">
+                  {icon}
+                </div>
+              )}
               <h3
                 className="text-[#F2F0E9] font-semibold text-base mb-2"
                 style={{ fontFamily: "var(--font-sans)" }}
@@ -510,7 +538,7 @@ function Segmentos() {
             </div>
           ))}
         </div>
-      </div>
+      </Reveal>
     </section>
   );
 }
@@ -522,7 +550,7 @@ function Segmentos() {
 function Faq() {
   return (
     <section className="py-14 md:py-24 bg-[#272A2E]" id="faq">
-      <div className="max-w-6xl mx-auto px-6">
+      <Reveal className="max-w-6xl mx-auto px-6" as="div">
         <h2
           className="text-[#F2F0E9] text-3xl md:text-4xl text-center mb-3"
           style={{ fontFamily: "var(--font-serif)" }}
@@ -543,7 +571,7 @@ function Faq() {
           .
         </p>
         <FaqAccordion />
-      </div>
+      </Reveal>
     </section>
   );
 }
@@ -553,7 +581,7 @@ function Faq() {
 function CtaFinal() {
   return (
     <section className="py-20 md:py-28 bg-[#1F2124]">
-      <div className="max-w-3xl mx-auto px-6 text-center">
+      <Reveal className="max-w-3xl mx-auto px-6 text-center" as="div">
         <h2
           className="text-[#F2F0E9] text-3xl md:text-5xl mb-5 leading-tight"
           style={{ fontFamily: "var(--font-serif)" }}
@@ -573,7 +601,7 @@ function CtaFinal() {
         >
           Começar agora →
         </a>
-      </div>
+      </Reveal>
     </section>
   );
 }
@@ -607,7 +635,6 @@ export default function Page() {
       <main id="conteudo">
         <HeroSection />
         <DashboardPreview />
-        <StatsCounter />
         <Problema />
         <ComoFunciona />
         <CamadasSection />

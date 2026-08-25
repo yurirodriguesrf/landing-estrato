@@ -29,7 +29,7 @@ export default function FooterWithModals() {
               </span>
             </div>
             <p
-              className="text-[#F2F0E9]/40 text-xs"
+              className="text-[#F2F0E9]/60 text-xs"
               style={{ fontFamily: "var(--font-sans)" }}
             >
               Sistema de Gestão Inteligente para Cafeterias.
@@ -71,7 +71,7 @@ export default function FooterWithModals() {
         </div>
 
         <div
-          className="border-t border-[#2E3237] py-4 text-center text-[#F2F0E9]/30 text-xs max-w-6xl mx-auto px-6"
+          className="border-t border-[#2E3237] py-4 text-center text-[#F2F0E9]/55 text-xs max-w-6xl mx-auto px-6"
           style={{ fontFamily: "var(--font-sans)" }}
         >
           © 2026 Método Estrato — Silverback Media Co. Todos os direitos reservados.

@@ -1,12 +1,13 @@
 "use client";
 
 import { Wallet, Percent, Receipt, PieChart as PieIcon, Target, TrendingDown } from "lucide-react";
+import Reveal from "./RevealWrapper";
 
 /* Dashboard product preview — mirrors the real app's dashboard (dark theme) */
 export default function DashboardPreview() {
   return (
     <section className="py-14 md:py-24 bg-[#1F2124]" id="dashboard">
-      <div className="max-w-6xl mx-auto px-6">
+      <Reveal className="max-w-6xl mx-auto px-4 sm:px-6" as="div">
 
         {/* Header */}
         <div className="text-center mb-10">
@@ -32,22 +33,18 @@ export default function DashboardPreview() {
             <span className="w-3 h-3 rounded-full bg-[#3A3D42]" />
             <span className="w-3 h-3 rounded-full bg-[#3A3D42]" />
             <div
-              className="ml-3 flex-1 max-w-xs bg-[#1F2124] border border-[#3A3D42] rounded px-3 py-1 text-[#7C7972] text-xs"
+              className="ml-3 flex-1 max-w-xs bg-[#1F2124] border border-[#3A3D42] rounded px-3 py-1 text-[#7C7972] text-xs truncate"
               style={{ fontFamily: "var(--font-mono)" }}
             >
               app.metodoestrato.com
             </div>
           </div>
 
-          {/* Dashboard — scales down on smaller screens */}
-          <div className="overflow-x-auto">
-            <div style={{ minWidth: 860 }}>
-              <Dashboard />
-            </div>
-          </div>
+          {/* Dashboard — reflows on mobile, never requires hidden horizontal scroll */}
+          <Dashboard />
         </div>
 
-      </div>
+      </Reveal>
     </section>
   );
 }
@@ -56,9 +53,12 @@ export default function DashboardPreview() {
 
 function Dashboard() {
   return (
-    <div style={s.root}>
+    <div
+      className="bg-[#1F2124] text-[#F2F0E9] antialiased flex flex-col gap-3 sm:gap-4 p-4 sm:p-6 md:p-[26px]"
+      style={{ fontFamily: "'Manrope',system-ui,sans-serif" }}
+    >
       {/* KPI strip */}
-      <div style={s.kpiStrip}>
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5 sm:gap-3">
         <KpiCard icon={Wallet} accent="orange" label="Faturamento" value="R$ 33.255,00" note="66.5% da meta" />
         <KpiCard
           icon={Percent} accent="amber" label="CMV médio" value="2.6%" note="Meta: 30.0%"
@@ -70,22 +70,32 @@ function Dashboard() {
       </div>
 
       {/* Gráfico + Formas de pagamento */}
-      <div style={s.mainRow}>
-        <div style={{ ...s.panel, ...s.chartPanel }}>
-          <div style={s.cardHead}>
+      <div className="grid grid-cols-1 lg:grid-cols-[2fr_1fr] gap-3">
+        <div className="bg-[#2A2D32] border border-white/[0.08] rounded-[14px] p-4 sm:p-[18px] min-w-0">
+          <div className="flex items-start justify-between gap-3 mb-4 sm:mb-[18px]">
             <div>
-              <div style={s.cardTitle}>Faturamento diário</div>
-              <div style={s.cardSub}>23 dias com fechamento</div>
+              <div className="text-[15px] sm:text-base" style={{ fontFamily: "'DM Serif Display',Georgia,serif" }}>
+                Faturamento diário
+              </div>
+              <div className="text-[10px] text-[#7C7972] mt-1.5" style={{ fontFamily: "'Courier New',monospace" }}>
+                23 dias com fechamento
+              </div>
             </div>
-            <div style={s.cardValue}>R$ 33.255,00</div>
+            <div className="text-xs sm:text-[13px] flex-shrink-0" style={{ fontFamily: "'Courier New',monospace" }}>
+              R$ 33.255,00
+            </div>
           </div>
           <RevenueChart />
         </div>
 
-        <div style={{ ...s.panel, ...s.donutPanel }}>
-          <div style={{ marginBottom: 18 }}>
-            <div style={s.cardTitle}>Formas de pagamento</div>
-            <div style={s.cardSub}>No mês</div>
+        <div className="bg-[#2A2D32] border border-white/[0.08] rounded-[14px] p-4 sm:p-[18px] min-w-0">
+          <div className="mb-4 sm:mb-[18px]">
+            <div className="text-[15px] sm:text-base" style={{ fontFamily: "'DM Serif Display',Georgia,serif" }}>
+              Formas de pagamento
+            </div>
+            <div className="text-[10px] text-[#7C7972] mt-1.5" style={{ fontFamily: "'Courier New',monospace" }}>
+              No mês
+            </div>
           </div>
           <PaymentDonut />
         </div>
@@ -111,21 +121,39 @@ function KpiCard({ icon: Icon, accent, label, value, note, pill }: {
 }) {
   const color = ACCENT[accent];
   return (
-    <div style={s.kpiCard}>
-      <div style={s.kpiTopRow}>
-        <span style={{ ...s.kpiIconTile, background: `${color}1F`, borderColor: `${color}38`, color }}>
+    <div className="bg-[#2A2D32] border border-white/[0.08] rounded-[14px] p-3 sm:p-3.5 flex flex-col gap-2 min-w-0">
+      <div className="flex items-start justify-between gap-2">
+        <span
+          className="w-[30px] h-[30px] rounded-[9px] border flex items-center justify-center flex-shrink-0"
+          style={{ background: `${color}1F`, borderColor: `${color}38`, color }}
+        >
           <Icon style={{ width: 16, height: 16 }} />
         </span>
         {pill && (
-          <span style={{ ...s.kpiPill, background: `${ACCENT.red}1A`, color: ACCENT.red }}>
+          <span
+            className="inline-flex items-center gap-1 text-[10px] font-semibold px-1.5 py-1 rounded-full flex-shrink-0"
+            style={{ fontFamily: "'Courier New',monospace", background: `${ACCENT.red}1A`, color: ACCENT.red }}
+          >
             <TrendingDown style={{ width: 11, height: 11 }} />
             {pill.text}
           </span>
         )}
       </div>
-      <div style={s.kpiLabel}>{label}</div>
-      <div style={s.kpiValue}>{value}</div>
-      <div style={s.kpiNote}>{note}</div>
+      <div
+        className="text-[9px] tracking-[.1em] uppercase text-[#7C7972] truncate"
+        style={{ fontFamily: "'Courier New',monospace" }}
+      >
+        {label}
+      </div>
+      <div
+        className="text-base sm:text-lg md:text-[22px] leading-none tracking-[-.01em] break-words"
+        style={{ fontFamily: "'DM Serif Display',Georgia,serif" }}
+      >
+        {value}
+      </div>
+      <div className="text-[10px] text-[#7C7972] truncate" style={{ fontFamily: "'Courier New',monospace" }}>
+        {note}
+      </div>
     </div>
   );
 }
@@ -168,11 +196,14 @@ function RevenueChart() {
   const fmtK = (v: number) => (v >= 1000 ? `${Math.round(v / 1000)}k` : String(v));
 
   return (
-    <div style={s.chartWrap}>
-      <div style={s.chartYAxis}>
+    <div className="flex gap-2">
+      <div
+        className="flex flex-col justify-between text-[9px] text-[#7C7972] flex-shrink-0 w-[22px] text-right"
+        style={{ fontFamily: "'Courier New',monospace", height: CHART_H }}
+      >
         {yTicks.map(v => <span key={v}>{fmtK(v)}</span>)}
       </div>
-      <div style={{ flex: 1, minWidth: 0 }}>
+      <div className="flex-1 min-w-0">
         <svg width="100%" height={CHART_H} viewBox={`0 0 ${CHART_W} ${CHART_H}`} preserveAspectRatio="none">
           <defs>
             <linearGradient id="revenueAreaGrad" x1="0" y1="0" x2="0" y2="1">
@@ -190,10 +221,21 @@ function RevenueChart() {
           <path d={areaPath} fill="url(#revenueAreaGrad)" />
           <path d={linePath} fill="none" stroke="#C16B45" strokeWidth={2.5} strokeLinecap="round" />
         </svg>
-        <div style={s.chartXAxis}>
+        {/* Day labels: full row on wider screens, condensed range on mobile to avoid 23-way cramming */}
+        <div
+          className="hidden sm:flex justify-between mt-1.5 text-[8px] text-[#7C7972]"
+          style={{ fontFamily: "'Courier New',monospace" }}
+        >
           {REVENUE_VALUES.map((_, i) => (
             <span key={i}>{String(i + 1).padStart(2, "0")}</span>
           ))}
+        </div>
+        <div
+          className="flex sm:hidden justify-between mt-1.5 text-[9px] text-[#7C7972]"
+          style={{ fontFamily: "'Courier New',monospace" }}
+        >
+          <span>01</span>
+          <span>{String(REVENUE_VALUES.length).padStart(2, "0")}</span>
         </div>
       </div>
     </div>
@@ -227,9 +269,9 @@ function PaymentDonut() {
   );
 
   return (
-    <div style={s.donutWrap}>
-      <div style={s.donutRing}>
-        <svg width="132" height="132" viewBox="0 0 132 132">
+    <div className="flex items-center gap-4 sm:gap-[18px]">
+      <div className="relative w-[110px] h-[110px] sm:w-[132px] sm:h-[132px] flex-shrink-0">
+        <svg width="100%" height="100%" viewBox="0 0 132 132">
           <circle cx="66" cy="66" r={radius} fill="none" stroke="#34373D" strokeWidth="20" />
           {segments.map(seg => (
             <circle
@@ -241,61 +283,29 @@ function PaymentDonut() {
             />
           ))}
         </svg>
-        <div style={s.donutCenter}>
-          <div style={s.donutTotal}>33,3k</div>
-          <div style={s.donutTotalLabel}>Total</div>
+        <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
+          <div className="text-base sm:text-[17px] leading-none" style={{ fontFamily: "'DM Serif Display',Georgia,serif" }}>
+            33,3k
+          </div>
+          <div
+            className="text-[8.5px] tracking-[.12em] uppercase text-[#7C7972] mt-1.5"
+            style={{ fontFamily: "'Courier New',monospace" }}
+          >
+            Total
+          </div>
         </div>
       </div>
-      <div style={s.legendCol}>
+      <div className="flex flex-col gap-2.5 flex-1 min-w-0">
         {PAYMENT_METHODS.map(m => (
-          <div key={m.label} style={s.legendRow}>
-            <span style={{ ...s.legendDot, background: m.color }} />
-            <span style={s.legendLabel}>{m.label}</span>
-            <span style={s.legendPct}>{m.pct}%</span>
+          <div key={m.label} className="flex items-center gap-2 min-w-0">
+            <span className="w-2 h-2 rounded-full flex-shrink-0" style={{ background: m.color }} />
+            <span className="text-xs sm:text-[12.5px] text-[#B8B4AC] flex-1 truncate">{m.label}</span>
+            <span className="text-xs sm:text-[12px] flex-shrink-0" style={{ fontFamily: "'Courier New',monospace" }}>
+              {m.pct}%
+            </span>
           </div>
         ))}
       </div>
     </div>
   );
 }
-
-/* ─── Style objects ─────────────────────────────────────────────────────────── */
-
-const s = {
-  root: {
-    background: "#1F2124", color: "#F2F0E9",
-    fontFamily: "'Manrope',system-ui,sans-serif",
-    WebkitFontSmoothing: "antialiased" as const,
-    display: "flex" as const, flexDirection: "column" as const, gap: 16,
-    padding: "26px 26px 30px",
-  },
-  kpiStrip: { display: "grid", gridTemplateColumns: "repeat(5,1fr)", gap: 12 },
-  kpiCard: { background: "#2A2D32", border: "1px solid rgba(242,240,233,.08)", borderRadius: 14, padding: "14px 14px 15px", display: "flex" as const, flexDirection: "column" as const, gap: 9 },
-  kpiTopRow: { display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: 8 },
-  kpiIconTile: { width: 30, height: 30, borderRadius: 9, border: "1px solid", display: "flex" as const, alignItems: "center", justifyContent: "center", flexShrink: 0 },
-  kpiPill: { display: "inline-flex" as const, alignItems: "center", gap: 3, fontFamily: "'Courier New',monospace", fontSize: 10, fontWeight: 600, padding: "3px 7px", borderRadius: 999 },
-  kpiLabel: { fontFamily: "'Courier New',monospace", fontSize: 9, letterSpacing: ".1em", textTransform: "uppercase" as const, color: "#7C7972" },
-  kpiValue: { fontFamily: "'DM Serif Display',Georgia,serif", fontSize: 22, color: "#F2F0E9", lineHeight: 1, letterSpacing: "-.01em", marginTop: -2 },
-  kpiNote: { fontFamily: "'Courier New',monospace", fontSize: 10, color: "#7C7972" },
-  mainRow: { display: "grid", gridTemplateColumns: "2fr 1fr", gap: 12 },
-  panel: { background: "#2A2D32", border: "1px solid rgba(242,240,233,.08)", borderRadius: 14, padding: 18 },
-  chartPanel: { minWidth: 0 },
-  donutPanel: { minWidth: 0 },
-  cardHead: { display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: 12, marginBottom: 18 },
-  cardTitle: { fontFamily: "'DM Serif Display',Georgia,serif", fontSize: 16, color: "#F2F0E9", lineHeight: 1 },
-  cardSub: { fontFamily: "'Courier New',monospace", fontSize: 10, color: "#7C7972", marginTop: 6 },
-  cardValue: { fontFamily: "'Courier New',monospace", fontSize: 13, color: "#F2F0E9", flexShrink: 0 },
-  chartWrap: { display: "flex", gap: 8 },
-  chartYAxis: { display: "flex", flexDirection: "column" as const, justifyContent: "space-between", fontFamily: "'Courier New',monospace", fontSize: 9, color: "#7C7972", height: CHART_H, flexShrink: 0, width: 22, textAlign: "right" as const },
-  chartXAxis: { display: "flex", justifyContent: "space-between", marginTop: 6, fontFamily: "'Courier New',monospace", fontSize: 8, color: "#7C7972" },
-  donutWrap: { display: "flex", alignItems: "center", gap: 18 },
-  donutRing: { position: "relative" as const, width: 132, height: 132, flexShrink: 0 },
-  donutCenter: { position: "absolute" as const, inset: 0, display: "flex" as const, flexDirection: "column" as const, alignItems: "center", justifyContent: "center", pointerEvents: "none" as const },
-  donutTotal: { fontFamily: "'DM Serif Display',Georgia,serif", fontSize: 17, color: "#F2F0E9", lineHeight: 1 },
-  donutTotalLabel: { fontFamily: "'Courier New',monospace", fontSize: 8.5, letterSpacing: ".12em", textTransform: "uppercase" as const, color: "#7C7972", marginTop: 5 },
-  legendCol: { display: "flex" as const, flexDirection: "column" as const, gap: 10, flex: 1, minWidth: 0 },
-  legendRow: { display: "flex", alignItems: "center", gap: 8, minWidth: 0 },
-  legendDot: { width: 8, height: 8, borderRadius: "50%", flexShrink: 0 },
-  legendLabel: { fontSize: 12.5, color: "#B8B4AC", flex: 1, overflow: "hidden" as const, textOverflow: "ellipsis" as const, whiteSpace: "nowrap" as const },
-  legendPct: { fontFamily: "'Courier New',monospace", fontSize: 12, color: "#F2F0E9", flexShrink: 0 },
-} as const;

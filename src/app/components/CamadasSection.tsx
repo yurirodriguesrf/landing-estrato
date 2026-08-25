@@ -24,7 +24,7 @@ const camadas = [
     label: "CAMADA 01",
     name: "Operacional",
     desc: "Primeiro, organizar o chão de fábrica. Produtos, insumos, fichas técnicas, tempo de preparo. Sem isso, qualquer número financeiro é mentira.",
-    quote: '"Sem ficha técnica precisa, qualquer análise financeira é um palpite."',
+    principle: "Sem ficha técnica precisa, qualquer análise financeira é um palpite.",
     tags: ["Fornecedores", "Insumos com histórico de custo", "Fichas técnicas", "Parâmetros de extração", "Produtos do cardápio"],
   },
   {
@@ -32,7 +32,7 @@ const camadas = [
     label: "CAMADA 02",
     name: "Financeiro",
     desc: "Com a operação no lugar, registrar e controlar o que entra e o que sai. Faturamento real, CMV, despesas, DRE. Você para de achar e começa a saber.",
-    quote: '"O fechamento de 3 minutos por dia é o hábito que separa quem sobrevive de quem cresce."',
+    principle: "O fechamento de 3 minutos por dia é o hábito que separa quem sobrevive de quem cresce.",
     tags: ["Fechamento diário", "Formas de pagamento", "Despesas por categoria", "DRE gerencial", "Metas mensais"],
   },
   {
@@ -40,7 +40,7 @@ const camadas = [
     label: "CAMADA 03",
     name: "Resultado",
     desc: "Agora os dados falam. Quais produtos lucram de verdade. Onde está o desperdício. O que está puxando a margem para baixo. A Estela traduz tudo isso em ações concretas.",
-    quote: '"O resultado não é só um número. É o diagnóstico que orienta o próximo movimento."',
+    principle: "O resultado não é só um número. É o diagnóstico que orienta o próximo movimento.",
     tags: ["Dashboard de indicadores", "CMV real", "Alertas automáticos", "Laudo mensal Estela", "Insights semanais por e-mail"],
   },
   {
@@ -48,7 +48,7 @@ const camadas = [
     label: "CAMADA 04",
     name: "Crescimento",
     desc: "Com o negócio estruturado e os resultados entendidos, crescer deixa de ser aposta. Vira planejamento.",
-    quote: '"Crescer sem base é construir sobre areia. Com as camadas alinhadas, escalar vira estratégia."',
+    principle: "Crescer sem base é construir sobre areia. Com as camadas alinhadas, escalar vira estratégia.",
     tags: ["Plano de crescimento personalizado", "Reunião estratégica mensal", "Simulação de cenários", "Consultoria especializada"],
   },
 ];
@@ -121,7 +121,7 @@ export default function CamadasSection() {
           />
 
           <div className="flex flex-col gap-12">
-            {camadas.map(({ num, label, name, desc, quote, tags }) => (
+            {camadas.map(({ num, label, name, desc, principle, tags }) => (
               <div key={num} className="camada-card relative">
                 {/* Dot */}
                 <div
@@ -150,12 +150,20 @@ export default function CamadasSection() {
                   >
                     {desc}
                   </p>
-                  <p
-                    className="text-[#F2F0E9]/40 text-sm italic border-l-2 border-[#C16B45]/40 pl-4 mb-5"
-                    style={{ fontFamily: "var(--font-serif)" }}
-                  >
-                    {quote}
-                  </p>
+                  <div className="border-l-2 border-[#C16B45]/40 pl-4 mb-5">
+                    <div
+                      className="text-[#C16B45]/70 text-[10px] font-semibold uppercase tracking-widest mb-1"
+                      style={{ fontFamily: "var(--font-mono)" }}
+                    >
+                      Princípio
+                    </div>
+                    <p
+                      className="text-[#F2F0E9]/70 text-sm italic"
+                      style={{ fontFamily: "var(--font-serif)" }}
+                    >
+                      {principle}
+                    </p>
+                  </div>
                   <div className="flex flex-wrap gap-2">
                     {tags.map((t) => (
                       <Tag key={t}>{t}</Tag>
