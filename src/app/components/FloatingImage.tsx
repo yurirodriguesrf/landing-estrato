@@ -1,5 +1,3 @@
-"use client";
-
 import Image from "next/image";
 
 interface FloatingImageProps {
@@ -7,35 +5,24 @@ interface FloatingImageProps {
   alt: string;
   size?: number;
   className?: string;
-  /** Duração do ciclo de flutuação, em segundos. */
-  duration?: number;
-  /** Atraso pra dessincronizar cards vizinhos que usam o mesmo componente. */
-  delay?: number;
 }
 
 /**
- * Objeto isolado (PNG com fundo transparente) com sombra suave e uma
- * flutuação contínua sutil — o tratamento visual pensado pras 6 imagens de
- * produto isoladas (ver prompts de geração). Respeita prefers-reduced-motion
- * via CSS puro (sem JS), então nunca depende de hidratação pra ficar estável.
+ * Objeto isolado (PNG com fundo transparente) com drop-shadow no recorte e
+ * uma sombra elíptica difusa abaixo — o contraste entre a sombra "solta" do
+ * chão e a nitidez do objeto é o que lê como flutuação. Sem animação: a
+ * imagem fica parada, só a sombra vende o efeito.
  */
 export default function FloatingImage({
   src,
   alt,
   size = 220,
   className = "",
-  duration = 6,
-  delay = 0,
 }: FloatingImageProps) {
   return (
     <div
-      className={`floating-image relative ${className}`}
-      style={{
-        width: size,
-        height: size,
-        animationDuration: `${duration}s`,
-        animationDelay: `${delay}s`,
-      }}
+      className={`relative ${className}`}
+      style={{ width: size, height: size }}
     >
       <div className="floating-image-shadow" aria-hidden="true" />
       <Image

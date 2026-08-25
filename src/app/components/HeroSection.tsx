@@ -134,6 +134,19 @@ export default function HeroSection() {
           </div>
         </div>
       </div>
+
+      <div
+        className="scroll-cue absolute left-1/2 bottom-8 -translate-x-1/2 flex flex-col items-center gap-3"
+        aria-hidden="true"
+      >
+        <span
+          className="text-[#6E7679] text-[10.5px] tracking-[.22em] uppercase"
+          style={{ fontFamily: "var(--font-mono)" }}
+        >
+          Descer
+        </span>
+        <span className="scroll-cue-line" />
+      </div>
     </section>
   );
 }

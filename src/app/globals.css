@@ -95,11 +95,32 @@ body::before {
    a metáfora do Estrato, não um enfeite (mesmo mecanismo da floema.com).
 
    Só acima de 900px de largura e 620px de altura: no mobile as seções
-   ficam mais altas que a viewport e prender no topo cortaria conteúdo.
-   Lá o fluxo é normal. */
+   ficam mais altas que a viewport e prender no topo cortaria conteúdo
+   (mesmo raciocínio do artefato original). O pin some, mas o véu de
+   "soterramento" continua — ver bloco mobile logo abaixo. */
 .stack {
   position: relative;
   isolation: isolate;
+}
+
+section.layer {
+  position: relative;
+}
+
+/* Véu que escurece a camada conforme ela é soterrada pela próxima — em
+   todas as larguras. No desktop, a camada está fixa (sticky) e o véu
+   sobe enquanto a próxima desliza por cima dela. No mobile, sem pin, o
+   mesmo véu ainda escurece a camada bem no instante em que ela está
+   saindo de cena — a metáfora de "ser coberto pela camada seguinte"
+   sobrevive sem precisar imitar a sobreposição real. */
+section.layer::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  background: #050708;
+  opacity: var(--bury, 0);
+  pointer-events: none;
 }
 
 @media (min-width: 901px) and (min-height: 620px) {
@@ -114,21 +135,15 @@ body::before {
     flex-direction: column;
     justify-content: center;
   }
-  /* Véu que escurece a camada conforme ela é soterrada pela próxima */
-  section.layer::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: 40;
-    background: #050708;
-    opacity: var(--bury, 0);
-    pointer-events: none;
-  }
 }
 
 .shell {
   padding-left: var(--rail);
+  padding-top: 34px;
   transition: padding-left .3s var(--ease);
+}
+@media (min-width: 901px) and (min-height: 620px) {
+  .shell { padding-top: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -203,6 +218,53 @@ body::before {
   .depth-gauge { display: none !important; }
 }
 
+/* Versão mobile do medidor: tira fina fixa logo abaixo do header, com
+   barra de progresso horizontal + leitura de profundidade/camada. */
+.depth-strip {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 64px;
+  z-index: 90;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 14px;
+  background: rgba(11,12,13,.92);
+  border-bottom: 1px solid var(--seam);
+  backdrop-filter: blur(6px);
+}
+.depth-strip-track {
+  position: relative;
+  flex: 1;
+  height: 2px;
+  background: var(--seam);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.depth-strip-fill {
+  position: absolute;
+  inset: 0;
+  width: 0%;
+  background: var(--ore);
+}
+.depth-strip-read {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 9.5px;
+  letter-spacing: .08em;
+  color: var(--ash-dim);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.depth-strip-read b { color: var(--ore); font-weight: 500; }
+
+@media (min-width: 901px) and (min-height: 620px) {
+  .depth-strip { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .depth-strip { display: none !important; }
+}
+
 /* Reveal animation — o estado (visível/oculto) é controlado via inline
    style em RevealWrapper.tsx, não aqui. Isso é proposital: garante que,
    sem JS, o conteúdo já nasce visível em vez de depender de uma classe
@@ -211,33 +273,18 @@ body::before {
   transition: opacity 0.6s ease, transform 0.6s ease;
 }
 
-/* Floating product images — ver FloatingImage.tsx */
-.floating-image {
-  animation: floating-drift ease-in-out infinite;
-}
+/* Floating product images — ver FloatingImage.tsx. A sensação de "flutuar"
+   vem só da sombra elíptica abaixo da imagem (contato difuso, não colado no
+   chão) — sem nenhuma animação de posição. A imagem em si fica parada. */
 .floating-image-shadow {
   position: absolute;
-  left: 12%;
-  right: 12%;
-  bottom: -6%;
-  height: 14%;
+  left: 14%;
+  right: 14%;
+  bottom: -8%;
+  height: 16%;
   border-radius: 999px;
-  background: radial-gradient(ellipse, rgba(0,0,0,0.35) 0%, transparent 70%);
-  animation: floating-shadow ease-in-out infinite;
-  animation-duration: inherit;
-  animation-delay: inherit;
-}
-@keyframes floating-drift {
-  0%, 100% { transform: translateY(0) rotate(-1deg); }
-  50% { transform: translateY(-14px) rotate(1deg); }
-}
-@keyframes floating-shadow {
-  0%, 100% { opacity: 0.55; transform: scale(1); }
-  50% { opacity: 0.35; transform: scale(0.88); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .floating-image { animation: none; }
-  .floating-image-shadow { animation: none; }
+  background: radial-gradient(ellipse, rgba(0,0,0,0.45) 0%, transparent 72%);
+  filter: blur(2px);
 }
 
 /* FAQ accordion */
@@ -289,6 +336,95 @@ body.nav-open .mobile-drawer {
 .sticky-cta-bar.visible {
   transform: translateY(0);
 }
+
+/* Indicador de scroll do hero — "Descer" + linha, balançando sutilmente */
+.scroll-cue {
+  animation: bob 3.4s ease-in-out infinite;
+}
+@keyframes bob {
+  0%, 100% { transform: translate(-50%, 0); }
+  50%      { transform: translate(-50%, 11px); }
+}
+.scroll-cue-line {
+  width: 1px;
+  height: 42px;
+  background: linear-gradient(180deg, var(--seam), transparent);
+}
+@media (prefers-reduced-motion: reduce) {
+  .scroll-cue { animation: none; }
+}
+
+/* Corte de sondagem no rodapé — linhas de sedimento desenhadas em SVG */
+.strata-draw { display: block; width: 100%; height: auto; }
+.strata-draw path {
+  fill: none;
+  stroke: var(--seam);
+  stroke-width: 1;
+  stroke-dasharray: var(--len, 1200);
+  stroke-dashoffset: var(--len, 1200);
+  transition: stroke-dashoffset 2.4s var(--ease-out), stroke .6s ease;
+}
+.strata-draw.in path { stroke-dashoffset: 0; }
+.strata-draw.in path:nth-child(2) { transition-delay: .18s; }
+.strata-draw.in path:nth-child(3) { transition-delay: .36s; stroke: rgba(193,107,69,.5); }
+.strata-draw.in path:nth-child(4) { transition-delay: .54s; }
+.strata-draw.in path:nth-child(5) { transition-delay: .72s; }
+@media (prefers-reduced-motion: reduce) {
+  .strata-draw path { stroke-dashoffset: 0; transition: none; }
+}
+
+/* Cards de segmento — painel que sobe no hover/focus, mesmo tratamento
+   do artefato corte vertical (.seg / .seg-panel). */
+.seg {
+  position: relative;
+  overflow: hidden;
+}
+.seg-panel {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 3;
+  background: rgba(11, 12, 13, .96);
+  backdrop-filter: blur(8px);
+  border-top: 1px solid var(--ore);
+  padding: 1.1rem 1.4rem 1.3rem;
+  transform: translateY(101%);
+  transition: transform .6s var(--ease-out);
+}
+.seg:hover .seg-panel,
+.seg:focus-within .seg-panel {
+  transform: translateY(0);
+}
+@media (prefers-reduced-motion: reduce) {
+  .seg-panel { transition: none; }
+}
+
+/* Cursor customizado — círculo que segue o ponteiro e cresce/vira
+   terracota sobre elementos interativos. Só em telas com mouse de
+   verdade (hover:hover) e fora de prefers-reduced-motion. */
+.cursor {
+  position: fixed;
+  top: 0; left: 0;
+  width: 26px; height: 26px;
+  border: 1px solid var(--ore);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate3d(-100px, -100px, 0);
+  transition: width .28s var(--ease), height .28s var(--ease),
+              background-color .28s var(--ease), border-color .28s var(--ease),
+              opacity .3s ease;
+  mix-blend-mode: difference;
+}
+.cursor.is-active {
+  width: 58px; height: 58px;
+  background: var(--ore);
+  border-color: var(--ore);
+}
+.cursor.is-hidden { opacity: 0; }
+@media (hover: none), (pointer: coarse) { .cursor { display: none; } }
+@media (prefers-reduced-motion: reduce) { .cursor { display: none; } }
 
 /* Scroll snap bar for camadas line */
 .camadas-line {

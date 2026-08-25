@@ -1,7 +1,67 @@
 "use client";
 
-import { useState, useCallback } from "react";
+import { useState, useCallback, useEffect, useRef } from "react";
 import Modal from "./Modal";
+
+/** Corte de sondagem no rodapé — as camadas desenhadas em linha, mesma
+ * assinatura do artefato corte vertical (e do footer da floema.com). */
+function StrataDraw() {
+  const ref = useRef<SVGSVGElement>(null);
+
+  useEffect(() => {
+    const svg = ref.current;
+    if (!svg) return;
+
+    svg.querySelectorAll<SVGPathElement>("path").forEach((p) => {
+      try {
+        const len = Math.ceil(p.getTotalLength());
+        p.style.setProperty("--len", String(len));
+      } catch {
+        /* getTotalLength indisponível — o fallback do CSS assume. */
+      }
+    });
+
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduced) {
+      svg.classList.add("in");
+      return;
+    }
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            svg.classList.add("in");
+            io.unobserve(svg);
+          }
+        });
+      },
+      { threshold: 0.2 }
+    );
+    io.observe(svg);
+    const safety = window.setTimeout(() => svg.classList.add("in"), 3000);
+    return () => {
+      io.disconnect();
+      window.clearTimeout(safety);
+    };
+  }, []);
+
+  return (
+    <svg
+      ref={ref}
+      className="strata-draw"
+      viewBox="0 0 1200 150"
+      preserveAspectRatio="none"
+      aria-hidden="true"
+    >
+      <path d="M0,26 C180,10 320,42 520,30 C740,17 900,44 1200,24" />
+      <path d="M0,58 C220,44 340,74 560,62 C780,50 960,78 1200,56" />
+      <path d="M0,90 C200,74 360,106 600,94 C820,82 980,110 1200,88" />
+      <path d="M0,118 C240,104 380,132 620,120 C860,108 1000,136 1200,116" />
+      <path d="M0,142 C260,132 400,150 660,142 C900,134 1040,152 1200,140" />
+    </svg>
+  );
+}
 
 export default function FooterWithModals() {
   const [openModal, setOpenModal] = useState<"termos" | "privacidade" | null>(null);
@@ -10,7 +70,7 @@ export default function FooterWithModals() {
   return (
     <>
       <footer className="bg-[#1A1D20] border-t border-[#262B2E]">
-        <div className="max-w-6xl mx-auto px-6 py-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+        <div className="max-w-6xl mx-auto px-6 pt-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
           {/* Brand */}
           <div>
             <div className="flex items-center gap-2.5 mb-2">
@@ -68,6 +128,10 @@ export default function FooterWithModals() {
               WhatsApp
             </a>
           </div>
+        </div>
+
+        <div className="max-w-6xl mx-auto px-6 mt-8">
+          <StrataDraw />
         </div>
 
         <div
