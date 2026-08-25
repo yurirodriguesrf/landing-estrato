@@ -227,7 +227,7 @@ function EstelaSection() {
             <div className="flex items-center gap-3 mb-6">
               {publicImageExists(markImage) ? (
                 <div className="w-10 h-10 flex-shrink-0">
-                  <FloatingImage src={markImage} alt="" size={40} duration={5} />
+                  <FloatingImage src={markImage} alt="" size={40} />
                 </div>
               ) : (
                 <span
@@ -437,6 +437,11 @@ function Segmentos() {
       tag: "Onde tudo começou",
       destaque: true,
       image: "/images/segmentos/cafeterias.png",
+      checklist: [
+        "Dose, rendimento e perda por extração",
+        "Custo do grão por safra e fornecedor",
+        "Margem real de cada bebida do cardápio",
+      ],
       icon: (
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-8 h-8">
           <path d="M4 9h13a3 3 0 0 1 0 6h-1" />
@@ -449,6 +454,11 @@ function Segmentos() {
       name: "Padarias artesanais",
       desc: "Fermentação longa, insumo caro, margem apertada. Cada grama de farinha tem que justificar o preço.",
       image: "/images/segmentos/padarias.png",
+      checklist: [
+        "Perda de fermentação e quebra de forno",
+        "Custo por hora de mão de obra na massa",
+        "Reajuste de farinha refletido no preço",
+      ],
       icon: (
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-8 h-8">
           <path d="M6 10c0-3.5 2.7-6 6-6s6 2.5 6 6" />
@@ -461,6 +471,11 @@ function Segmentos() {
       name: "Docerias & confeitarias",
       desc: "Fichas técnicas complexas e sazonalidade forte pedem controle de custo por receita.",
       image: "/images/segmentos/docerias.png",
+      checklist: [
+        "Sub-receitas encadeadas com custo próprio",
+        "Sazonalidade de fruta e chocolate",
+        "Rendimento real por fornada",
+      ],
       icon: (
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-8 h-8">
           <path d="M12 3c1.5 0 2 1.2 2 2s-.7 1.6-.7 2.4c0 .6.4 1 1 1 .8 0 1.5-.6 2.2-.6 1 0 1.5.8 1.5 1.7 0 1-.7 1.5-1 2.5H7c-.3-1-1-1.5-1-2.5 0-.9.5-1.7 1.5-1.7.7 0 1.4.6 2.2.6.6 0 1-.4 1-1C10.7 8.6 10 8.2 10 7.2c0-.9.5-1.9 2-1.9Z" />
@@ -472,6 +487,11 @@ function Segmentos() {
       name: "Bistrôs & brunch",
       desc: "Cardápio enxuto e experiência premium exigem saber exatamente o que dá lucro.",
       image: "/images/segmentos/bistros.png",
+      checklist: [
+        "Custo por prato montado, não por insumo",
+        "Ticket médio por turno e por mesa",
+        "Engenharia de cardápio por margem",
+      ],
       icon: (
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-8 h-8">
           <path d="M7 3v7a2 2 0 0 0 2 2v9M7 3v9M9 3v9M17 3c-1.7 0-3 1.8-3 4s1 4 1 4v11" />
@@ -497,10 +517,11 @@ function Segmentos() {
         </p>
 
         <div className="grid sm:grid-cols-2 md:grid-cols-4 gap-5">
-          {segmentos.map(({ name, desc, tag, destaque, icon, image }, i) => (
+          {segmentos.map(({ name, desc, tag, destaque, icon, image, checklist }) => (
             <div
               key={name}
-              className={`rounded-xl p-6 border ${
+              tabIndex={0}
+              className={`seg rounded-xl p-6 min-h-[300px] flex flex-col border outline-none focus-visible:ring-2 focus-visible:ring-[#C16B45] ${
                 destaque
                   ? "border-[#C16B45]/40 bg-[#C16B45]/10"
                   : "border-[#262B2E] bg-[#15171A]"
@@ -508,7 +529,7 @@ function Segmentos() {
             >
               {publicImageExists(image) ? (
                 <div className="mb-4 -mt-2 flex justify-center">
-                  <FloatingImage src={image} alt={name} size={120} delay={i * 0.7} />
+                  <FloatingImage src={image} alt={name} size={120} />
                 </div>
               ) : (
                 <div className={`mb-4 ${destaque ? "text-[#C16B45]" : "text-[#F2F0E9]/50"}`} aria-hidden="true">
@@ -535,6 +556,28 @@ function Segmentos() {
                   {tag}
                 </span>
               )}
+
+              {/* Painel que sobe no hover/focus — o que entra na ficha técnica */}
+              <div className="seg-panel rounded-b-xl">
+                <span
+                  className="text-[#C16B45] text-[10px] font-semibold uppercase tracking-widest block mb-3"
+                  style={{ fontFamily: "var(--font-mono)" }}
+                >
+                  O que entra na ficha
+                </span>
+                <ul className="flex flex-col gap-2">
+                  {checklist.map((item) => (
+                    <li
+                      key={item}
+                      className="flex items-start gap-2 text-[#F2F0E9]/80 text-xs leading-snug"
+                      style={{ fontFamily: "var(--font-sans)" }}
+                    >
+                      <CheckIcon className="text-[#C16B45] mt-0.5" />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
           ))}
         </div>
