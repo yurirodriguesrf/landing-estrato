@@ -66,8 +66,8 @@ export default function Modal({ id, title, isOpen, onClose, children }: ModalPro
       aria-labelledby={`${id}-titulo`}
       onClick={(e) => e.target === e.currentTarget && onClose()}
     >
-      <div ref={dialogRef} className="bg-[#272A2E] rounded-xl max-w-2xl w-full max-h-[85vh] flex flex-col overflow-hidden">
-        <div className="p-6 border-b border-[#2E3237] flex-shrink-0">
+      <div ref={dialogRef} className="bg-[#15171A] rounded-xl max-w-2xl w-full max-h-[85vh] flex flex-col overflow-hidden">
+        <div className="p-6 border-b border-[#262B2E] flex-shrink-0">
           <div className="flex items-start justify-between gap-4">
             <div>
               <div

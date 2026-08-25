@@ -9,7 +9,7 @@ export default function FooterWithModals() {
 
   return (
     <>
-      <footer className="bg-[#1A1D20] border-t border-[#2E3237]">
+      <footer className="bg-[#1A1D20] border-t border-[#262B2E]">
         <div className="max-w-6xl mx-auto px-6 py-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
           {/* Brand */}
           <div>
@@ -71,7 +71,7 @@ export default function FooterWithModals() {
         </div>
 
         <div
-          className="border-t border-[#2E3237] py-4 text-center text-[#F2F0E9]/55 text-xs max-w-6xl mx-auto px-6"
+          className="border-t border-[#262B2E] py-4 text-center text-[#F2F0E9]/55 text-xs max-w-6xl mx-auto px-6"
           style={{ fontFamily: "var(--font-sans)" }}
         >
           © 2026 Método Estrato — Silverback Media Co. Todos os direitos reservados.

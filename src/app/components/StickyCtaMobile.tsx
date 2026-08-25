@@ -38,7 +38,7 @@ export default function StickyCtaMobile() {
 
   return (
     <div
-      className={`fixed bottom-0 left-0 right-0 z-[80] md:hidden bg-[#1F2124] border-t border-[#2E3237] px-5 py-3 flex items-center justify-between gap-4 transition-transform duration-300 ${
+      className={`fixed bottom-0 left-0 right-0 z-[80] md:hidden bg-[#0B0C0D] border-t border-[#262B2E] px-5 py-3 flex items-center justify-between gap-4 transition-transform duration-300 ${
         visible ? "translate-y-0" : "translate-y-full"
       }`}
       aria-hidden={!visible}

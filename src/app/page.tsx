@@ -9,6 +9,7 @@ import CamadasSection from "./components/CamadasSection";
 import PlanosSection from "./components/PlanosSection";
 import Reveal from "./components/RevealWrapper";
 import FloatingImage from "./components/FloatingImage";
+import DepthGauge from "./components/DepthGauge";
 
 /**
  * As 6 imagens flutuantes (ver prompts de geração fornecidos ao cliente)
@@ -79,8 +80,8 @@ function Problema() {
   ];
 
   return (
-    <section className="py-14 md:py-24" id="problema">
-      <Reveal className="max-w-6xl mx-auto px-6" as="div">
+    <section className="layer" style={{ "--z": 2, background: "var(--rock)" } as React.CSSProperties} id="problema">
+      <Reveal className="max-w-6xl mx-auto px-6 py-20 md:py-0" as="div">
         <h2
           className="text-[#F2F0E9] text-3xl md:text-4xl mb-12 text-center"
           style={{ fontFamily: "var(--font-serif)" }}
@@ -91,7 +92,7 @@ function Problema() {
           {cards.map(({ num, question, text }) => (
             <div
               key={num}
-              className="bg-[#272A2E] border border-[#2E3237] rounded-xl p-6"
+              className="bg-[#15171A] border border-[#262B2E] rounded-xl p-6"
             >
               <span
                 className="text-[#C16B45] text-sm font-semibold block mb-4"
@@ -130,8 +131,8 @@ function ComoFunciona() {
   ];
 
   return (
-    <section className="py-14 md:py-24 bg-[#272A2E]" id="como-funciona">
-      <Reveal className="max-w-6xl mx-auto px-6" as="div">
+    <section className="layer" style={{ "--z": 3, background: "var(--sediment)" } as React.CSSProperties} id="como-funciona">
+      <Reveal className="max-w-6xl mx-auto px-6 py-20 md:py-0" as="div">
         <h2
           className="text-[#F2F0E9] text-3xl md:text-4xl mb-14 text-center"
           style={{ fontFamily: "var(--font-serif)" }}
@@ -172,7 +173,7 @@ function ComoFunciona() {
 function EstratoNome() {
   const image = "/images/estrato-camadas.png";
   return (
-    <section className="py-14 md:py-24 bg-[#1F2124]">
+    <section className="py-14 md:py-24 bg-[#0B0C0D]">
       <Reveal className="max-w-3xl mx-auto px-6 text-center" as="div">
         {publicImageExists(image) && (
           <div className="flex justify-center mb-6">
@@ -218,7 +219,7 @@ function Manifesto() {
 function EstelaSection() {
   const markImage = "/images/estela-mark.png";
   return (
-    <section className="py-14 md:py-24 bg-[#272A2E]" id="estela">
+    <section className="py-14 md:py-24 bg-[#15171A]" id="estela">
       <Reveal className="max-w-6xl mx-auto px-6" as="div">
         <div className="grid md:grid-cols-2 gap-12 items-center">
           {/* Left */}
@@ -266,13 +267,13 @@ function EstelaSection() {
           {/* Right — Email preview (proporção 4:5) */}
           <div>
             <div
-              className="bg-[#1F2124] border border-[#2E3237] rounded-xl overflow-hidden shadow-xl"
+              className="bg-[#0B0C0D] border border-[#262B2E] rounded-xl overflow-hidden shadow-xl"
               style={{ aspectRatio: "4/5" }}
               role="img"
               aria-label="Exemplo de e-mail semanal enviado pela Estela com resumo de faturamento e um alerta de CMV"
             >
               {/* Email Header */}
-              <div className="flex items-center justify-between px-5 py-4 border-b border-[#2E3237]">
+              <div className="flex items-center justify-between px-5 py-4 border-b border-[#262B2E]">
                 <div className="flex items-center gap-3">
                   <span
                     className="w-[26px] h-[26px] min-w-[26px] rounded-full bg-[#C16B45] flex items-center justify-center text-[#F2F0E9] text-xs flex-shrink-0"
@@ -296,7 +297,7 @@ function EstelaSection() {
 
               {/* Subject */}
               <div
-                className="px-5 py-3 border-b border-[#2E3237] text-[#F2F0E9] text-sm font-semibold"
+                className="px-5 py-3 border-b border-[#262B2E] text-[#F2F0E9] text-sm font-semibold"
                 style={{ fontFamily: "var(--font-sans)" }}
               >
                 Seu insight da semana — Café Aurora
@@ -310,7 +311,7 @@ function EstelaSection() {
                 >
                   Boa semana, Pedro. Você faturou R$ 8.420 — 12% acima da semana anterior. Sexta foi seu melhor dia (R$ 1.680). O PIX representou 58% das vendas.
                 </p>
-                <div className="bg-[#272A2E] border border-[#C16B45]/30 rounded-lg p-4">
+                <div className="bg-[#15171A] border border-[#C16B45]/30 rounded-lg p-4">
                   <p
                     className="text-[#F2F0E9]/80 text-sm leading-relaxed"
                     style={{ fontFamily: "var(--font-sans)" }}
@@ -372,7 +373,7 @@ function Comparativo() {
 
         <div className="grid md:grid-cols-2 gap-6">
           {/* Sem Estrato */}
-          <div className="bg-[#272A2E] border border-[#2E3237] rounded-xl p-6">
+          <div className="bg-[#15171A] border border-[#262B2E] rounded-xl p-6">
             <div
               className="flex items-center gap-2 text-[#F2F0E9]/50 font-semibold text-sm mb-5"
               style={{ fontFamily: "var(--font-sans)" }}
@@ -397,7 +398,7 @@ function Comparativo() {
           </div>
 
           {/* Com Estrato */}
-          <div className="bg-[#272A2E] border border-[#C16B45]/30 rounded-xl p-6">
+          <div className="bg-[#15171A] border border-[#C16B45]/30 rounded-xl p-6">
             <div
               className="flex items-center gap-2 text-[#C16B45] font-semibold text-sm mb-5"
               style={{ fontFamily: "var(--font-sans)" }}
@@ -502,7 +503,7 @@ function Segmentos() {
               className={`rounded-xl p-6 border ${
                 destaque
                   ? "border-[#C16B45]/40 bg-[#C16B45]/10"
-                  : "border-[#2E3237] bg-[#272A2E]"
+                  : "border-[#262B2E] bg-[#15171A]"
               }`}
             >
               {publicImageExists(image) ? (
@@ -548,7 +549,7 @@ function Segmentos() {
 
 function Faq() {
   return (
-    <section className="py-14 md:py-24 bg-[#272A2E]" id="faq">
+    <section className="py-14 md:py-24 bg-[#15171A]" id="faq">
       <Reveal className="max-w-6xl mx-auto px-6" as="div">
         <h2
           className="text-[#F2F0E9] text-3xl md:text-4xl text-center mb-3"
@@ -579,7 +580,7 @@ function Faq() {
 
 function CtaFinal() {
   return (
-    <section className="py-20 md:py-28 bg-[#1F2124]">
+    <section className="py-20 md:py-28 bg-[#0B0C0D]">
       <Reveal className="max-w-3xl mx-auto px-6 text-center" as="div">
         <h2
           className="text-[#F2F0E9] text-3xl md:text-5xl mb-5 leading-tight"
@@ -631,11 +632,18 @@ export default function Page() {
   return (
     <>
       <Navbar />
-      <main id="conteudo">
-        <HeroSection />
-        <Problema />
-        <ComoFunciona />
-        <CamadasSection />
+      <DepthGauge />
+      <main id="conteudo" className="shell">
+        {/* Tudo daqui até a camada 04 empilha — sobreposição de seções ao
+            rolar, como floema.com. O container `.stack` delimita o sticky:
+            quando ele acaba (fim da CamadasSection), o efeito acaba junto
+            e o scroll volta ao normal pro resto da página. */}
+        <div className="stack">
+          <HeroSection />
+          <Problema />
+          <ComoFunciona />
+          <CamadasSection />
+        </div>
         <EstratoNome />
         <Manifesto />
         <EstelaSection />

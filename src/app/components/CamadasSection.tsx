@@ -1,16 +1,9 @@
-"use client";
-
-import { useRef } from "react";
-import { useGSAP } from "@gsap/react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-
-gsap.registerPlugin(useGSAP, ScrollTrigger);
+import Reveal from "./RevealWrapper";
 
 function Tag({ children }: { children: React.ReactNode }) {
   return (
     <span
-      className="inline-block bg-[#2E3237] text-[#F2F0E9]/70 text-xs px-2.5 py-1 rounded"
+      className="inline-block border border-[#262B2E] text-[#949A9C] text-[10.5px] tracking-[.04em] px-3 py-2 rounded-sm"
       style={{ fontFamily: "var(--font-mono)" }}
     >
       {children}
@@ -21,160 +14,153 @@ function Tag({ children }: { children: React.ReactNode }) {
 const camadas = [
   {
     num: "01",
-    label: "CAMADA 01",
+    layer: "OPERACIONAL",
     name: "Operacional",
     desc: "Primeiro, organizar o chão de fábrica. Produtos, insumos, fichas técnicas, tempo de preparo. Sem isso, qualquer número financeiro é mentira.",
     principle: "Sem ficha técnica precisa, qualquer análise financeira é um palpite.",
     tags: ["Fornecedores", "Insumos com histórico de custo", "Fichas técnicas", "Parâmetros de extração", "Produtos do cardápio"],
+    bg: "var(--strata-01)",
   },
   {
     num: "02",
-    label: "CAMADA 02",
+    layer: "FINANCEIRO",
     name: "Financeiro",
     desc: "Com a operação no lugar, registrar e controlar o que entra e o que sai. Faturamento real, CMV, despesas, DRE. Você para de achar e começa a saber.",
     principle: "O fechamento de 3 minutos por dia é o hábito que separa quem sobrevive de quem cresce.",
     tags: ["Fechamento diário", "Formas de pagamento", "Despesas por categoria", "DRE gerencial", "Metas mensais"],
+    bg: "var(--strata-02)",
   },
   {
     num: "03",
-    label: "CAMADA 03",
+    layer: "RESULTADO",
     name: "Resultado",
     desc: "Agora os dados falam. Quais produtos lucram de verdade. Onde está o desperdício. O que está puxando a margem para baixo. A Estela traduz tudo isso em ações concretas.",
     principle: "O resultado não é só um número. É o diagnóstico que orienta o próximo movimento.",
     tags: ["Dashboard de indicadores", "CMV real", "Alertas automáticos", "Laudo mensal Estela", "Insights semanais por e-mail"],
+    bg: "var(--strata-03)",
   },
   {
     num: "04",
-    label: "CAMADA 04",
+    layer: "CRESCIMENTO",
     name: "Crescimento",
     desc: "Com o negócio estruturado e os resultados entendidos, crescer deixa de ser aposta. Vira planejamento.",
     principle: "Crescer sem base é construir sobre areia. Com as camadas alinhadas, escalar vira estratégia.",
     tags: ["Plano de crescimento personalizado", "Reunião estratégica mensal", "Simulação de cenários", "Consultoria especializada"],
+    bg: "var(--strata-04)",
   },
 ];
 
 export default function CamadasSection() {
-  const containerRef = useRef<HTMLElement>(null);
-
-  useGSAP(
-    () => {
-      // Animate each card individually when it enters the viewport
-      gsap.utils.toArray<HTMLElement>(".camada-card").forEach((card) => {
-        gsap.from(card, {
-          opacity: 0,
-          x: -40,
-          duration: 0.65,
-          ease: "power3.out",
-          scrollTrigger: {
-            trigger: card,
-            start: "top 85%",
-            toggleActions: "play none none none",
-          },
-        });
-      });
-
-      // Animate the vertical line drawing down
-      gsap.from(".camadas-line-draw", {
-        scaleY: 0,
-        transformOrigin: "top center",
-        duration: 1.2,
-        ease: "power2.inOut",
-        scrollTrigger: {
-          trigger: containerRef.current,
-          start: "top 80%",
-          toggleActions: "play none none none",
-        },
-      });
-    },
-    { scope: containerRef }
-  );
-
   return (
-    <section ref={containerRef} className="py-14 md:py-24 bg-[#272A2E]" id="camadas">
-      <div className="max-w-6xl mx-auto px-6">
-        <div className="text-center mb-14">
+    <>
+      {/* Introdução — abre a sequência de camadas empilhadas */}
+      <section
+        className="layer relative"
+        style={{ "--z": 4, background: "var(--strata-01)" } as React.CSSProperties}
+        id="camadas"
+      >
+        <div className="max-w-6xl mx-auto px-6 py-24 md:py-0">
+          <Reveal as="div">
+            <span
+              className="text-[#C16B45] text-xs font-semibold uppercase tracking-widest block mb-3"
+              style={{ fontFamily: "var(--font-mono)" }}
+            >
+              O método · corte vertical
+            </span>
+            <h2
+              className="text-[#F2F0E9] text-3xl md:text-5xl mb-5 max-w-2xl"
+              style={{ fontFamily: "var(--font-serif)" }}
+            >
+              Quatro camadas. Cada uma sustenta a seguinte.
+            </h2>
+            <p
+              className="text-[#F2F0E9]/60 max-w-2xl text-base md:text-lg leading-relaxed"
+              style={{ fontFamily: "var(--font-sans)" }}
+            >
+              Você não pode ler o resultado antes de conhecer o custo. Não pode planejar o crescimento antes de controlar o caixa. A ordem não é burocracia — é o que faz o número ser verdade.
+            </p>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* As 4 camadas — cada uma um "estrato" full-viewport que a próxima
+          soterra ao deslizar por cima (ver .stack / section.layer em globals.css) */}
+      {camadas.map(({ num, layer, name, desc, principle, tags, bg }, i) => (
+        <section
+          key={num}
+          className="layer relative overflow-hidden border-t border-[#262B2E]"
+          style={{ "--z": 5 + i, background: bg } as React.CSSProperties}
+          data-layer={layer}
+        >
+          {/* Numeral gigante em marca d'água — a assinatura visual da camada */}
           <span
-            className="text-[#C16B45] text-xs font-semibold uppercase tracking-widest block mb-3"
-            style={{ fontFamily: "var(--font-mono)" }}
-          >
-            O método
-          </span>
-          <h2
-            className="text-[#F2F0E9] text-3xl md:text-4xl mb-4"
-            style={{ fontFamily: "var(--font-serif)" }}
-          >
-            Gestão em camadas. Do chão de fábrica ao crescimento planejado.
-          </h2>
-          <p
-            className="text-[#F2F0E9]/60 max-w-2xl mx-auto text-base leading-relaxed"
-            style={{ fontFamily: "var(--font-sans)" }}
-          >
-            Cada camada destrava a próxima. Você avança no seu ritmo, com dados reais em cada etapa.
-          </p>
-        </div>
-
-        <div className="relative pl-10 md:pl-14">
-          {/* Vertical line */}
-          <div
-            className="camadas-line-draw absolute left-0 top-0 bottom-0 w-px bg-[#2E3237] overflow-hidden"
             aria-hidden="true"
-          />
+            className="absolute pointer-events-none select-none text-[#F2F0E9]"
+            style={{
+              fontFamily: "var(--font-serif)",
+              fontSize: "clamp(14rem, 34vw, 32rem)",
+              lineHeight: 0.8,
+              opacity: 0.03,
+              right: "-2vw",
+              top: "50%",
+              transform: "translateY(-50%)",
+            }}
+          >
+            {num}
+          </span>
 
-          <div className="flex flex-col gap-12">
-            {camadas.map(({ num, label, name, desc, principle, tags }) => (
-              <div key={num} className="camada-card relative">
-                {/* Dot */}
-                <div
-                  className="absolute -left-10 md:-left-14 top-1 w-6 h-6 rounded-full border-2 border-[#C16B45] bg-[#272A2E] flex items-center justify-center"
-                  aria-hidden="true"
-                >
-                  <span className="w-2 h-2 rounded-full bg-[#C16B45]" />
-                </div>
-
-                <div className="bg-[#1F2124] border border-[#2E3237] rounded-xl p-6 md:p-8">
-                  <div
-                    className="text-[#C16B45] text-xs font-semibold uppercase tracking-widest mb-2"
-                    style={{ fontFamily: "var(--font-mono)" }}
-                  >
-                    {label}
-                  </div>
-                  <h3
-                    className="text-[#F2F0E9] text-2xl mb-3"
-                    style={{ fontFamily: "var(--font-serif)" }}
-                  >
-                    {name}
-                  </h3>
-                  <p
-                    className="text-[#F2F0E9]/70 text-sm leading-relaxed mb-4"
-                    style={{ fontFamily: "var(--font-sans)" }}
-                  >
-                    {desc}
-                  </p>
-                  <div className="border-l-2 border-[#C16B45]/40 pl-4 mb-5">
-                    <div
-                      className="text-[#C16B45]/70 text-[10px] font-semibold uppercase tracking-widest mb-1"
-                      style={{ fontFamily: "var(--font-mono)" }}
-                    >
-                      Princípio
-                    </div>
-                    <p
-                      className="text-[#F2F0E9]/70 text-sm italic"
-                      style={{ fontFamily: "var(--font-serif)" }}
-                    >
-                      {principle}
-                    </p>
-                  </div>
-                  <div className="flex flex-wrap gap-2">
-                    {tags.map((t) => (
-                      <Tag key={t}>{t}</Tag>
-                    ))}
-                  </div>
-                </div>
+          <div className="relative max-w-6xl mx-auto px-6 py-20 md:py-0 grid md:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] gap-10 md:gap-16 items-start md:items-center">
+            <Reveal as="div" className="flex flex-col gap-4">
+              <span
+                className="text-[#C16B45] text-xs font-semibold uppercase tracking-widest"
+                style={{ fontFamily: "var(--font-mono)" }}
+              >
+                Camada {num}
+              </span>
+              <div
+                className="text-[#C16B45] leading-none"
+                style={{ fontFamily: "var(--font-mono)", fontSize: "clamp(3.4rem, 2rem + 5vw, 6rem)" }}
+              >
+                {num}
               </div>
-            ))}
+              <h3
+                className="text-[#F2F0E9] text-4xl md:text-5xl"
+                style={{ fontFamily: "var(--font-serif)" }}
+              >
+                {name}
+              </h3>
+            </Reveal>
+
+            <Reveal as="div" delay={1} className="flex flex-col gap-6 pt-1">
+              <p
+                className="text-[#F2F0E9]/70 text-base md:text-lg leading-relaxed"
+                style={{ fontFamily: "var(--font-sans)" }}
+              >
+                {desc}
+              </p>
+              <div className="border-l border-[#C16B45] pl-5 flex flex-col gap-1.5">
+                <span
+                  className="text-[#C16B45]/70 text-[10px] font-semibold uppercase tracking-widest"
+                  style={{ fontFamily: "var(--font-mono)" }}
+                >
+                  Princípio
+                </span>
+                <p
+                  className="text-[#F2F0E9] text-base md:text-lg italic max-w-[46ch]"
+                  style={{ fontFamily: "var(--font-serif)" }}
+                >
+                  {principle}
+                </p>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                {tags.map((t) => (
+                  <Tag key={t}>{t}</Tag>
+                ))}
+              </div>
+            </Reveal>
           </div>
-        </div>
-      </div>
-    </section>
+        </section>
+      ))}
+    </>
   );
 }
