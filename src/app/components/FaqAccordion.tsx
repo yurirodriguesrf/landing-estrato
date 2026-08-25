@@ -16,9 +16,9 @@ const FAQS = [
   },
   {
     id: "2",
-    question: "Por que gestão em camadas? Não posso começar pelo resultado?",
+    question: "Já uso uma planilha própria de DRE — preciso mesmo passar pelas primeiras camadas?",
     answer:
-      "Pode — mas o resultado sem base é um número sem contexto. Sem saber o custo real de cada produto (Camada 01) e sem controle financeiro diário (Camada 02), os indicadores de resultado são imprecisos. As camadas existem para que cada dado construa sobre o anterior. É assim que a gestão deixa de ser reativa e vira estratégica.",
+      "Dá pra pular direto pro dashboard de resultado, mas ele vai repetir os mesmos números que já estão na sua planilha. O que muda é a origem do dado: sem o custo real de cada produto (Camada 01) e sem o fechamento diário (Camada 02) alimentando o sistema, o resultado continua sendo uma estimativa — só que agora bonita. As camadas existem justamente pra parar de estimar.",
   },
   {
     id: "3",

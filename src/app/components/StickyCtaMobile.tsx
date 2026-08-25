@@ -1,12 +1,12 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 
 export default function StickyCtaMobile() {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    const hero = document.querySelector(".hero-section");
+    const hero = document.querySelector("#hero");
     const footer = document.querySelector("footer");
     if (!hero) return;
 

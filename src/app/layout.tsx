@@ -77,10 +77,8 @@ export default function RootLayout({
                 "Sistema de gestão em camadas para cafeterias, docerias, padarias artesanais e bistrôs — controle operacional, financeiro, resultado e crescimento com apoio de inteligência artificial.",
               url: "https://assine.metodoestrato.com",
               offers: [
-                { "@type": "Offer", name: "Plus", price: "197.00", priceCurrency: "BRL", category: "monthly" },
-                { "@type": "Offer", name: "Premium", price: "447.00", priceCurrency: "BRL", category: "monthly" },
-                { "@type": "Offer", name: "Pro", price: "797.00", priceCurrency: "BRL", category: "monthly" },
-                { "@type": "Offer", name: "Black", price: "1497.00", priceCurrency: "BRL", category: "monthly" },
+                { "@type": "Offer", name: "Mensal", price: "197.00", priceCurrency: "BRL", category: "monthly" },
+                { "@type": "Offer", name: "Anual", price: "147.00", priceCurrency: "BRL", category: "monthly", description: "Cobrado em 12x, equivalente a R$147/mês" },
               ],
               publisher: { "@type": "Organization", name: "Silverback Media Co." },
             }),
