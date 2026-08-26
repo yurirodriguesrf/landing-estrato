@@ -174,7 +174,6 @@ function ComoFunciona() {
 // ─── Estrato Nome ─────────────────────────────────────────────────────────────
 
 function EstratoNome() {
-  const image = "/images/estrato-camadas.png";
   const bgImage = "/images/estrato-fundo.jpg";
   return (
     <section className="relative py-14 md:py-24 bg-[#0B0C0D] overflow-hidden">
@@ -200,11 +199,6 @@ function EstratoNome() {
         </>
       )}
       <Reveal className="relative max-w-3xl mx-auto px-6 text-center" as="div">
-        {publicImageExists(image) && (
-          <div className="flex justify-center mb-6">
-            <FloatingImage src={image} alt="Camadas de grãos de café, a metáfora do Estrato" size={160} />
-          </div>
-        )}
         <h2
           className="text-[#F2F0E9] text-3xl md:text-4xl mb-6"
           style={{ fontFamily: "var(--font-serif)" }}
