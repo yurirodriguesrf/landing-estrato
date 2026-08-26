@@ -138,8 +138,7 @@ section.layer::before {
   /* section.layer vira container flex-column. O filho direto usa
      max-width com margem automática, o que tira o item do stretch
      padrão do flexbox e faz a largura virar "shrink-to-fit" — e essa
-     conta usa o tamanho máximo do conteúdo, então um carrossel horizontal
-     não-quebrável lá dentro (ver .scroll-row) estoura a seção inteira.
+     conta usa o tamanho máximo do conteúdo interno, estourando a seção.
      width:100% resolve a largura de forma explícita; max-width
      continua limitando normalmente em telas largas. */
   section.layer > * {
@@ -281,14 +280,6 @@ section.layer::before {
 @media (prefers-reduced-motion: reduce) {
   .depth-strip { display: none !important; }
 }
-
-/* Faixa com scroll horizontal (cards/tags no mobile) — mantém o scroll
-   nativo, sem barra visível, pra caber uma seção inteira numa tela. */
-.scroll-row {
-  scrollbar-width: none;
-  -ms-overflow-style: none;
-}
-.scroll-row::-webkit-scrollbar { display: none; }
 
 /* Reveal animation — o estado (visível/oculto) é controlado via inline
    style em RevealWrapper.tsx, não aqui. Isso é proposital: garante que,
