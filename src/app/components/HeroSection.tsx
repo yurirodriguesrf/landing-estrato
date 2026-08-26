@@ -30,7 +30,7 @@ export default function HeroSection() {
       // Se qualquer coisa aqui falhar, forçamos visibilidade manualmente —
       // o headline e os CTAs nunca podem ficar presos em opacity:0.
       const forceVisible = () => {
-        containerRef.current?.querySelectorAll<HTMLElement>(".hero-stagger")
+        containerRef.current?.querySelectorAll<HTMLElement>(".hero-stagger, .hero-word")
           .forEach((el) => {
             el.style.opacity = "1";
             el.style.transform = "none";
@@ -38,7 +38,7 @@ export default function HeroSection() {
       };
 
       try {
-        gsap.set(".hero-stagger", { opacity: 0, y: 32 });
+        gsap.set(".hero-stagger, .hero-word", { opacity: 0, y: 28 });
 
         gsap.to(".hero-stagger", {
           opacity: 1,
@@ -47,6 +47,18 @@ export default function HeroSection() {
           ease: "power3.out",
           stagger: 0.12,
           delay: 0.1,
+          onError: forceVisible,
+        });
+
+        // Palavras do headline surgem em sequência, suave, entre o badge e
+        // o parágrafo — não é um bloco só entrando, é a frase se formando.
+        gsap.to(".hero-word", {
+          opacity: 1,
+          y: 0,
+          duration: 0.5,
+          ease: "power3.out",
+          stagger: 0.045,
+          delay: 0.2,
           onError: forceVisible,
         });
 
@@ -92,12 +104,18 @@ export default function HeroSection() {
           </div>
 
           <h1
-            className="hero-stagger text-[#F2F0E9] text-3xl md:text-5xl lg:text-6xl leading-tight mb-4"
+            className="text-[#F2F0E9] text-3xl md:text-5xl lg:text-6xl leading-tight mb-4"
             style={{ fontFamily: "var(--font-serif)" }}
           >
-            Sem achismo.<br />
-            Sem <em className="text-[#C16B45] italic">feeling.</em><br />
-            Só dados que viram decisão.
+            <span className="hero-word inline-block">Sem</span>{" "}
+            <span className="hero-word inline-block">achismo.</span><br />
+            <span className="hero-word inline-block">Sem</span>{" "}
+            <span className="hero-word inline-block text-[#C16B45] italic"><em>feeling.</em></span><br />
+            <span className="hero-word inline-block">Só</span>{" "}
+            <span className="hero-word inline-block">dados</span>{" "}
+            <span className="hero-word inline-block">que</span>{" "}
+            <span className="hero-word inline-block">viram</span>{" "}
+            <span className="hero-word inline-block">decisão.</span>
           </h1>
 
           <p
@@ -136,15 +154,9 @@ export default function HeroSection() {
       </div>
 
       <div
-        className="scroll-cue absolute left-1/2 bottom-8 -translate-x-1/2 flex flex-col items-center gap-3"
+        className="scroll-cue absolute left-1/2 bottom-8 -translate-x-1/2"
         aria-hidden="true"
       >
-        <span
-          className="text-[#6E7679] text-[10.5px] tracking-[.22em] uppercase"
-          style={{ fontFamily: "var(--font-mono)" }}
-        >
-          Descer
-        </span>
         <span className="scroll-cue-line" />
       </div>
     </section>
