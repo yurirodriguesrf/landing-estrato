@@ -152,7 +152,7 @@ export default function CamadasSection() {
                   {principle}
                 </p>
               </div>
-              <div className="scroll-row flex md:flex-wrap gap-2 overflow-x-auto -mx-6 px-6 md:mx-0 md:px-0 md:overflow-visible">
+              <div className="flex flex-wrap gap-2">
                 {tags.map((t) => (
                   <Tag key={t}>{t}</Tag>
                 ))}
