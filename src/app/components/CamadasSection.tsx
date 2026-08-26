@@ -59,22 +59,22 @@ export default function CamadasSection() {
         style={{ "--z": 4, background: "var(--strata-01)" } as React.CSSProperties}
         id="camadas"
       >
-        <div className="max-w-6xl mx-auto px-6 py-14 md:py-0">
+        <div className="max-w-6xl mx-auto px-6 py-8 md:py-0">
           <Reveal as="div">
             <span
-              className="text-[#C16B45] text-xs font-semibold uppercase tracking-widest block mb-3"
+              className="text-[#C16B45] text-xs font-semibold uppercase tracking-widest block mb-2 md:mb-3"
               style={{ fontFamily: "var(--font-mono)" }}
             >
               O método · corte vertical
             </span>
             <h2
-              className="text-[#F2F0E9] text-3xl md:text-5xl mb-5 max-w-2xl"
+              className="text-[#F2F0E9] text-2xl md:text-5xl mb-3 md:mb-5 max-w-2xl leading-snug md:leading-tight"
               style={{ fontFamily: "var(--font-serif)" }}
             >
               Quatro camadas. Cada uma sustenta a seguinte.
             </h2>
             <p
-              className="text-[#F2F0E9]/60 max-w-2xl text-base md:text-lg leading-relaxed"
+              className="text-[#F2F0E9]/60 max-w-2xl text-sm md:text-lg leading-snug md:leading-relaxed"
               style={{ fontFamily: "var(--font-sans)" }}
             >
               Você não pode ler o resultado antes de conhecer o custo. Não pode planejar o crescimento antes de controlar o caixa. A ordem não é burocracia — é o que faz o número ser verdade.
@@ -109,8 +109,8 @@ export default function CamadasSection() {
             {num}
           </span>
 
-          <div className="relative max-w-6xl mx-auto px-6 py-10 md:py-0 grid md:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] gap-6 md:gap-16 items-start md:items-center">
-            <Reveal as="div" className="flex flex-col gap-2 md:gap-4">
+          <div className="relative max-w-6xl mx-auto px-6 py-6 md:py-0 grid md:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] gap-3 md:gap-16 items-start md:items-center">
+            <Reveal as="div" className="flex flex-col gap-1.5 md:gap-4">
               <span
                 className="text-[#C16B45] text-xs font-semibold uppercase tracking-widest"
                 style={{ fontFamily: "var(--font-mono)" }}
@@ -119,26 +119,26 @@ export default function CamadasSection() {
               </span>
               <div
                 className="text-[#C16B45] leading-none"
-                style={{ fontFamily: "var(--font-mono)", fontSize: "clamp(2.4rem, 1.2rem + 6vw, 6rem)" }}
+                style={{ fontFamily: "var(--font-mono)", fontSize: "clamp(2rem, 1rem + 5vw, 6rem)" }}
               >
                 {num}
               </div>
               <h3
-                className="text-[#F2F0E9] text-3xl md:text-5xl"
+                className="text-[#F2F0E9] text-2xl md:text-5xl leading-snug md:leading-tight"
                 style={{ fontFamily: "var(--font-serif)" }}
               >
                 {name}
               </h3>
             </Reveal>
 
-            <Reveal as="div" delay={1} className="flex flex-col gap-3 md:gap-6 md:pt-1">
+            <Reveal as="div" delay={1} className="flex flex-col gap-2 md:gap-6 md:pt-1">
               <p
-                className="text-[#F2F0E9]/70 text-sm md:text-lg leading-snug md:leading-relaxed"
+                className="text-[#F2F0E9]/70 text-[13px] md:text-lg leading-snug md:leading-relaxed"
                 style={{ fontFamily: "var(--font-sans)" }}
               >
                 {desc}
               </p>
-              <div className="border-l border-[#C16B45] pl-4 md:pl-5 flex flex-col gap-1">
+              <div className="border-l border-[#C16B45] pl-3 md:pl-5 flex flex-col gap-0.5 md:gap-1">
                 <span
                   className="text-[#C16B45]/70 text-[10px] font-semibold uppercase tracking-widest"
                   style={{ fontFamily: "var(--font-mono)" }}
@@ -146,7 +146,7 @@ export default function CamadasSection() {
                   Princípio
                 </span>
                 <p
-                  className="text-[#F2F0E9] text-sm md:text-lg italic leading-snug md:leading-relaxed max-w-[46ch]"
+                  className="text-[#F2F0E9] text-[13px] md:text-lg italic leading-snug md:leading-relaxed max-w-[46ch]"
                   style={{ fontFamily: "var(--font-serif)" }}
                 >
                   {principle}

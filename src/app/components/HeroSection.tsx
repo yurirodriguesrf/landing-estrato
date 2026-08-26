@@ -79,9 +79,9 @@ export default function HeroSection() {
         aria-hidden="true"
       />
 
-      <div className="relative z-10 max-w-6xl mx-auto px-6 py-10 md:py-0">
+      <div className="relative z-10 max-w-6xl mx-auto px-6 py-7 md:py-0">
         <div className="max-w-2xl">
-          <div className="hero-stagger inline-flex items-center gap-2 bg-[#15171A] border border-[#262B2E] rounded-full px-4 py-1.5 mb-4">
+          <div className="hero-stagger inline-flex items-center gap-2 bg-[#15171A] border border-[#262B2E] rounded-full px-4 py-1.5 mb-3">
             <span className="w-2 h-2 rounded-full bg-[#C16B45] animate-pulse flex-shrink-0" aria-hidden="true" />
             <span
               className="text-[#F2F0E9]/70 text-xs"
@@ -101,13 +101,13 @@ export default function HeroSection() {
           </h1>
 
           <p
-            className="hero-stagger text-[#F2F0E9]/70 text-base md:text-lg leading-snug md:leading-relaxed mb-5"
+            className="hero-stagger text-[#F2F0E9]/70 text-sm md:text-lg leading-snug md:leading-relaxed mb-4 line-clamp-3 md:line-clamp-none"
             style={{ fontFamily: "var(--font-sans)" }}
           >
             O Método Estrato transforma o movimento do dia a dia em inteligência de gestão — para você saber exatamente onde está perdendo dinheiro, o que está funcionando e qual é o próximo passo.
           </p>
 
-          <div className="hero-stagger flex flex-wrap gap-3 mb-4">
+          <div className="hero-stagger flex flex-wrap gap-2 md:gap-3 mb-3 md:mb-4">
             <Button size="lg" asChild>
               <a href="https://metodoestrato.com/criar-conta" style={{ fontFamily: "var(--font-sans)" }}>
                 Começar 14 dias grátis →
@@ -120,11 +120,11 @@ export default function HeroSection() {
             </Button>
           </div>
 
-          <div className="hero-stagger flex flex-wrap gap-4">
+          <div className="hero-stagger flex flex-wrap gap-x-3 gap-y-1 md:gap-4">
             {["Sem cartão de crédito", "Cancele quando quiser", "Dados protegidos — LGPD"].map((item) => (
               <span
                 key={item}
-                className="flex items-center gap-1.5 text-[#F2F0E9]/50 text-sm"
+                className="flex items-center gap-1.5 text-[#F2F0E9]/50 text-xs md:text-sm"
                 style={{ fontFamily: "var(--font-sans)" }}
               >
                 <CheckIcon className="text-[#C16B45]" />
