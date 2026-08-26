@@ -89,15 +89,15 @@ export default function HeroSection() {
         priority
         sizes="100vw"
         className="object-cover"
-        style={{ objectPosition: "72% 50%", filter: "brightness(0.5) saturate(0.9)" }}
+        style={{ objectPosition: "55% 40%", filter: "brightness(0.75) saturate(1)" }}
       />
-      {/* Escurece a esquerda — onde o texto sempre fica — sem apagar a
-          xícara à direita, que respira no restante do frame. */}
+      {/* Escurece a esquerda — onde o texto sempre fica — sem apagar o
+          resto da imagem, que respira no restante do frame. */}
       <div
         className="absolute inset-0 pointer-events-none"
         style={{
           background:
-            "linear-gradient(90deg, rgba(11,12,13,.95) 0%, rgba(11,12,13,.8) 42%, rgba(11,12,13,.4) 72%, rgba(11,12,13,.15) 100%)",
+            "linear-gradient(90deg, rgba(11,12,13,.82) 0%, rgba(11,12,13,.62) 42%, rgba(11,12,13,.28) 72%, rgba(11,12,13,.05) 100%)",
         }}
         aria-hidden="true"
       />

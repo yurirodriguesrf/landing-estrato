@@ -185,14 +185,14 @@ function EstratoNome() {
             aria-hidden="true"
             fill
             sizes="100vw"
-            className="object-cover opacity-60"
-            style={{ filter: "brightness(0.55) saturate(0.85)" }}
+            className="object-cover opacity-80"
+            style={{ filter: "brightness(0.75) saturate(1)" }}
           />
           <div
             className="absolute inset-0"
             style={{
               background:
-                "radial-gradient(ellipse 55% 75% at 50% 50%, rgba(11,12,13,.92) 0%, rgba(11,12,13,.6) 100%)",
+                "radial-gradient(ellipse 55% 75% at 50% 50%, rgba(11,12,13,.75) 0%, rgba(11,12,13,.4) 100%)",
             }}
             aria-hidden="true"
           />
@@ -230,12 +230,12 @@ function Manifesto() {
             aria-hidden="true"
             fill
             sizes="100vw"
-            className="object-cover opacity-60"
-            style={{ filter: "brightness(0.85) saturate(1.05)" }}
+            className="object-cover opacity-80"
+            style={{ filter: "brightness(0.95) saturate(1.05)" }}
           />
           <div
             className="absolute inset-0"
-            style={{ background: "rgba(193,107,69,.5)" }}
+            style={{ background: "rgba(193,107,69,.32)" }}
             aria-hidden="true"
           />
         </>
@@ -671,14 +671,14 @@ function CtaFinal() {
             aria-hidden="true"
             fill
             sizes="100vw"
-            className="object-cover opacity-55"
-            style={{ filter: "brightness(0.5) saturate(0.9)" }}
+            className="object-cover opacity-75"
+            style={{ filter: "brightness(0.7) saturate(1)" }}
           />
           <div
             className="absolute inset-0"
             style={{
               background:
-                "radial-gradient(ellipse 60% 80% at 50% 50%, rgba(11,12,13,.9) 0%, rgba(11,12,13,.65) 100%)",
+                "radial-gradient(ellipse 60% 80% at 50% 50%, rgba(11,12,13,.72) 0%, rgba(11,12,13,.45) 100%)",
             }}
             aria-hidden="true"
           />
