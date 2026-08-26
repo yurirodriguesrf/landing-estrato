@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+import Image from "next/image";
 import Navbar from "./components/Navbar";
 import FaqAccordion from "./components/FaqAccordion";
 import StickyCtaMobile from "./components/StickyCtaMobile";
@@ -174,9 +175,31 @@ function ComoFunciona() {
 
 function EstratoNome() {
   const image = "/images/estrato-camadas.png";
+  const bgImage = "/images/estrato-fundo.jpg";
   return (
-    <section className="py-14 md:py-24 bg-[#0B0C0D]">
-      <Reveal className="max-w-3xl mx-auto px-6 text-center" as="div">
+    <section className="relative py-14 md:py-24 bg-[#0B0C0D] overflow-hidden">
+      {publicImageExists(bgImage) && (
+        <>
+          <Image
+            src={bgImage}
+            alt=""
+            aria-hidden="true"
+            fill
+            sizes="100vw"
+            className="object-cover opacity-60"
+            style={{ filter: "brightness(0.55) saturate(0.85)" }}
+          />
+          <div
+            className="absolute inset-0"
+            style={{
+              background:
+                "radial-gradient(ellipse 55% 75% at 50% 50%, rgba(11,12,13,.92) 0%, rgba(11,12,13,.6) 100%)",
+            }}
+            aria-hidden="true"
+          />
+        </>
+      )}
+      <Reveal className="relative max-w-3xl mx-auto px-6 text-center" as="div">
         {publicImageExists(image) && (
           <div className="flex justify-center mb-6">
             <FloatingImage src={image} alt="Camadas de grãos de café, a metáfora do Estrato" size={160} />
