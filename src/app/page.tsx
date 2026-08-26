@@ -81,37 +81,39 @@ function Problema() {
 
   return (
     <section className="layer" style={{ "--z": 2, background: "var(--rock)" } as React.CSSProperties} id="problema">
-      <Reveal className="max-w-6xl mx-auto px-6 py-14 md:py-0" as="div">
+      <Reveal className="max-w-6xl mx-auto px-6 py-8 md:py-0" as="div">
         <h2
-          className="text-[#F2F0E9] text-3xl md:text-4xl mb-8 md:mb-12 text-center"
+          className="text-[#F2F0E9] text-2xl md:text-4xl mb-5 md:mb-12 text-center leading-snug md:leading-tight"
           style={{ fontFamily: "var(--font-serif)" }}
         >
           Faturamento alto não é<br />sinônimo de lucro.
         </h2>
-        <div className="scroll-row flex md:grid md:grid-cols-3 gap-4 md:gap-6 overflow-x-auto snap-x snap-mandatory -mx-6 px-6 md:mx-0 md:px-0 md:overflow-visible">
+        <div className="flex flex-col md:grid md:grid-cols-3 gap-3 md:gap-6">
           {cards.map(({ num, question, text }) => (
             <div
               key={num}
-              className="bg-[#15171A] border border-[#262B2E] rounded-xl p-6 shrink-0 w-[78%] sm:w-[55%] snap-center md:w-auto md:shrink"
+              className="bg-[#15171A] border border-[#262B2E] rounded-xl p-3.5 md:p-6 flex md:block items-start gap-3"
             >
               <span
-                className="text-[#C16B45] text-sm font-semibold block mb-4"
+                className="text-[#C16B45] text-xs md:text-sm font-semibold shrink-0 md:block md:mb-4"
                 style={{ fontFamily: "var(--font-mono)" }}
               >
                 {num}
               </span>
-              <h3
-                className="text-[#F2F0E9] font-semibold text-base mb-3 leading-snug"
-                style={{ fontFamily: "var(--font-sans)" }}
-              >
-                {question}
-              </h3>
-              <p
-                className="text-[#F2F0E9]/60 text-sm leading-relaxed"
-                style={{ fontFamily: "var(--font-sans)" }}
-              >
-                {text}
-              </p>
+              <div className="min-w-0">
+                <h3
+                  className="text-[#F2F0E9] font-semibold text-sm md:text-base mb-0.5 md:mb-3 leading-snug"
+                  style={{ fontFamily: "var(--font-sans)" }}
+                >
+                  {question}
+                </h3>
+                <p
+                  className="text-[#F2F0E9]/60 text-xs md:text-sm leading-snug md:leading-relaxed line-clamp-2 md:line-clamp-none"
+                  style={{ fontFamily: "var(--font-sans)" }}
+                >
+                  {text}
+                </p>
+              </div>
             </div>
           ))}
         </div>
@@ -132,30 +134,30 @@ function ComoFunciona() {
 
   return (
     <section className="layer" style={{ "--z": 3, background: "var(--sediment)" } as React.CSSProperties} id="como-funciona">
-      <Reveal className="max-w-6xl mx-auto px-6 py-14 md:py-0" as="div">
+      <Reveal className="max-w-6xl mx-auto px-6 py-8 md:py-0" as="div">
         <h2
-          className="text-[#F2F0E9] text-3xl md:text-4xl mb-8 md:mb-14 text-center"
+          className="text-[#F2F0E9] text-2xl md:text-4xl mb-5 md:mb-14 text-center leading-snug md:leading-tight"
           style={{ fontFamily: "var(--font-serif)" }}
         >
           Do cadastro ao primeiro CMV real<br />em poucos minutos.
         </h2>
-        <div className="scroll-row flex sm:grid sm:grid-cols-2 md:grid-cols-4 gap-6 md:gap-8 overflow-x-auto snap-x snap-mandatory -mx-6 px-6 sm:mx-0 sm:px-0 sm:overflow-visible">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-8">
           {passos.map(({ num, title, desc }) => (
-            <div key={num} className="flex flex-col items-center text-center shrink-0 w-[68%] snap-center sm:w-auto sm:shrink">
+            <div key={num} className="flex flex-col text-center">
               <div
-                className="w-12 h-12 rounded-full border-2 border-[#C16B45] flex items-center justify-center text-[#C16B45] font-bold text-lg mb-4"
+                className="w-9 h-9 md:w-12 md:h-12 rounded-full border-2 border-[#C16B45] flex items-center justify-center text-[#C16B45] font-bold text-sm md:text-lg mb-2 md:mb-4 mx-auto"
                 style={{ fontFamily: "var(--font-mono)" }}
               >
                 {num}
               </div>
               <h3
-                className="text-[#F2F0E9] font-semibold text-base mb-2"
+                className="text-[#F2F0E9] font-semibold text-xs md:text-base mb-1 md:mb-2 leading-snug line-clamp-2"
                 style={{ fontFamily: "var(--font-sans)" }}
               >
                 {title}
               </h3>
               <p
-                className="text-[#F2F0E9]/60 text-sm leading-relaxed"
+                className="text-[#F2F0E9]/60 text-[11px] md:text-sm leading-snug md:leading-relaxed line-clamp-3 md:line-clamp-none"
                 style={{ fontFamily: "var(--font-sans)" }}
               >
                 {desc}

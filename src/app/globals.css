@@ -425,6 +425,19 @@ body.nav-open .mobile-drawer {
   .seg-panel { transition: none; }
 }
 
+/* Touch não tem :hover — nada de exigir toque pra revelar o que só o
+   mouse desktop revela sem clique. No touch o painel já nasce visível,
+   dentro do fluxo normal do card (não mais sobreposto por cima). */
+@media (hover: none) {
+  .seg-panel {
+    position: static;
+    transform: none;
+    transition: none;
+    margin-top: auto;
+    border-radius: 0 0 .75rem .75rem;
+  }
+}
+
 /* Cursor customizado — círculo que segue o ponteiro e cresce/vira
    terracota sobre elementos interativos. Só em telas com mouse de
    verdade (hover:hover) e fora de prefers-reduced-motion. */
