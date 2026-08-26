@@ -79,9 +79,9 @@ export default function HeroSection() {
         aria-hidden="true"
       />
 
-      <div className="relative z-10 max-w-6xl mx-auto px-6 py-24 md:py-0">
+      <div className="relative z-10 max-w-6xl mx-auto px-6 py-10 md:py-0">
         <div className="max-w-2xl">
-          <div className="hero-stagger inline-flex items-center gap-2 bg-[#15171A] border border-[#262B2E] rounded-full px-4 py-1.5 mb-6">
+          <div className="hero-stagger inline-flex items-center gap-2 bg-[#15171A] border border-[#262B2E] rounded-full px-4 py-1.5 mb-4">
             <span className="w-2 h-2 rounded-full bg-[#C16B45] animate-pulse flex-shrink-0" aria-hidden="true" />
             <span
               className="text-[#F2F0E9]/70 text-xs"
@@ -92,7 +92,7 @@ export default function HeroSection() {
           </div>
 
           <h1
-            className="hero-stagger text-[#F2F0E9] text-4xl md:text-5xl lg:text-6xl leading-tight mb-6"
+            className="hero-stagger text-[#F2F0E9] text-3xl md:text-5xl lg:text-6xl leading-tight mb-4"
             style={{ fontFamily: "var(--font-serif)" }}
           >
             Sem achismo.<br />
@@ -101,13 +101,13 @@ export default function HeroSection() {
           </h1>
 
           <p
-            className="hero-stagger text-[#F2F0E9]/70 text-lg leading-relaxed mb-8"
+            className="hero-stagger text-[#F2F0E9]/70 text-base md:text-lg leading-snug md:leading-relaxed mb-5"
             style={{ fontFamily: "var(--font-sans)" }}
           >
             O Método Estrato transforma o movimento do dia a dia em inteligência de gestão — para você saber exatamente onde está perdendo dinheiro, o que está funcionando e qual é o próximo passo.
           </p>
 
-          <div className="hero-stagger flex flex-wrap gap-3 mb-6">
+          <div className="hero-stagger flex flex-wrap gap-3 mb-4">
             <Button size="lg" asChild>
               <a href="https://metodoestrato.com/criar-conta" style={{ fontFamily: "var(--font-sans)" }}>
                 Começar 14 dias grátis →

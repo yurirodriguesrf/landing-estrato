@@ -3,7 +3,7 @@ import Reveal from "./RevealWrapper";
 function Tag({ children }: { children: React.ReactNode }) {
   return (
     <span
-      className="inline-block border border-[#262B2E] text-[#949A9C] text-[10.5px] tracking-[.04em] px-3 py-2 rounded-sm"
+      className="inline-block shrink-0 border border-[#262B2E] text-[#949A9C] text-[10.5px] tracking-[.04em] px-3 py-2 rounded-sm"
       style={{ fontFamily: "var(--font-mono)" }}
     >
       {children}
@@ -59,7 +59,7 @@ export default function CamadasSection() {
         style={{ "--z": 4, background: "var(--strata-01)" } as React.CSSProperties}
         id="camadas"
       >
-        <div className="max-w-6xl mx-auto px-6 py-24 md:py-0">
+        <div className="max-w-6xl mx-auto px-6 py-14 md:py-0">
           <Reveal as="div">
             <span
               className="text-[#C16B45] text-xs font-semibold uppercase tracking-widest block mb-3"
@@ -109,8 +109,8 @@ export default function CamadasSection() {
             {num}
           </span>
 
-          <div className="relative max-w-6xl mx-auto px-6 py-20 md:py-0 grid md:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] gap-10 md:gap-16 items-start md:items-center">
-            <Reveal as="div" className="flex flex-col gap-4">
+          <div className="relative max-w-6xl mx-auto px-6 py-10 md:py-0 grid md:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] gap-6 md:gap-16 items-start md:items-center">
+            <Reveal as="div" className="flex flex-col gap-2 md:gap-4">
               <span
                 className="text-[#C16B45] text-xs font-semibold uppercase tracking-widest"
                 style={{ fontFamily: "var(--font-mono)" }}
@@ -119,26 +119,26 @@ export default function CamadasSection() {
               </span>
               <div
                 className="text-[#C16B45] leading-none"
-                style={{ fontFamily: "var(--font-mono)", fontSize: "clamp(3.4rem, 2rem + 5vw, 6rem)" }}
+                style={{ fontFamily: "var(--font-mono)", fontSize: "clamp(2.4rem, 1.2rem + 6vw, 6rem)" }}
               >
                 {num}
               </div>
               <h3
-                className="text-[#F2F0E9] text-4xl md:text-5xl"
+                className="text-[#F2F0E9] text-3xl md:text-5xl"
                 style={{ fontFamily: "var(--font-serif)" }}
               >
                 {name}
               </h3>
             </Reveal>
 
-            <Reveal as="div" delay={1} className="flex flex-col gap-6 pt-1">
+            <Reveal as="div" delay={1} className="flex flex-col gap-3 md:gap-6 md:pt-1">
               <p
-                className="text-[#F2F0E9]/70 text-base md:text-lg leading-relaxed"
+                className="text-[#F2F0E9]/70 text-sm md:text-lg leading-snug md:leading-relaxed"
                 style={{ fontFamily: "var(--font-sans)" }}
               >
                 {desc}
               </p>
-              <div className="border-l border-[#C16B45] pl-5 flex flex-col gap-1.5">
+              <div className="border-l border-[#C16B45] pl-4 md:pl-5 flex flex-col gap-1">
                 <span
                   className="text-[#C16B45]/70 text-[10px] font-semibold uppercase tracking-widest"
                   style={{ fontFamily: "var(--font-mono)" }}
@@ -146,13 +146,13 @@ export default function CamadasSection() {
                   Princípio
                 </span>
                 <p
-                  className="text-[#F2F0E9] text-base md:text-lg italic max-w-[46ch]"
+                  className="text-[#F2F0E9] text-sm md:text-lg italic leading-snug md:leading-relaxed max-w-[46ch]"
                   style={{ fontFamily: "var(--font-serif)" }}
                 >
                   {principle}
                 </p>
               </div>
-              <div className="flex flex-wrap gap-2">
+              <div className="scroll-row flex md:flex-wrap gap-2 overflow-x-auto -mx-6 px-6 md:mx-0 md:px-0 md:overflow-visible">
                 {tags.map((t) => (
                   <Tag key={t}>{t}</Tag>
                 ))}
