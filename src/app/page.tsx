@@ -185,14 +185,14 @@ function EstratoNome() {
             aria-hidden="true"
             fill
             sizes="100vw"
-            className="object-cover opacity-60"
-            style={{ filter: "brightness(0.55) saturate(0.85)" }}
+            className="object-cover opacity-80"
+            style={{ filter: "brightness(0.75) saturate(1)" }}
           />
           <div
             className="absolute inset-0"
             style={{
               background:
-                "radial-gradient(ellipse 55% 75% at 50% 50%, rgba(11,12,13,.92) 0%, rgba(11,12,13,.6) 100%)",
+                "radial-gradient(ellipse 55% 75% at 50% 50%, rgba(11,12,13,.75) 0%, rgba(11,12,13,.4) 100%)",
             }}
             aria-hidden="true"
           />
@@ -219,9 +219,28 @@ function EstratoNome() {
 // ─── Manifesto ────────────────────────────────────────────────────────────────
 
 function Manifesto() {
+  const bgImage = "/images/manifesto-fundo.jpg";
   return (
-    <section className="py-14 md:py-24 bg-[#C16B45]">
-      <Reveal className="max-w-3xl mx-auto px-6 text-center" as="div">
+    <section className="relative py-14 md:py-24 bg-[#C16B45] overflow-hidden">
+      {publicImageExists(bgImage) && (
+        <>
+          <Image
+            src={bgImage}
+            alt=""
+            aria-hidden="true"
+            fill
+            sizes="100vw"
+            className="object-cover opacity-80"
+            style={{ filter: "brightness(0.95) saturate(1.05)" }}
+          />
+          <div
+            className="absolute inset-0"
+            style={{ background: "rgba(193,107,69,.32)" }}
+            aria-hidden="true"
+          />
+        </>
+      )}
+      <Reveal className="relative max-w-3xl mx-auto px-6 text-center" as="div">
         <p
           className="text-white text-2xl md:text-3xl leading-relaxed"
           style={{ fontFamily: "var(--font-serif)" }}
@@ -641,9 +660,31 @@ function Faq() {
 // ─── CTA Final ────────────────────────────────────────────────────────────────
 
 function CtaFinal() {
+  const bgImage = "/images/cta-fundo.jpg";
   return (
-    <section className="py-20 md:py-28 bg-[#0B0C0D]">
-      <Reveal className="max-w-3xl mx-auto px-6 text-center" as="div">
+    <section className="relative py-20 md:py-28 bg-[#0B0C0D] overflow-hidden">
+      {publicImageExists(bgImage) && (
+        <>
+          <Image
+            src={bgImage}
+            alt=""
+            aria-hidden="true"
+            fill
+            sizes="100vw"
+            className="object-cover opacity-75"
+            style={{ filter: "brightness(0.7) saturate(1)" }}
+          />
+          <div
+            className="absolute inset-0"
+            style={{
+              background:
+                "radial-gradient(ellipse 60% 80% at 50% 50%, rgba(11,12,13,.72) 0%, rgba(11,12,13,.45) 100%)",
+            }}
+            aria-hidden="true"
+          />
+        </>
+      )}
+      <Reveal className="relative max-w-3xl mx-auto px-6 text-center" as="div">
         <h2
           className="text-[#F2F0E9] text-3xl md:text-5xl mb-5 leading-tight"
           style={{ fontFamily: "var(--font-serif)" }}

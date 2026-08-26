@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef } from "react";
+import Image from "next/image";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { Button } from "@/components/ui/button";
@@ -80,8 +81,29 @@ export default function HeroSection() {
       style={{ "--z": 1, background: "linear-gradient(180deg, var(--rock) 0%, var(--strata-01) 100%)" } as React.CSSProperties}
       id="hero"
     >
-      {/* Atmosfera do hero — só CSS, sem objeto 3D. Um brilho mineral sutil
-          atrás do texto, nunca uma peça pra ser "entendida" ou decorativa. */}
+      <Image
+        src="/images/hero-fundo.jpg"
+        alt=""
+        aria-hidden="true"
+        fill
+        priority
+        sizes="100vw"
+        className="object-cover"
+        style={{ objectPosition: "55% 40%", filter: "brightness(0.75) saturate(1)" }}
+      />
+      {/* Escurece a esquerda — onde o texto sempre fica — sem apagar o
+          resto da imagem, que respira no restante do frame. */}
+      <div
+        className="absolute inset-0 pointer-events-none"
+        style={{
+          background:
+            "linear-gradient(90deg, rgba(11,12,13,.82) 0%, rgba(11,12,13,.62) 42%, rgba(11,12,13,.28) 72%, rgba(11,12,13,.05) 100%)",
+        }}
+        aria-hidden="true"
+      />
+
+      {/* Atmosfera do hero — um brilho mineral sutil atrás do texto, nunca
+          uma peça pra ser "entendida" ou decorativa. */}
       <div
         className="absolute inset-0 pointer-events-none"
         style={{
