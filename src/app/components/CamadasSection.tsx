@@ -109,7 +109,7 @@ export default function CamadasSection() {
             {num}
           </span>
 
-          <div className="relative max-w-6xl mx-auto px-6 py-6 md:py-0 grid md:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] gap-3 md:gap-16 items-start md:items-center">
+          <div className="relative max-w-6xl mx-auto px-6 py-6 md:py-0 grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] gap-3 md:gap-16 items-start md:items-center">
             <Reveal as="div" className="flex flex-col gap-1.5 md:gap-4">
               <span
                 className="text-[#C16B45] text-xs font-semibold uppercase tracking-widest"
