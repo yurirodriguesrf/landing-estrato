@@ -81,18 +81,18 @@ function Problema() {
 
   return (
     <section className="layer" style={{ "--z": 2, background: "var(--rock)" } as React.CSSProperties} id="problema">
-      <Reveal className="max-w-6xl mx-auto px-6 py-20 md:py-0" as="div">
+      <Reveal className="max-w-6xl mx-auto px-6 py-14 md:py-0" as="div">
         <h2
-          className="text-[#F2F0E9] text-3xl md:text-4xl mb-12 text-center"
+          className="text-[#F2F0E9] text-3xl md:text-4xl mb-8 md:mb-12 text-center"
           style={{ fontFamily: "var(--font-serif)" }}
         >
           Faturamento alto não é<br />sinônimo de lucro.
         </h2>
-        <div className="grid md:grid-cols-3 gap-6">
+        <div className="scroll-row flex md:grid md:grid-cols-3 gap-4 md:gap-6 overflow-x-auto snap-x snap-mandatory -mx-6 px-6 md:mx-0 md:px-0 md:overflow-visible">
           {cards.map(({ num, question, text }) => (
             <div
               key={num}
-              className="bg-[#15171A] border border-[#262B2E] rounded-xl p-6"
+              className="bg-[#15171A] border border-[#262B2E] rounded-xl p-6 shrink-0 w-[78%] sm:w-[55%] snap-center md:w-auto md:shrink"
             >
               <span
                 className="text-[#C16B45] text-sm font-semibold block mb-4"
@@ -132,16 +132,16 @@ function ComoFunciona() {
 
   return (
     <section className="layer" style={{ "--z": 3, background: "var(--sediment)" } as React.CSSProperties} id="como-funciona">
-      <Reveal className="max-w-6xl mx-auto px-6 py-20 md:py-0" as="div">
+      <Reveal className="max-w-6xl mx-auto px-6 py-14 md:py-0" as="div">
         <h2
-          className="text-[#F2F0E9] text-3xl md:text-4xl mb-14 text-center"
+          className="text-[#F2F0E9] text-3xl md:text-4xl mb-8 md:mb-14 text-center"
           style={{ fontFamily: "var(--font-serif)" }}
         >
           Do cadastro ao primeiro CMV real<br />em poucos minutos.
         </h2>
-        <div className="grid sm:grid-cols-2 md:grid-cols-4 gap-8">
+        <div className="scroll-row flex sm:grid sm:grid-cols-2 md:grid-cols-4 gap-6 md:gap-8 overflow-x-auto snap-x snap-mandatory -mx-6 px-6 sm:mx-0 sm:px-0 sm:overflow-visible">
           {passos.map(({ num, title, desc }) => (
-            <div key={num} className="flex flex-col items-center text-center">
+            <div key={num} className="flex flex-col items-center text-center shrink-0 w-[68%] snap-center sm:w-auto sm:shrink">
               <div
                 className="w-12 h-12 rounded-full border-2 border-[#C16B45] flex items-center justify-center text-[#C16B45] font-bold text-lg mb-4"
                 style={{ fontFamily: "var(--font-mono)" }}
