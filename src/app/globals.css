@@ -162,6 +162,16 @@ section.layer::before {
   .shell { padding-top: 0; }
 }
 
+/* A barra fixa de CTA (StickyCtaMobile) fica sobre a base da tela do fim
+   do Hero até perto do rodapé — sem essa reserva, ela cobre a última
+   linha de qualquer seção onde o usuário parar de rolar. A margem
+   negativa no rodapé cancela a folga extra bem ali, já que a barra some
+   antes do rodapé aparecer (ver StickyCtaMobile.tsx). */
+@media (max-width: 767px) {
+  .shell { padding-bottom: 88px; }
+  footer { margin-top: -88px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   section.layer { position: static; min-height: 0; }
   section.layer::before { display: none; }

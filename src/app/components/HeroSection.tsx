@@ -81,16 +81,21 @@ export default function HeroSection() {
       style={{ "--z": 1, background: "linear-gradient(180deg, var(--rock) 0%, var(--strata-01) 100%)" } as React.CSSProperties}
       id="hero"
     >
-      <Image
-        src="/images/hero-fundo.jpg"
-        alt=""
-        aria-hidden="true"
-        fill
-        priority
-        sizes="100vw"
-        className="object-cover"
-        style={{ objectPosition: "55% 40%", filter: "brightness(0.75) saturate(1)" }}
-      />
+      {/* Wrapper próprio position:relative — o `fill` do next/image exige um
+          pai absolute/relative/fixed, e o section pai vira position:sticky
+          no CSS do empilhamento (não elegível). */}
+      <div className="absolute inset-0">
+        <Image
+          src="/images/hero-fundo.jpg"
+          alt=""
+          aria-hidden="true"
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover"
+          style={{ objectPosition: "55% 40%", filter: "brightness(0.75) saturate(1)" }}
+        />
+      </div>
       {/* Escurece a esquerda — onde o texto sempre fica — sem apagar o
           resto da imagem, que respira no restante do frame. */}
       <div
