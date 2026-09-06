@@ -313,13 +313,19 @@ function EstelaSection() {
               {/* Email Header */}
               <div className="flex items-center justify-between px-5 py-4 border-b border-[#262B2E]">
                 <div className="flex items-center gap-3">
-                  <span
-                    className="w-[26px] h-[26px] min-w-[26px] rounded-full bg-[#C16B45] flex items-center justify-center text-[#F2F0E9] text-xs flex-shrink-0"
-                    style={{ fontFamily: "'DM Serif Display', serif" }}
-                    aria-hidden="true"
-                  >
-                    E
-                  </span>
+                  {publicImageExists(markImage) ? (
+                    <div className="w-[26px] h-[26px] min-w-[26px] rounded-full overflow-hidden relative flex-shrink-0" aria-hidden="true">
+                      <Image src={markImage} alt="" fill sizes="26px" className="object-cover" />
+                    </div>
+                  ) : (
+                    <span
+                      className="w-[26px] h-[26px] min-w-[26px] rounded-full bg-[#C16B45] flex items-center justify-center text-[#F2F0E9] text-xs flex-shrink-0"
+                      style={{ fontFamily: "'DM Serif Display', serif" }}
+                      aria-hidden="true"
+                    >
+                      E
+                    </span>
+                  )}
                   <div style={{ fontFamily: "var(--font-sans)" }}>
                     <div className="text-[#F2F0E9] text-xs font-semibold">Estela · Método Estrato</div>
                     <div className="text-[#F2F0E9]/60 text-[10px]">naoresponda@metodoestrato.com</div>
