@@ -480,7 +480,7 @@ function Segmentos() {
       desc: "Do espresso ao método, cada extração com custo conhecido e margem calculada.",
       tag: "Onde tudo começou",
       destaque: true,
-      image: "/images/segmentos/cafeterias.png",
+      image: "/images/segmentos/cafeterias.jpg",
       checklist: [
         "Dose, rendimento e perda por extração",
         "Custo do grão por safra e fornecedor",
@@ -497,7 +497,7 @@ function Segmentos() {
     {
       name: "Padarias artesanais",
       desc: "Fermentação longa, insumo caro, margem apertada. Cada grama de farinha tem que justificar o preço.",
-      image: "/images/segmentos/padarias.png",
+      image: "/images/segmentos/padarias.jpg",
       checklist: [
         "Perda de fermentação e quebra de forno",
         "Custo por hora de mão de obra na massa",
@@ -514,7 +514,7 @@ function Segmentos() {
     {
       name: "Docerias & confeitarias",
       desc: "Fichas técnicas complexas e sazonalidade forte pedem controle de custo por receita.",
-      image: "/images/segmentos/docerias.png",
+      image: "/images/segmentos/docerias.jpg",
       checklist: [
         "Sub-receitas encadeadas com custo próprio",
         "Sazonalidade de fruta e chocolate",
@@ -530,7 +530,7 @@ function Segmentos() {
     {
       name: "Bistrôs & brunch",
       desc: "Cardápio enxuto e experiência premium exigem saber exatamente o que dá lucro.",
-      image: "/images/segmentos/bistros.png",
+      image: "/images/segmentos/bistros.jpg",
       checklist: [
         "Custo por prato montado, não por insumo",
         "Ticket médio por turno e por mesa",
@@ -565,41 +565,53 @@ function Segmentos() {
             <div
               key={name}
               tabIndex={0}
-              className={`seg rounded-xl p-6 min-h-[300px] flex flex-col border outline-none focus-visible:ring-2 focus-visible:ring-[#C16B45] ${
+              className={`seg rounded-xl min-h-[300px] flex flex-col border outline-none focus-visible:ring-2 focus-visible:ring-[#C16B45] ${
                 destaque
                   ? "border-[#C16B45]/40 bg-[#C16B45]/10"
                   : "border-[#262B2E] bg-[#15171A]"
               }`}
             >
               {publicImageExists(image) ? (
-                <div className="mb-4 -mt-2 flex justify-center">
-                  <FloatingImage src={image} alt={name} size={120} />
+                <div className="relative w-full aspect-[4/3]">
+                  <Image
+                    src={image}
+                    alt={name}
+                    fill
+                    sizes="(min-width: 768px) 25vw, 50vw"
+                    className="object-cover"
+                  />
+                  <div
+                    className="absolute inset-0 bg-gradient-to-t from-[#15171A] via-transparent to-transparent"
+                    aria-hidden="true"
+                  />
                 </div>
               ) : (
-                <div className={`mb-4 ${destaque ? "text-[#C16B45]" : "text-[#F2F0E9]/50"}`} aria-hidden="true">
+                <div className={`p-6 pb-0 ${destaque ? "text-[#C16B45]" : "text-[#F2F0E9]/50"}`} aria-hidden="true">
                   {icon}
                 </div>
               )}
-              <h3
-                className="text-[#F2F0E9] font-semibold text-base mb-2"
-                style={{ fontFamily: "var(--font-sans)" }}
-              >
-                {name}
-              </h3>
-              <p
-                className="text-[#F2F0E9]/60 text-sm leading-relaxed mb-3"
-                style={{ fontFamily: "var(--font-sans)" }}
-              >
-                {desc}
-              </p>
-              {tag && (
-                <span
-                  className="text-[10px] text-[#C16B45] font-semibold uppercase tracking-wider"
-                  style={{ fontFamily: "var(--font-mono)" }}
+              <div className="p-6 flex flex-col flex-1">
+                <h3
+                  className="text-[#F2F0E9] font-semibold text-base mb-2"
+                  style={{ fontFamily: "var(--font-sans)" }}
                 >
-                  {tag}
-                </span>
-              )}
+                  {name}
+                </h3>
+                <p
+                  className="text-[#F2F0E9]/60 text-sm leading-relaxed mb-3"
+                  style={{ fontFamily: "var(--font-sans)" }}
+                >
+                  {desc}
+                </p>
+                {tag && (
+                  <span
+                    className="text-[10px] text-[#C16B45] font-semibold uppercase tracking-wider"
+                    style={{ fontFamily: "var(--font-mono)" }}
+                  >
+                    {tag}
+                  </span>
+                )}
+              </div>
 
               {/* Painel que sobe no hover/focus — o que entra na ficha técnica */}
               <div className="seg-panel rounded-b-xl">
