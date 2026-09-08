@@ -174,30 +174,9 @@ function ComoFunciona() {
 // ─── Estrato Nome ─────────────────────────────────────────────────────────────
 
 function EstratoNome() {
-  const bgImage = "/images/estrato-fundo.jpg";
+  const image = "/images/institucional-padaria-interior.jpeg";
   return (
-    <section className="relative py-14 md:py-24 bg-[#0B0C0D] overflow-hidden">
-      {publicImageExists(bgImage) && (
-        <>
-          <Image
-            src={bgImage}
-            alt=""
-            aria-hidden="true"
-            fill
-            sizes="100vw"
-            className="object-cover opacity-80"
-            style={{ filter: "brightness(0.75) saturate(1)" }}
-          />
-          <div
-            className="absolute inset-0"
-            style={{
-              background:
-                "radial-gradient(ellipse 55% 75% at 50% 50%, rgba(11,12,13,.75) 0%, rgba(11,12,13,.4) 100%)",
-            }}
-            aria-hidden="true"
-          />
-        </>
-      )}
+    <section className="relative py-14 md:py-24 bg-[#0B0C0D]">
       <Reveal className="relative max-w-3xl mx-auto px-6 text-center" as="div">
         <h2
           className="text-[#F2F0E9] text-3xl md:text-4xl mb-6"
@@ -212,6 +191,20 @@ function EstratoNome() {
           Estrato vem do solo: formado por sedimentos que se acumulam ao longo do tempo, cada um sustentando o próximo. Um negócio sólido nasce do mesmo jeito — do chão de fábrica ao crescimento planejado. O Método Estrato organiza essa construção para você.
         </p>
       </Reveal>
+      {publicImageExists(image) && (
+        <Reveal delay={1} className="relative max-w-5xl mx-auto px-6 mt-10 md:mt-14" as="div">
+          <div className="relative w-full aspect-video rounded-xl overflow-hidden border border-[#262B2E]">
+            <Image
+              src={image}
+              alt="Interior de uma padaria artesanal, com pães recém-assados expostos no balcão"
+              fill
+              loading="lazy"
+              sizes="(min-width: 1024px) 1024px, 100vw"
+              className="object-cover"
+            />
+          </div>
+        </Reveal>
+      )}
     </section>
   );
 }
