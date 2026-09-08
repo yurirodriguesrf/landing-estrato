@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Reveal from "./RevealWrapper";
 
 function Tag({ children }: { children: React.ReactNode }) {
@@ -20,6 +21,8 @@ const camadas = [
     principle: "Sem ficha técnica precisa, qualquer análise financeira é um palpite.",
     tags: ["Fornecedores", "Insumos com histórico de custo", "Fichas técnicas", "Parâmetros de extração", "Produtos do cardápio"],
     bg: "var(--strata-01)",
+    image: "/images/camada-01-operacional-ficha-tecnica.jpeg",
+    imageAlt: "Barista pesando grãos de café numa balança de precisão, ao lado de uma ficha técnica de extração preenchida à mão",
   },
   {
     num: "02",
@@ -29,6 +32,8 @@ const camadas = [
     principle: "O fechamento de 3 minutos por dia é o hábito que separa quem sobrevive de quem cresce.",
     tags: ["Fechamento diário", "Formas de pagamento", "Despesas por categoria", "DRE gerencial", "Metas mensais"],
     bg: "var(--strata-02)",
+    image: "/images/camada-02-financeiro-dashboard-laptop.jpeg",
+    imageAlt: "Dono de cafeteria consultando o dashboard financeiro no notebook, no balcão do estabelecimento",
   },
   {
     num: "03",
@@ -38,6 +43,8 @@ const camadas = [
     principle: "O resultado não é só um número. É o diagnóstico que orienta o próximo movimento.",
     tags: ["Dashboard de indicadores", "CMV real", "Alertas automáticos", "Laudo mensal Estela", "Insights semanais por e-mail"],
     bg: "var(--strata-03)",
+    image: "/images/camada-03-resultado-tablet-dashboard.jpeg",
+    imageAlt: "Tablet exibindo gráficos de resultado e indicadores de desempenho sobre o balcão da cafeteria",
   },
   {
     num: "04",
@@ -47,6 +54,8 @@ const camadas = [
     principle: "Crescer sem base é construir sobre areia. Com as camadas alinhadas, escalar vira estratégia.",
     tags: ["Plano de crescimento personalizado", "Reunião estratégica mensal", "Simulação de cenários", "Consultoria especializada"],
     bg: "var(--strata-04)",
+    image: "/images/camada-04-crescimento-consultoria.jpeg",
+    imageAlt: "Dono de cafeteria e consultora apertando as mãos sobre um gráfico de crescimento desenhado à mão",
   },
 ];
 
@@ -85,32 +94,31 @@ export default function CamadasSection() {
 
       {/* As 4 camadas — cada uma um "estrato" full-viewport que a próxima
           soterra ao deslizar por cima (ver .stack / section.layer em globals.css) */}
-      {camadas.map(({ num, layer, name, desc, principle, tags, bg }, i) => (
+      {camadas.map(({ num, layer, name, desc, principle, tags, bg, image, imageAlt }, i) => (
         <section
           key={num}
           className="layer relative overflow-hidden border-t border-[#262B2E]"
           style={{ "--z": 5 + i, background: bg } as React.CSSProperties}
           data-layer={layer}
         >
-          {/* Numeral gigante em marca d'água — a assinatura visual da camada */}
-          <span
-            aria-hidden="true"
-            className="absolute pointer-events-none select-none text-[#F2F0E9]"
-            style={{
-              fontFamily: "var(--font-serif)",
-              fontSize: "clamp(14rem, 34vw, 32rem)",
-              lineHeight: 0.8,
-              opacity: 0.03,
-              right: "-2vw",
-              top: "50%",
-              transform: "translateY(-50%)",
-            }}
-          >
-            {num}
-          </span>
-
           <div className="relative max-w-6xl mx-auto px-6 py-6 md:py-0 grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] gap-3 md:gap-16 items-start md:items-center">
-            <Reveal as="div" className="flex flex-col gap-1.5 md:gap-4">
+            <Reveal
+              as="div"
+              className="relative w-full h-[220px] md:h-[380px] rounded-xl overflow-hidden border border-[#262B2E] flex flex-col justify-end p-5 md:p-7"
+            >
+              <Image
+                src={image}
+                alt={imageAlt}
+                fill
+                loading="lazy"
+                sizes="(min-width: 768px) 40vw, 90vw"
+                className="object-cover -z-10"
+              />
+              <div
+                className="absolute inset-0 -z-10"
+                style={{ background: "linear-gradient(0deg, rgba(11,12,13,.88) 0%, rgba(11,12,13,.35) 55%, rgba(11,12,13,.05) 100%)" }}
+                aria-hidden="true"
+              />
               <span
                 className="text-[#C16B45] text-xs font-semibold uppercase tracking-widest"
                 style={{ fontFamily: "var(--font-mono)" }}
@@ -118,13 +126,13 @@ export default function CamadasSection() {
                 Camada {num}
               </span>
               <div
-                className="text-[#C16B45] leading-none"
-                style={{ fontFamily: "var(--font-mono)", fontSize: "clamp(2rem, 1rem + 5vw, 6rem)" }}
+                className="text-[#F2F0E9] leading-none"
+                style={{ fontFamily: "var(--font-mono)", fontSize: "clamp(2.5rem, 1.5rem + 4vw, 5rem)" }}
               >
                 {num}
               </div>
               <h3
-                className="text-[#F2F0E9] text-2xl md:text-5xl leading-snug md:leading-tight"
+                className="text-[#F2F0E9] text-2xl md:text-4xl leading-snug md:leading-tight"
                 style={{ fontFamily: "var(--font-serif)" }}
               >
                 {name}
