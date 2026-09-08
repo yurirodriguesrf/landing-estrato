@@ -86,14 +86,14 @@ export default function HeroSection() {
           no CSS do empilhamento (não elegível). */}
       <div className="absolute inset-0">
         <Image
-          src="/images/hero-fundo.jpg"
+          src="/images/hero-cafeteria-balcao.jpeg"
           alt=""
           aria-hidden="true"
           fill
           priority
           sizes="100vw"
-          className="object-cover"
-          style={{ objectPosition: "55% 40%", filter: "brightness(0.75) saturate(1)" }}
+          className="object-cover object-[38%_58%] md:object-[68%_38%]"
+          style={{ filter: "brightness(0.65) saturate(1)" }}
         />
       </div>
       {/* Escurece a esquerda — onde o texto sempre fica — sem apagar o
