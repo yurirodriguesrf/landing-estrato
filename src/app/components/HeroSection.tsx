@@ -126,7 +126,7 @@ export default function HeroSection() {
               className="text-[#F2F0E9]/70 text-xs"
               style={{ fontFamily: "var(--font-sans)" }}
             >
-              Inteligência de gestão para cafeterias
+              Proteção de margem para cafeterias e confeitarias
             </span>
           </div>
 
@@ -138,18 +138,19 @@ export default function HeroSection() {
             <span className="hero-word inline-block">achismo.</span><br />
             <span className="hero-word inline-block">Sem</span>{" "}
             <span className="hero-word inline-block text-[#C16B45] italic"><em>feeling.</em></span><br />
-            <span className="hero-word inline-block">Só</span>{" "}
-            <span className="hero-word inline-block">dados</span>{" "}
-            <span className="hero-word inline-block">que</span>{" "}
-            <span className="hero-word inline-block">viram</span>{" "}
-            <span className="hero-word inline-block">decisão.</span>
+            <span className="hero-word inline-block">Descubra</span>{" "}
+            <span className="hero-word inline-block">pra</span>{" "}
+            <span className="hero-word inline-block">onde</span>{" "}
+            <span className="hero-word inline-block">vai</span>{" "}
+            <span className="hero-word inline-block">seu</span>{" "}
+            <span className="hero-word inline-block">lucro.</span>
           </h1>
 
           <p
             className="hero-stagger text-[#F2F0E9]/70 text-sm md:text-lg leading-snug md:leading-relaxed mb-4 line-clamp-3 md:line-clamp-none"
             style={{ fontFamily: "var(--font-sans)" }}
           >
-            O Método Estrato transforma o movimento do dia a dia em inteligência de gestão — para você saber exatamente onde está perdendo dinheiro, o que está funcionando e qual é o próximo passo.
+            O Método Estrato calcula o CMV real de cada produto, mostra exatamente onde a sua margem está vazando e avisa antes que o prejuízo apareça no caixa.
           </p>
 
           <div className="hero-stagger flex flex-wrap gap-2 md:gap-3 mb-3 md:mb-4">
@@ -166,7 +167,7 @@ export default function HeroSection() {
           </div>
 
           <div className="hero-stagger flex flex-wrap gap-x-3 gap-y-1 md:gap-4">
-            {["Sem cartão de crédito", "Cancele quando quiser", "Dados protegidos — LGPD"].map((item) => (
+            {["Avisamos antes de cobrar", "Cancele quando quiser", "Dados protegidos — LGPD"].map((item) => (
               <span
                 key={item}
                 className="flex items-center gap-1.5 text-[#F2F0E9]/50 text-xs md:text-sm"

@@ -127,10 +127,10 @@ function Problema() {
 
 function ComoFunciona() {
   const passos = [
-    { num: "1", title: "Crie sua conta", desc: "14 dias grátis, sem cartão. O guia de início te acompanha etapa por etapa." },
+    { num: "1", title: "Crie sua conta", desc: "14 dias grátis, cartão pedido no cadastro. Você é avisado antes de qualquer cobrança." },
     { num: "2", title: "Cadastre produtos e custos", desc: "Fichas técnicas com insumos reais. O sistema calcula o CMV de cada item." },
     { num: "3", title: "Feche o dia em 3 minutos", desc: "Faturamento, formas de pagamento e pronto. O hábito que alimenta tudo." },
-    { num: "4", title: "Receba a análise da Estela", desc: "Insight semanal no e-mail. Laudo completo todo mês, gerado automaticamente a partir dos seus dados — disponível após 7 dias de fechamentos." },
+    { num: "4", title: "Receba decisões da Estela", desc: "Alertas de preço e de quebra de insumo no e-mail. Projeção completa de caixa todo mês, gerada a partir dos seus dados — disponível após 7 dias de fechamentos." },
   ];
 
   return (
@@ -278,7 +278,7 @@ function EstelaSection() {
               )}
               <div style={{ fontFamily: "var(--font-sans)" }}>
                 <div className="text-[#F2F0E9] font-semibold text-sm">Estela</div>
-                <div className="text-[#F2F0E9]/50 text-xs">Assistente de inteligência artificial</div>
+                <div className="text-[#F2F0E9]/50 text-xs">CFO de bolso do seu negócio</div>
               </div>
             </div>
 
@@ -286,19 +286,19 @@ function EstelaSection() {
               className="text-[#F2F0E9] text-3xl md:text-4xl mb-5"
               style={{ fontFamily: "var(--font-serif)" }}
             >
-              Análise que entende<br />de cafeteria.
+              A CFO de bolso que<br />protege o seu caixa.
             </h2>
             <p
               className="text-[#F2F0E9]/70 text-base leading-relaxed mb-4"
               style={{ fontFamily: "var(--font-sans)" }}
             >
-              A Estela não é um chatbot genérico. Ela lê os dados reais do seu estabelecimento, cruzando as quatro camadas — operacional, financeiro, resultado e crescimento — para gerar insights que fazem sentido no contexto do seu negócio.
+              A Estela não é um chatbot genérico. Ela cruza as quatro camadas do seu negócio — operacional, financeiro, resultado e crescimento — para decidir com você: quando reajustar um preço, onde a quebra de insumo está corroendo a margem e para onde o caixa está caminhando.
             </p>
             <p
               className="text-[#F2F0E9]/70 text-base leading-relaxed"
               style={{ fontFamily: "var(--font-sans)" }}
             >
-              Toda semana, um insight direto no seu e-mail. Todo mês, um laudo completo com diagnóstico e recomendações — gerado a partir dos seus fechamentos reais, disponível a partir de 7 dias de dados. Sem precisar ir buscar — o dado vem até você.
+              Toda semana, um alerta direto no seu e-mail — antes que o problema vire prejuízo. Todo mês, uma projeção completa de caixa e margem, gerada a partir dos seus fechamentos reais e disponível a partir de 7 dias de dados. Sem precisar ir buscar — a decisão vem até você.
             </p>
           </div>
 
@@ -308,7 +308,7 @@ function EstelaSection() {
               className="bg-[#0B0C0D] border border-[#262B2E] rounded-xl overflow-hidden shadow-xl"
               style={{ aspectRatio: "4/5" }}
               role="img"
-              aria-label="Exemplo de e-mail semanal enviado pela Estela com resumo de faturamento e um alerta de CMV"
+              aria-label="Exemplo de e-mail semanal enviado pela Estela com resumo de faturamento e uma decisão recomendada de precificação"
             >
               {/* Email Header */}
               <div className="flex items-center justify-between px-5 py-4 border-b border-[#262B2E]">
@@ -344,7 +344,7 @@ function EstelaSection() {
                 className="px-5 py-3 border-b border-[#262B2E] text-[#F2F0E9] text-sm font-semibold"
                 style={{ fontFamily: "var(--font-sans)" }}
               >
-                Seu insight da semana — Café Aurora
+                Decisão da semana — Café Aurora
               </div>
 
               {/* Body */}
@@ -360,7 +360,7 @@ function EstelaSection() {
                     className="text-[#F2F0E9]/80 text-sm leading-relaxed"
                     style={{ fontFamily: "var(--font-sans)" }}
                   >
-                    ⚠ Atenção: sua ficha técnica do cappuccino 200ml está há 22 dias sem revisão. CMV teórico em 33,8%, acima da meta de 31%. A diferença equivale a R$ 142 de margem por semana.
+                    ⚠ Decisão recomendada: sua ficha técnica do cappuccino 200ml está há 22 dias sem revisão. CMV teórico em 33,8%, 2,8 pontos acima da meta. Ajuste o preço em R$ 0,40 ou você perde R$ 142 de margem essa semana.
                   </p>
                 </div>
                 <a
@@ -713,7 +713,7 @@ function CtaFinal() {
           className="text-[#F2F0E9]/60 text-base mb-8"
           style={{ fontFamily: "var(--font-sans)" }}
         >
-          14 dias grátis. Sem cartão. Sem planilha. Sem fim de mês surpresa.
+          14 dias grátis. Sem planilha. Sem fim de mês surpresa. Cobrança só depois de avisar você.
         </p>
         <a
           href="https://metodoestrato.com/criar-conta"

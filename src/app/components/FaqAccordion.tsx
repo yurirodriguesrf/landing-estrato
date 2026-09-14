@@ -50,6 +50,12 @@ const FAQS = [
     answer:
       "Sim. Sem fidelidade, sem multa, sem burocracia. Você cancela direto no painel a qualquer momento. Acreditamos que, se o sistema entrega valor, você fica. Se não entrega, você não deveria ser obrigado a pagar por ele.",
   },
+  {
+    id: "8",
+    question: "Preciso colocar o cartão de crédito para testar?",
+    answer:
+      "Sim, pedimos o cartão no cadastro para garantir que sua conta continue ativa sem interrupção. Mas você não paga nada nos 14 dias de teste, e avisamos por e-mail antes de qualquer cobrança — com tempo de sobra para cancelar, se for o caso, sem multa e sem burocracia.",
+  },
 ];
 
 export default function FaqAccordion() {

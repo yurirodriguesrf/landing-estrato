@@ -28,7 +28,7 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   title: "Método Estrato — Gestão em Camadas para Cafeterias e Negócios de Alimentação",
   description:
-    "Sistema de inteligência de gestão para cafeterias, bistrôs, docerias e padarias artesanais. Quatro camadas — do operacional ao crescimento — para decisões com dado, não com impressão. 14 dias grátis, sem cartão.",
+    "Descubra para onde vai o lucro da sua cafeteria, doceria ou padaria artesanal. CMV real, proteção de margem e a Estela, sua CFO de bolso, cuidando do caixa. 14 dias grátis, cartão pedido no cadastro.",
   robots: { index: true, follow: true },
   metadataBase: new URL("https://assine.metodoestrato.com"),
   alternates: { canonical: "/" },
