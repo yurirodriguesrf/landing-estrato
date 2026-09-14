@@ -45,7 +45,7 @@ export default function StickyCtaMobile() {
     >
       <div style={{ fontFamily: "var(--font-sans)" }}>
         <div className="text-[#F2F0E9] text-sm font-semibold">14 dias grátis</div>
-        <div className="text-[#F2F0E9]/50 text-xs">Sem cartão de crédito</div>
+        <div className="text-[#F2F0E9]/50 text-xs">Aviso antes de cobrar</div>
       </div>
       <a
         href="https://metodoestrato.com/criar-conta"

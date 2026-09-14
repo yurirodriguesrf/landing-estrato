@@ -58,11 +58,11 @@ export default function PlanosSection() {
               className="text-sm leading-relaxed max-w-sm"
               style={{ fontFamily: "var(--font-sans)" }}
             >
-              Você só assina se enxergar valor real na operação do seu negócio. Sem burocracia para sair, sem multa, sem letra miúda.
+              Cadastre o cartão e comece a usar agora. Você só é cobrado se não cancelar — e a gente avisa antes, sempre. Sem burocracia para sair, sem multa, sem letra miúda.
             </CardDescription>
           </CardHeader>
           <CardContent className="flex flex-wrap justify-center gap-4 pt-2">
-            {["14 dias grátis", "Sem cartão de crédito", "Cancele quando quiser", "Pagamento seguro via Asaas"].map((item) => (
+            {["14 dias grátis", "Aviso antes de qualquer cobrança", "Cancele quando quiser", "Pagamento seguro via Asaas"].map((item) => (
               <span
                 key={item}
                 className="flex items-center gap-1.5 text-[#F2F0E9]/70 text-sm"
@@ -206,7 +206,7 @@ export default function PlanosSection() {
           className="text-center text-[#F2F0E9]/60 text-xs mt-8"
           style={{ fontFamily: "var(--font-sans)" }}
         >
-          14 dias de avaliação gratuita · Sem cartão de crédito · Cancele quando quiser
+          14 dias de avaliação gratuita · Avisamos antes de cobrar · Cancele quando quiser
         </p>
       </div>
     </section>
