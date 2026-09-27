@@ -5,6 +5,7 @@ import Image from "next/image";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { Button } from "@/components/ui/button";
+import HeroDashboardMockup from "./HeroDashboardMockup";
 
 gsap.registerPlugin(useGSAP);
 
@@ -179,6 +180,8 @@ export default function HeroSection() {
             ))}
           </div>
         </div>
+
+        <HeroDashboardMockup />
       </div>
 
       <div
