@@ -1,27 +1,27 @@
 import type { Metadata } from "next";
-import { DM_Serif_Display, Manrope, JetBrains_Mono } from "next/font/google";
+import { Playfair_Display, Inter, JetBrains_Mono } from "next/font/google";
 import Script from "next/script";
-import CustomCursor from "./components/CustomCursor";
 import "./globals.css";
 
-const dmSerifDisplay = DM_Serif_Display({
-  weight: ["400"],
+const playfair = Playfair_Display({
+  weight: ["400", "500"],
   style: ["normal", "italic"],
   subsets: ["latin"],
-  variable: "--font-serif",
+  variable: "--font-playfair",
   display: "swap",
 });
 
-const manrope = Manrope({
+const inter = Inter({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
-  variable: "--font-sans",
+  weight: ["400", "500", "600"],
+  variable: "--font-inter",
   display: "swap",
 });
 
 const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
-  variable: "--font-mono",
+  weight: ["400", "500"],
+  variable: "--font-jetbrains",
   display: "swap",
 });
 
@@ -62,10 +62,10 @@ export default function RootLayout({
   return (
     <html
       lang="pt-BR"
-      className={`${dmSerifDisplay.variable} ${manrope.variable} ${jetbrainsMono.variable}`}
+      className={`${playfair.variable} ${inter.variable} ${jetbrainsMono.variable}`}
     >
       <head>
-        <meta name="theme-color" content="#0B0C0D" />
+        <meta name="theme-color" content="#F5F2EC" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -107,7 +107,6 @@ export default function RootLayout({
             alt=""
           />
         </noscript>
-        <CustomCursor />
         {children}
       </body>
     </html>

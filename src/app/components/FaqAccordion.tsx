@@ -1,11 +1,4 @@
-"use client";
-
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
+import Reveal from "./RevealWrapper";
 
 const FAQS = [
   {
@@ -60,20 +53,31 @@ const FAQS = [
 
 export default function FaqAccordion() {
   return (
-    <Accordion type="single" collapsible className="max-w-2xl mx-auto w-full">
-      {FAQS.map(({ id, question, answer }) => (
-        <AccordionItem key={id} value={id}>
-          <AccordionTrigger
-            className="text-base"
-            style={{ fontFamily: "var(--font-sans)" }}
-          >
-            {question}
-          </AccordionTrigger>
-          <AccordionContent style={{ fontFamily: "var(--font-sans)" }}>
-            {answer}
-          </AccordionContent>
-        </AccordionItem>
-      ))}
-    </Accordion>
+    <section id="faq" aria-labelledby="faq-titulo" className="bg-paper hairline-top">
+      <Reveal className="max-w-3xl mx-auto px-6 py-16 md:py-24">
+        <p className="eyebrow text-ink-muted mb-4">Perguntas</p>
+        <h2 id="faq-titulo" className="text-ink mb-4">
+          Dúvidas <em>frequentes.</em>
+        </h2>
+        <p className="text-ink-muted mb-10">
+          Se a sua não estiver aqui, escreva para{" "}
+          <a href="mailto:contato@metodoestrato.com" className="link-quiet underline">
+            contato@metodoestrato.com
+          </a>
+          .
+        </p>
+        <div className="hairline-top">
+          {FAQS.map(({ id, question, answer }) => (
+            <details key={id} className="faq-item hairline-bottom">
+              <summary className="flex items-center justify-between gap-6 py-4 text-ink font-medium">
+                <span>{question}</span>
+                <span className="faq-icon text-terracota" aria-hidden="true" />
+              </summary>
+              <p className="pb-5 pr-10 text-ink-muted">{answer}</p>
+            </details>
+          ))}
+        </div>
+      </Reveal>
+    </section>
   );
 }
