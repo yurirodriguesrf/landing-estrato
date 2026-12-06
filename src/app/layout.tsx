@@ -1,26 +1,29 @@
 import type { Metadata } from "next";
-import { Playfair_Display, Inter, JetBrains_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import Script from "next/script";
 import "./globals.css";
 
-const playfair = Playfair_Display({
-  weight: ["400", "500"],
-  style: ["normal", "italic"],
-  subsets: ["latin"],
+// Fontes hospedadas no próprio projeto (variáveis, só o subconjunto latino):
+// sem requisição ao Google no build nem no navegador.
+const playfair = localFont({
+  src: [
+    { path: "./fonts/playfair-normal.woff2", weight: "400 900", style: "normal" },
+    { path: "./fonts/playfair-italic.woff2", weight: "400 900", style: "italic" },
+  ],
   variable: "--font-playfair",
   display: "swap",
 });
 
-const inter = Inter({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
+const inter = localFont({
+  src: "./fonts/inter-latin.woff2",
+  weight: "100 900",
   variable: "--font-inter",
   display: "swap",
 });
 
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
+const jetbrainsMono = localFont({
+  src: "./fonts/jetbrains-latin.woff2",
+  weight: "100 800",
   variable: "--font-jetbrains",
   display: "swap",
 });
