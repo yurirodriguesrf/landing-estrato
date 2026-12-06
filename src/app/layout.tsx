@@ -1,41 +1,41 @@
 import type { Metadata } from "next";
-import { DM_Serif_Display, Manrope, JetBrains_Mono } from "next/font/google";
+import { Playfair_Display, Inter, JetBrains_Mono } from "next/font/google";
 import Script from "next/script";
-import CustomCursor from "./components/CustomCursor";
 import "./globals.css";
 
-const dmSerifDisplay = DM_Serif_Display({
-  weight: ["400"],
+const playfair = Playfair_Display({
+  weight: ["400", "500"],
   style: ["normal", "italic"],
   subsets: ["latin"],
-  variable: "--font-serif",
+  variable: "--font-playfair",
   display: "swap",
 });
 
-const manrope = Manrope({
+const inter = Inter({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
-  variable: "--font-sans",
+  weight: ["400", "500", "600"],
+  variable: "--font-inter",
   display: "swap",
 });
 
 const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
-  variable: "--font-mono",
+  weight: ["400", "500"],
+  variable: "--font-jetbrains",
   display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Método Estrato — Controladoria de Margem para Cafeterias e Confeitarias",
+  title: "Método Estrato — Arquitetura de Lucro para Cafeterias e Confeitarias",
   description:
-    "Controladoria de Margem para cafeterias, confeitarias e padarias artesanais: a equipe Método Estrato monta as fichas técnicas, acompanha o CMV e entrega um laudo mensal de margem. Você só fecha o caixa do dia. Proposta após diagnóstico.",
+    "Arquitetura de Lucro para cafeterias, confeitarias e padarias artesanais: a equipe Método Estrato constrói as fichas técnicas, acompanha o CMV real e entrega o plano mensal de decisões. Você só fecha o caixa do dia. Proposta após diagnóstico.",
   robots: { index: true, follow: true },
   metadataBase: new URL("https://assine.metodoestrato.com"),
   alternates: { canonical: "/" },
   openGraph: {
-    title: "Método Estrato — Controladoria de Margem para Cafeterias",
+    title: "Método Estrato — Arquitetura de Lucro para Cafeterias",
     description:
-      "A equipe Método Estrato cuida da margem do seu café: fichas técnicas, CMV acompanhado e laudo mensal. Você só fecha o caixa do dia.",
+      "A equipe Método Estrato constrói as fichas técnicas, acompanha o CMV e entrega a decisão pronta todo mês. Você só fecha o caixa do dia.",
     type: "website",
     url: "https://assine.metodoestrato.com",
     images: [{ url: "/og-image.png" }],
@@ -44,8 +44,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Método Estrato — Controladoria de Margem para Cafeterias",
-    description: "A equipe cuida da sua margem. Você cuida do balcão.",
+    title: "Método Estrato — Arquitetura de Lucro para Cafeterias",
+    description: "A equipe cuida do seu lucro. Você cuida do balcão.",
     images: ["/og-image.png"],
   },
   icons: {
@@ -62,20 +62,20 @@ export default function RootLayout({
   return (
     <html
       lang="pt-BR"
-      className={`${dmSerifDisplay.variable} ${manrope.variable} ${jetbrainsMono.variable}`}
+      className={`${playfair.variable} ${inter.variable} ${jetbrainsMono.variable}`}
     >
       <head>
-        <meta name="theme-color" content="#0B0C0D" />
+        <meta name="theme-color" content="#F5F2EC" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "Service",
-              name: "Controladoria de Margem — Método Estrato",
-              serviceType: "Controladoria de margem e CMV",
+              name: "Arquitetura de Lucro — Método Estrato",
+              serviceType: "Arquitetura de lucro e controle de CMV",
               description:
-                "Serviço de controladoria de margem para cafeterias, confeitarias, padarias artesanais e bistrôs: a equipe Método Estrato monta as fichas técnicas, acompanha o CMV e entrega um laudo mensal de margem. Proposta após diagnóstico.",
+                "Serviço de Arquitetura de Lucro para cafeterias, confeitarias, padarias artesanais e bistrôs: a equipe Método Estrato constrói as fichas técnicas, acompanha o CMV real e entrega o plano mensal de decisões. Proposta após diagnóstico.",
               url: "https://assine.metodoestrato.com",
               areaServed: "BR",
               provider: { "@type": "Organization", name: "Silverback Media Co." },
@@ -107,7 +107,6 @@ export default function RootLayout({
             alt=""
           />
         </noscript>
-        <CustomCursor />
         {children}
       </body>
     </html>

@@ -1,67 +1,7 @@
 "use client";
 
-import { useState, useCallback, useEffect, useRef } from "react";
+import { useState, useCallback } from "react";
 import Modal from "./Modal";
-
-/** Corte de sondagem no rodapé — as camadas desenhadas em linha, mesma
- * assinatura do artefato corte vertical (e do footer da floema.com). */
-function StrataDraw() {
-  const ref = useRef<SVGSVGElement>(null);
-
-  useEffect(() => {
-    const svg = ref.current;
-    if (!svg) return;
-
-    svg.querySelectorAll<SVGPathElement>("path").forEach((p) => {
-      try {
-        const len = Math.ceil(p.getTotalLength());
-        p.style.setProperty("--len", String(len));
-      } catch {
-        /* getTotalLength indisponível — o fallback do CSS assume. */
-      }
-    });
-
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduced) {
-      svg.classList.add("in");
-      return;
-    }
-
-    const io = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            svg.classList.add("in");
-            io.unobserve(svg);
-          }
-        });
-      },
-      { threshold: 0.2 }
-    );
-    io.observe(svg);
-    const safety = window.setTimeout(() => svg.classList.add("in"), 3000);
-    return () => {
-      io.disconnect();
-      window.clearTimeout(safety);
-    };
-  }, []);
-
-  return (
-    <svg
-      ref={ref}
-      className="strata-draw"
-      viewBox="0 0 1200 150"
-      preserveAspectRatio="none"
-      aria-hidden="true"
-    >
-      <path d="M0,26 C180,10 320,42 520,30 C740,17 900,44 1200,24" />
-      <path d="M0,58 C220,44 340,74 560,62 C780,50 960,78 1200,56" />
-      <path d="M0,90 C200,74 360,106 600,94 C820,82 980,110 1200,88" />
-      <path d="M0,118 C240,104 380,132 620,120 C860,108 1000,136 1200,116" />
-      <path d="M0,142 C260,132 400,150 660,142 C900,134 1040,152 1200,140" />
-    </svg>
-  );
-}
 
 export default function FooterWithModals() {
   const [openModal, setOpenModal] = useState<"termos" | "privacidade" | null>(null);
@@ -69,35 +9,16 @@ export default function FooterWithModals() {
 
   return (
     <>
-      <footer className="bg-[#1A1D20] border-t border-[#262B2E]">
-        <div className="max-w-6xl mx-auto px-6 pt-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
-          {/* Brand */}
+      <footer className="bg-obsidian text-on-dark on-dark border-t border-hairline-dark">
+        <div className="max-w-6xl mx-auto px-5 md:px-8 py-12 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-8">
           <div>
-            <div className="flex items-center gap-2.5 mb-2">
-              <span
-                className="w-[26px] h-[26px] min-w-[26px] rounded-full bg-[#C16B45] flex items-center justify-center text-[#F2F0E9] text-[11.5px]"
-                style={{ fontFamily: "var(--font-serif)", paddingTop: "0.1em" }}
-                aria-hidden="true"
-              >
-                ME
-              </span>
-              <span
-                className="text-[#F2F0E9] text-[16px] tracking-[0.01em]"
-                style={{ fontFamily: "var(--font-serif)" }}
-              >
-                Método Estrato
-              </span>
-            </div>
-            <p
-              className="text-[#F2F0E9]/60 text-xs"
-              style={{ fontFamily: "var(--font-sans)" }}
-            >
-              Sistema de Gestão Inteligente para Cafeterias.
+            <p className="font-serif text-xl mb-2">Método Estrato</p>
+            <p className="text-sm text-on-dark-muted">
+              Arquitetura de Lucro para cafeterias e confeitarias.
             </p>
           </div>
 
-          {/* Links */}
-          <div className="flex flex-wrap items-center gap-5">
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-1">
             {[
               { label: "Termos de uso", action: () => setOpenModal("termos") },
               { label: "Política de privacidade", action: () => setOpenModal("privacidade") },
@@ -105,16 +26,14 @@ export default function FooterWithModals() {
               <button
                 key={label}
                 onClick={action}
-                className="text-[#F2F0E9]/50 hover:text-[#F2F0E9] text-xs transition-colors cursor-pointer bg-transparent border-0 p-0"
-                style={{ fontFamily: "var(--font-sans)" }}
+                className="min-h-[48px] text-sm text-on-dark-muted cursor-pointer bg-transparent border-0 p-0 underline underline-offset-4"
               >
                 {label}
               </button>
             ))}
             <a
               href="mailto:contato@metodoestrato.com"
-              className="text-[#F2F0E9]/50 hover:text-[#F2F0E9] text-xs transition-colors no-underline"
-              style={{ fontFamily: "var(--font-sans)" }}
+              className="inline-flex items-center min-h-[48px] text-sm text-on-dark-muted underline underline-offset-4"
             >
               Contato
             </a>
@@ -122,22 +41,14 @@ export default function FooterWithModals() {
               href="https://wa.me/5521920235398"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[#F2F0E9]/50 hover:text-[#F2F0E9] text-xs transition-colors no-underline"
-              style={{ fontFamily: "var(--font-sans)" }}
+              className="inline-flex items-center min-h-[48px] text-sm text-on-dark-muted underline underline-offset-4"
             >
               WhatsApp
             </a>
           </div>
         </div>
 
-        <div className="max-w-6xl mx-auto px-6 mt-8">
-          <StrataDraw />
-        </div>
-
-        <div
-          className="border-t border-[#262B2E] py-4 text-center text-[#F2F0E9]/55 text-xs max-w-6xl mx-auto px-6"
-          style={{ fontFamily: "var(--font-sans)" }}
-        >
+        <div className="hairline-top max-w-6xl mx-auto px-5 md:px-8 py-6 text-center text-xs text-on-dark-muted">
           © 2026 Método Estrato — Silverback Media Co. Todos os direitos reservados.
         </div>
       </footer>

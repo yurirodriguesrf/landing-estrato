@@ -1,7 +1,7 @@
-// Contato comercial — Controladoria de Margem.
+// Contato comercial — Arquitetura de Lucro.
 // A venda acontece fora do site: diagnóstico pelo WhatsApp, proposta e contrato.
 const MENSAGEM_DIAGNOSTICO =
-  "Olá! Quero um diagnóstico da Controladoria de Margem para o meu negócio.";
+  "Olá! Quero agendar um diagnóstico de Arquitetura de Lucro para o meu negócio.";
 
 export const WHATSAPP_DIAGNOSTICO_URL = `https://wa.me/5521920235398?text=${encodeURIComponent(MENSAGEM_DIAGNOSTICO)}`;
 

@@ -3,59 +3,65 @@
 import { useEffect, useState } from "react";
 import { WHATSAPP_DIAGNOSTICO_URL } from "./contato";
 
+/** Barra discreta (mobile): entra depois do Hero e sai quando o CTA do fechamento aparece. */
 export default function StickyCtaMobile() {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
     const hero = document.querySelector("#hero");
-    const footer = document.querySelector("footer");
+    const fim = document.querySelector("#fechamento");
     if (!hero) return;
 
     let heroVisible = true;
-    let footerVisible = false;
-
-    const update = () => setVisible(!heroVisible && !footerVisible);
+    let fimVisible = false;
+    const update = () => setVisible(!heroVisible && !fimVisible);
 
     const heroObs = new IntersectionObserver(
-      ([e]) => { heroVisible = e.isIntersecting; update(); },
+      ([e]) => {
+        heroVisible = e.isIntersecting;
+        update();
+      },
       { threshold: 0 }
     );
     heroObs.observe(hero);
 
-    let footerObs: IntersectionObserver | null = null;
-    if (footer) {
-      footerObs = new IntersectionObserver(
-        ([e]) => { footerVisible = e.isIntersecting; update(); },
-        { threshold: 0, rootMargin: "0px 0px -10% 0px" }
+    let fimObs: IntersectionObserver | null = null;
+    if (fim) {
+      fimObs = new IntersectionObserver(
+        ([e]) => {
+          fimVisible = e.isIntersecting;
+          update();
+        },
+        { threshold: 0 }
       );
-      footerObs.observe(footer);
+      fimObs.observe(fim);
     }
-
     return () => {
       heroObs.disconnect();
-      footerObs?.disconnect();
+      fimObs?.disconnect();
     };
   }, []);
 
   return (
     <div
-      className={`fixed bottom-0 left-0 right-0 z-[80] md:hidden bg-[#0B0C0D] border-t border-[#262B2E] px-5 py-3 flex items-center justify-between gap-4 transition-transform duration-300 ${
+      className={`fixed bottom-0 left-0 right-0 z-40 md:hidden flex items-center justify-between gap-4 px-5 border-t border-hairline-dark backdrop-blur-[10px] transition-transform duration-300 ${
         visible ? "translate-y-0" : "translate-y-full"
       }`}
-      aria-hidden={!visible}
+      style={{
+        background: "rgba(22, 21, 20, 0.94)",
+        height: "calc(60px + env(safe-area-inset-bottom))",
+        paddingBottom: "env(safe-area-inset-bottom)",
+      }}
+      inert={!visible}
     >
-      <div style={{ fontFamily: "var(--font-sans)" }}>
-        <div className="text-[#F2F0E9] text-sm font-semibold">Controladoria de Margem</div>
-        <div className="text-[#F2F0E9]/50 text-xs">Proposta após diagnóstico</div>
-      </div>
+      <span className="text-sm text-on-dark">Diagnóstico no WhatsApp</span>
       <a
         href={WHATSAPP_DIAGNOSTICO_URL}
         target="_blank"
         rel="noopener noreferrer"
-        className="bg-[#C16B45] hover:bg-[#A85A38] text-white text-sm font-semibold px-5 py-2.5 rounded transition-colors no-underline flex-shrink-0"
-        style={{ fontFamily: "var(--font-sans)" }}
+        className="inline-flex items-center gap-3 min-h-12 px-4 rounded-[2px] bg-accent-dark text-obsidian text-sm font-medium no-underline"
       >
-        Diagnóstico →
+        Agendar <span aria-hidden="true">→</span>
       </a>
     </div>
   );

@@ -1,489 +1,282 @@
 @import "tailwindcss";
 
-@keyframes accordion-down {
-  from { height: 0; }
-  to { height: var(--radix-accordion-content-height); }
-}
-@keyframes accordion-up {
-  from { height: var(--radix-accordion-content-height); }
-  to { height: 0; }
-}
+/* ── Tokens (WCAG AA) ─────────────────────────────────────────── */
+:root {
+  --bg-paper: #F5F2EC;
+  --bg-surface: #EBE6DC;
+  --bg-obsidian: #161514;
+  --bg-obsidian-card: #1F1D1B;
+  --ink-primary: #1A1918;
+  --ink-muted: #57534E;
+  --ink-on-dark: #F5F2EC;
+  --ink-on-dark-muted: #C8C2B8;
+  --accent: #9E3E22;
+  --accent-hover: #7F3019;
+  --accent-dark-bg: #D97A57;
+  --hairline: rgba(26, 25, 24, 0.14);
+  --hairline-dark: rgba(245, 242, 236, 0.16);
 
-@utility animate-accordion-down {
-  animation: accordion-down 0.25s ease-out;
-}
-@utility animate-accordion-up {
-  animation: accordion-up 0.25s ease-out;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --header-h: 64px;
 }
 
 @theme inline {
-  /* Brand Colors — corte mineral: rocha fria, terracota como único calor */
-  --color-estrato-black: #0B0C0D;
-  --color-estrato-cream: #F2F0E9;
-  --color-estrato-terracota: #C16B45;
-  --color-estrato-surface: #15171A;
-  --color-estrato-elevated: #1C2023;
-  --color-estrato-border: #262B2E;
-  --color-estrato-muted: #6E7679;
-  --color-estrato-green: #6B9C7A;
-  --color-estrato-warning: #C9923A;
-  --color-estrato-danger: #A85252;
+  --color-paper: var(--bg-paper);
+  --color-surface: var(--bg-surface);
+  --color-obsidian: var(--bg-obsidian);
+  --color-obsidian-card: var(--bg-obsidian-card);
+  --color-ink: var(--ink-primary);
+  --color-ink-muted: var(--ink-muted);
+  --color-on-dark: var(--ink-on-dark);
+  --color-on-dark-muted: var(--ink-on-dark-muted);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-dark: var(--accent-dark-bg);
+  --color-hairline: var(--hairline);
+  --color-hairline-dark: var(--hairline-dark);
 
-  /* Brand Fonts */
-  --font-serif: "DM Serif Display", Georgia, serif;
-  --font-sans: "Manrope", system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", "Courier New", monospace;
+  --font-serif: var(--font-playfair), Georgia, serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), "Courier New", monospace;
 }
 
-:root {
-  /* Ground — rocha, do mais raso ao mais profundo */
-  --rock: #0B0C0D;
-  --sediment: #15171A;
-  --silt: #1C2023;
-  --seam: #262B2E;
-
-  /* Bandas tonais das camadas: esfria na superfície, esquenta no fundo */
-  --strata-01: #101315;
-  --strata-02: #14181A;
-  --strata-03: #1A1B1B;
-  --strata-04: #1F1B18;
-
-  /* Minério — o único calor */
-  --ore: #C16B45;
-  --ore-deep: #A85A38;
-  --ember: #E8A838;
-
-  /* Texto */
-  --bone: #F2F0E9;
-  --ash: #949A9C;
-  --ash-dim: #6E7679;
-
-  --rail: 0px;
-  --ease: cubic-bezier(.22,.61,.36,1);
-  --ease-out: cubic-bezier(.16,1,.3,1);
+@layer base {
+  html {
+    scroll-padding-top: 80px;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background-color: var(--bg-paper);
+    color: var(--ink-primary);
+    font-family: var(--font-inter), system-ui, sans-serif;
+    font-size: 1rem;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    /* "clip", nunca "hidden": hidden cria contexto de rolagem e quebra
+       position:sticky (as 4 camadas) no Safari do iOS. */
+    overflow-x: clip;
+  }
+  @media (min-width: 1024px) {
+    body { font-size: 1.125rem; }
+  }
+  h1, h2, h3 { font-family: var(--font-playfair), Georgia, serif; font-weight: 400; }
+  h3 { font-weight: 400; }
+  h1 em, h2 em, blockquote em { font-style: italic; }
 }
 
-html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 88px;
-}
+@layer components {
+  /* Tipografia editorial */
+  .h1 {
+    font-size: clamp(2.75rem, 11.5vw, 4.75rem);
+    line-height: 0.96;
+    letter-spacing: -0.03em;
+  }
+  .h2 {
+    font-size: clamp(2rem, 8vw, 3.25rem);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+  }
+  .h2-lg {
+    font-size: clamp(2.1rem, 8.5vw, 3.5rem);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+  }
+  .eyebrow {
+    font-family: var(--font-jetbrains), "Courier New", monospace;
+    font-size: 0.6875rem; /* 11px */
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    line-height: 1.5;
+  }
+  .measure { max-width: 60ch; }
+  .tnum { font-variant-numeric: tabular-nums; }
 
-body {
-  background-color: var(--rock);
-  color: var(--bone);
-  font-family: "Manrope", system-ui, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  /* "clip", não "hidden": hidden cria contexto de rolagem e quebra todo
-     position:sticky da página — a base do empilhamento das seções. */
-  overflow-x: clip;
-}
+  /* Botão editorial primário */
+  .btn-editorial {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    min-height: 52px;
+    min-width: 260px;
+    padding: 16px 24px;
+    border-radius: 2px;
+    background: var(--accent);
+    color: #fff;
+    font-family: var(--font-inter), system-ui, sans-serif;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    line-height: 1.2;
+    text-decoration: none;
+    border: 1px solid transparent;
+    transition: background-color 0.2s;
+  }
+  .btn-editorial .arrow {
+    display: inline-block;
+    font-size: 1rem;
+    font-weight: 300;
+    transition: transform 0.25s var(--ease-out);
+  }
+  .btn-editorial:active { background: var(--accent-hover); }
+  .btn-editorial--dark {
+    background: var(--accent-dark-bg);
+    color: var(--bg-obsidian);
+  }
+  .btn-editorial--dark:active { background: #E8997C; }
+  @media (hover: hover) {
+    .btn-editorial:hover { background: var(--accent-hover); }
+    .btn-editorial:hover .arrow { transform: translateX(4px); }
+    .btn-editorial--dark:hover { background: #E8997C; }
+    .link-quiet:hover { color: var(--accent); }
+  }
+  .link-quiet { color: var(--ink-primary); text-underline-offset: 3px; }
 
-/* Grão sutil — dá matéria à rocha, evita o "flat digital" */
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  opacity: .5;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.32'/%3E%3C/svg%3E");
-}
+  /* Linhas arquitetônicas */
+  .hairline-top { border-top: 1px solid var(--hairline); }
+  .hairline-bottom { border-bottom: 1px solid var(--hairline); }
+  .on-dark .hairline-top { border-top-color: var(--hairline-dark); }
+  .on-dark .hairline-bottom { border-bottom-color: var(--hairline-dark); }
 
-/* ── Empilhamento (sticky stacking) ──────────────────────────────
-   Deposição sedimentar: cada seção prende no topo e a seguinte desliza
-   por cima, cobrindo a anterior — do hero até a camada 04. O efeito É
-   a metáfora do Estrato, não um enfeite (mesmo mecanismo da floema.com).
+  /* Corte vertical mineral (mobile) */
+  .vline {
+    border-left: 1px solid var(--hairline);
+    padding-left: 20px;
+  }
+  @media (min-width: 768px) {
+    .vline { border-left: 0; padding-left: 0; }
+  }
 
-   Ativo em qualquer largura — Problema, Como Funciona e as Camadas têm
-   layout compacto o suficiente no mobile (ver page.tsx/CamadasSection.tsx)
-   pra cada seção caber numa tela cheia sem cortar conteúdo. Só desliga
-   em janelas muito baixas (celular em paisagem) e em prefers-reduced-motion
-   — ver os dois blocos logo abaixo. */
-.stack {
-  position: relative;
-  isolation: isolate;
-}
+  /* Skip link */
+  .skip-link {
+    position: absolute;
+    left: 1rem;
+    top: -4rem;
+    z-index: 300;
+    background: var(--ink-primary);
+    color: var(--bg-paper);
+    padding: 0.75rem 1rem;
+    border-radius: 2px;
+    font-size: 0.9375rem;
+    text-decoration: none;
+  }
+  .skip-link:focus { top: 1rem; }
 
-section.layer {
-  position: relative;
-}
-
-/* Véu que escurece a camada conforme ela é soterrada pela próxima — em
-   todas as larguras. No desktop, a camada está fixa (sticky) e o véu
-   sobe enquanto a próxima desliza por cima dela. No mobile, sem pin, o
-   mesmo véu ainda escurece a camada bem no instante em que ela está
-   saindo de cena — a metáfora de "ser coberto pela camada seguinte"
-   sobrevive sem precisar imitar a sobreposição real. */
-section.layer::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 40;
-  background: #050708;
-  opacity: var(--bury, 0);
-  pointer-events: none;
-}
-
-@media (min-height: 480px) {
-  section.layer {
+  /* ── As 4 Camadas empilháveis (position: sticky) ─────────────── */
+  .camada {
     position: sticky;
-    top: 0;
-    z-index: var(--z, 1);
-    min-height: 100svh;
-    display: flex;
+    top: var(--camada-top);
+    z-index: var(--camada-z);
+    min-height: 440px;
+    border-top: 1px solid var(--hairline-dark);
+    border-radius: 2px;
+    background: var(--bg-obsidian);
+    color: var(--ink-on-dark);
+    overflow: hidden; /* no próprio elemento sticky, não nos ancestrais */
+  }
+  @media (min-width: 768px) {
+    .camada { min-height: 520px; }
+  }
+  .camada-wrap {
+    --camada-top: 72px;
+  }
+  .camada:nth-child(1) { --camada-top: 72px; --camada-z: 10; }
+  .camada:nth-child(2) { --camada-top: 84px; --camada-z: 20; }
+  .camada:nth-child(3) { --camada-top: 96px; --camada-z: 30; }
+  .camada:nth-child(4) { --camada-top: 108px; --camada-z: 40; }
+  @media (min-width: 768px) {
+    .camada:nth-child(1) { --camada-top: 88px; }
+    .camada:nth-child(2) { --camada-top: 104px; }
+    .camada:nth-child(3) { --camada-top: 120px; }
+    .camada:nth-child(4) { --camada-top: 136px; }
+  }
+
+  /* ── Medidor de profundidade ─────────────────────────────────── */
+  .depth-readout {
+    font-family: var(--font-jetbrains), "Courier New", monospace;
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    color: var(--ink-muted);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .depth-readout b { color: var(--accent); font-weight: 500; }
+
+  .depth-rail {
+    position: fixed;
+    left: 0;
+    top: var(--header-h);
+    bottom: 0;
+    width: 44px;
+    z-index: 40;
+    display: none;
     flex-direction: column;
+    align-items: center;
     justify-content: center;
+    gap: 14px;
+    pointer-events: none;
+    border-right: 1px solid var(--hairline);
+    background: rgba(245, 242, 236, 0.88);
   }
-
-  /* section.layer vira container flex-column. O filho direto usa
-     max-width com margem automática, o que tira o item do stretch
-     padrão do flexbox e faz a largura virar "shrink-to-fit" — e essa
-     conta usa o tamanho máximo do conteúdo interno, estourando a seção.
-     width:100% resolve a largura de forma explícita; max-width
-     continua limitando normalmente em telas largas. */
-  section.layer > * {
-    min-width: 0;
-    width: 100%;
+  @media (min-width: 1280px) {
+    .depth-rail { display: flex; }
   }
-}
-
-/* Acima de 900px de largura, o medidor vira rail vertical fixo à
-   esquerda (ver .depth-gauge) — reserva o espaço lateral pra ele. */
-@media (min-width: 901px) and (min-height: 620px) {
-  :root { --rail: 56px; }
-}
-
-.shell {
-  padding-left: var(--rail);
-  padding-top: 34px;
-  transition: padding-left .3s var(--ease);
-}
-@media (min-width: 901px) and (min-height: 620px) {
-  .shell { padding-top: 0; }
-}
-
-/* A barra fixa de CTA (StickyCtaMobile) fica sobre a base da tela do fim
-   do Hero até perto do rodapé — sem essa reserva, ela cobre a última
-   linha de qualquer seção onde o usuário parar de rolar. A margem
-   negativa no rodapé cancela a folga extra bem ali, já que a barra some
-   antes do rodapé aparecer (ver StickyCtaMobile.tsx). */
-@media (max-width: 767px) {
-  .shell { padding-bottom: 88px; }
-  footer { margin-top: -88px; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  section.layer { position: static; min-height: 0; }
-  section.layer::before { display: none; }
-}
-
-/* ── Medidor de profundidade — a página lida como um furo de sondagem ──
-   Acompanha o mesmo mecanismo do empilhamento (hero → camada 04): fica
-   fixo, mostra a % de rolagem como "profundidade" e o nome da camada
-   atual. Some junto com o efeito de empilhamento fora da faixa em que
-   ele funciona (mobile / telas baixas / prefers-reduced-motion). */
-.depth-gauge {
-  position: fixed;
-  left: 0;
-  top: 0;
-  bottom: 0;
-  width: var(--rail);
-  z-index: 90;
-  display: none;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 14px;
-  pointer-events: none;
-  border-right: 1px solid var(--seam);
-  background: linear-gradient(180deg, rgba(11,12,13,.9), rgba(11,12,13,.4));
-}
-.depth-gauge-track {
-  position: relative;
-  width: 1px;
-  height: min(42vh, 320px);
-  background: var(--seam);
-}
-.depth-gauge-fill {
-  position: absolute;
-  top: 0;
-  left: -1px;
-  width: 3px;
-  height: 0%;
-  background: var(--ore);
-  box-shadow: 0 0 12px rgba(193,107,69,.55);
-}
-.depth-gauge-ticks {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-}
-.depth-gauge-tick {
-  width: 9px;
-  height: 1px;
-  margin-left: -4px;
-  background: var(--seam);
-}
-.depth-gauge-read {
-  font-family: "JetBrains Mono", ui-monospace, monospace;
-  font-size: 10px;
-  letter-spacing: .1em;
-  color: var(--ash-dim);
-  font-variant-numeric: tabular-nums;
-  writing-mode: vertical-rl;
-  white-space: nowrap;
-}
-.depth-gauge-read b { color: var(--ore); font-weight: 500; }
-
-@media (min-width: 901px) and (min-height: 620px) {
-  .depth-gauge { display: flex; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .depth-gauge { display: none !important; }
-}
-
-/* Versão mobile do medidor: tira fina fixa logo abaixo do header, com
-   barra de progresso horizontal + leitura de profundidade/camada. */
-.depth-strip {
-  position: fixed;
-  left: 0;
-  right: 0;
-  top: 64px;
-  z-index: 90;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 7px 14px;
-  background: rgba(11,12,13,.92);
-  border-bottom: 1px solid var(--seam);
-  backdrop-filter: blur(6px);
-}
-.depth-strip-track {
-  position: relative;
-  flex: 1;
-  height: 2px;
-  background: var(--seam);
-  border-radius: 999px;
-  overflow: hidden;
-}
-.depth-strip-fill {
-  position: absolute;
-  inset: 0;
-  width: 0%;
-  background: var(--ore);
-}
-.depth-strip-read {
-  font-family: "JetBrains Mono", ui-monospace, monospace;
-  font-size: 9.5px;
-  letter-spacing: .08em;
-  color: var(--ash-dim);
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-}
-.depth-strip-read b { color: var(--ore); font-weight: 500; }
-
-@media (min-width: 901px) and (min-height: 620px) {
-  .depth-strip { display: none; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .depth-strip { display: none !important; }
-}
-
-/* Reveal animation — o estado (visível/oculto) é controlado via inline
-   style em RevealWrapper.tsx, não aqui. Isso é proposital: garante que,
-   sem JS, o conteúdo já nasce visível em vez de depender de uma classe
-   CSS com opacity:0 como padrão. */
-.reveal {
-  transition: opacity 0.6s ease, transform 0.6s ease;
-}
-
-/* Floating product images — ver FloatingImage.tsx. A sensação de "flutuar"
-   vem só da sombra elíptica abaixo da imagem (contato difuso, não colado no
-   chão) — sem nenhuma animação de posição. A imagem em si fica parada. */
-.floating-image-shadow {
-  position: absolute;
-  left: 14%;
-  right: 14%;
-  bottom: -8%;
-  height: 16%;
-  border-radius: 999px;
-  background: radial-gradient(ellipse, rgba(0,0,0,0.45) 0%, transparent 72%);
-  filter: blur(2px);
-}
-
-/* FAQ accordion */
-.faq-answer {
-  height: 0;
-  overflow: hidden;
-  transition: height 0.3s ease;
-}
-.faq-item.open .faq-answer {
-  height: auto;
-}
-
-/* Modal */
-.modal-overlay {
-  display: none;
-  position: fixed;
-  inset: 0;
-  background: rgba(0,0,0,0.7);
-  z-index: 1000;
-  align-items: center;
-  justify-content: center;
-  padding: 1rem;
-}
-.modal-overlay.aberto {
-  display: flex;
-}
-
-/* Mobile drawer */
-.mobile-drawer {
-  display: none;
-  position: fixed;
-  inset: 0;
-  top: 64px;
-  background: var(--rock);
-  z-index: 90;
-  padding: 2rem 1.5rem;
-  flex-direction: column;
-  gap: 1.5rem;
-}
-body.nav-open .mobile-drawer {
-  display: flex;
-}
-
-/* Sticky CTA mobile */
-.sticky-cta-bar {
-  transform: translateY(100%);
-  transition: transform 0.3s ease;
-}
-.sticky-cta-bar.visible {
-  transform: translateY(0);
-}
-
-/* Indicador de scroll do hero — "Descer" + linha, balançando sutilmente */
-.scroll-cue {
-  animation: bob 3.4s ease-in-out infinite;
-}
-@keyframes bob {
-  0%, 100% { transform: translate(-50%, 0); }
-  50%      { transform: translate(-50%, 11px); }
-}
-.scroll-cue-line {
-  width: 1px;
-  height: 42px;
-  background: linear-gradient(180deg, var(--seam), transparent);
-}
-@media (prefers-reduced-motion: reduce) {
-  .scroll-cue { animation: none; }
-}
-
-/* Corte de sondagem no rodapé — linhas de sedimento desenhadas em SVG */
-.strata-draw { display: block; width: 100%; height: auto; }
-.strata-draw path {
-  fill: none;
-  stroke: var(--seam);
-  stroke-width: 1;
-  stroke-dasharray: var(--len, 1200);
-  stroke-dashoffset: var(--len, 1200);
-  transition: stroke-dashoffset 2.4s var(--ease-out), stroke .6s ease;
-}
-.strata-draw.in path { stroke-dashoffset: 0; }
-.strata-draw.in path:nth-child(2) { transition-delay: .18s; }
-.strata-draw.in path:nth-child(3) { transition-delay: .36s; stroke: rgba(193,107,69,.5); }
-.strata-draw.in path:nth-child(4) { transition-delay: .54s; }
-.strata-draw.in path:nth-child(5) { transition-delay: .72s; }
-@media (prefers-reduced-motion: reduce) {
-  .strata-draw path { stroke-dashoffset: 0; transition: none; }
-}
-
-/* Cards de segmento — painel que sobe no hover/focus, mesmo tratamento
-   do artefato corte vertical (.seg / .seg-panel). */
-.seg {
-  position: relative;
-  overflow: hidden;
-}
-.seg-panel {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  z-index: 3;
-  background: rgba(11, 12, 13, .96);
-  backdrop-filter: blur(8px);
-  border-top: 1px solid var(--ore);
-  padding: 1.1rem 1.4rem 1.3rem;
-  transform: translateY(101%);
-  transition: transform .6s var(--ease-out);
-}
-.seg:hover .seg-panel,
-.seg:focus-within .seg-panel {
-  transform: translateY(0);
-}
-@media (prefers-reduced-motion: reduce) {
-  .seg-panel { transition: none; }
-}
-
-/* Touch não tem :hover — nada de exigir toque pra revelar o que só o
-   mouse desktop revela sem clique. No touch o painel já nasce visível,
-   dentro do fluxo normal do card (não mais sobreposto por cima). */
-@media (hover: none) {
-  .seg-panel {
-    position: static;
-    transform: none;
-    transition: none;
-    margin-top: auto;
-    border-radius: 0 0 .75rem .75rem;
+  .depth-rail-track {
+    position: relative;
+    width: 1px;
+    height: min(42vh, 320px);
+    background: var(--hairline);
   }
+  .depth-rail-fill {
+    position: absolute;
+    top: 0;
+    left: -1px;
+    width: 3px;
+    height: 0%;
+    background: var(--accent);
+  }
+  .depth-rail .depth-readout { writing-mode: vertical-rl; }
+
+  /* FAQ */
+  .faq-icon {
+    flex-shrink: 0;
+    width: 1.25rem;
+    height: 1.25rem;
+    position: relative;
+    transition: transform 0.3s var(--ease-out);
+  }
+  .faq-icon::before,
+  .faq-icon::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    background: currentColor;
+  }
+  .faq-icon::before { width: 100%; height: 1.5px; transform: translate(-50%, -50%); }
+  .faq-icon::after { width: 1.5px; height: 100%; transform: translate(-50%, -50%); }
+  [aria-expanded="true"] > .faq-icon { transform: rotate(45deg); }
+
+  /* Entrada sutil — 1 vez */
+  .reveal-ready {
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 0.5s var(--ease-out), transform 0.5s var(--ease-out);
+  }
+  .reveal-ready.is-in { opacity: 1; transform: none; }
 }
 
-/* Cursor customizado — círculo que segue o ponteiro e cresce/vira
-   terracota sobre elementos interativos. Só em telas com mouse de
-   verdade (hover:hover) e fora de prefers-reduced-motion. */
-.cursor {
-  position: fixed;
-  top: 0; left: 0;
-  width: 26px; height: 26px;
-  border: 1px solid var(--ore);
-  border-radius: 50%;
-  pointer-events: none;
-  z-index: 9999;
-  transform: translate3d(-100px, -100px, 0);
-  transition: width .28s var(--ease), height .28s var(--ease),
-              background-color .28s var(--ease), border-color .28s var(--ease),
-              opacity .3s ease;
-  mix-blend-mode: difference;
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
 }
-.cursor.is-active {
-  width: 58px; height: 58px;
-  background: var(--ore);
-  border-color: var(--ore);
-}
-.cursor.is-hidden { opacity: 0; }
-@media (hover: none), (pointer: coarse) { .cursor { display: none; } }
-@media (prefers-reduced-motion: reduce) { .cursor { display: none; } }
+.on-dark :focus-visible { outline-color: var(--accent-dark-bg); }
 
-/* Scroll snap bar for camadas line */
-.camadas-line {
-  position: absolute;
-  left: 24px;
-  top: 0;
-  bottom: 0;
-  width: 2px;
-  background: var(--seam);
-}
-.camadas-line-pulse {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 60px;
-  background: linear-gradient(to bottom, transparent, #C16B45, transparent);
-  animation: pulse-down 3s ease-in-out infinite;
-}
-@keyframes pulse-down {
-  0% { top: -60px; }
-  100% { top: 100%; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal-ready { opacity: 1; transform: none; }
 }

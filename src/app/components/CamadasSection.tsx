@@ -1,166 +1,105 @@
+import Image from "next/image";
 import Reveal from "./RevealWrapper";
 
-function Tag({ children }: { children: React.ReactNode }) {
-  return (
-    <span
-      className="inline-block shrink-0 border border-[#262B2E] text-[#949A9C] text-[10.5px] tracking-[.04em] px-3 py-2 rounded-sm"
-      style={{ fontFamily: "var(--font-mono)" }}
-    >
-      {children}
-    </span>
-  );
-}
-
-const camadas = [
+const CAMADAS = [
   {
     num: "01",
-    layer: "OPERACIONAL",
-    name: "Operacional",
-    desc: "Primeiro, organizar o chão de fábrica. Produtos, insumos, fichas técnicas, tempo de preparo. Sem isso, qualquer número financeiro é mentira.",
-    principle: "Sem ficha técnica precisa, qualquer análise financeira é um palpite.",
-    tags: ["Fornecedores", "Insumos com histórico de custo", "Fichas técnicas", "Parâmetros de extração", "Produtos do cardápio"],
-    bg: "var(--strata-01)",
+    nome: "Operacional",
+    tag: "Feito pela equipe Estrato",
+    desc: "Montamos as fichas técnicas reais dos seus produtos da Curva A, perdas de extração, rendimento e histórico de insumos.",
+    tags: ["Fornecedores", "Insumos com histórico de custo", "Fichas técnicas", "Parâmetros de extração"],
+    img: "/images/camada-01-operacional.webp",
+    alt: "Mãos pesando grãos de café em uma balança de precisão, ao lado de uma ficha técnica",
   },
   {
     num: "02",
-    layer: "FINANCEIRO",
-    name: "Financeiro",
-    desc: "Com a operação no lugar, registrar e controlar o que entra e o que sai. Faturamento real, CMV, despesas, DRE. Você para de achar e começa a saber.",
-    principle: "O fechamento de 3 minutos por dia é o hábito que separa quem sobrevive de quem cresce.",
-    tags: ["Fechamento diário", "Formas de pagamento", "Despesas por categoria", "DRE gerencial", "Metas mensais"],
-    bg: "var(--strata-02)",
+    nome: "Financeiro",
+    tag: "Sua única rotina: 3 min/dia",
+    desc: "Você só lança o fechamento diário (faturamento e formas de pagamento). Nós organizamos despesas, CMV e DRE gerencial.",
+    tags: ["Fechamento diário", "Formas de pagamento", "Despesas por categoria", "DRE gerencial"],
+    img: "/images/camada-02-financeiro.webp",
+    alt: "Dono de cafeteria diante de um laptop em uma mesa do salão",
   },
   {
     num: "03",
-    layer: "RESULTADO",
-    name: "Resultado",
-    desc: "Agora os dados falam. Quais produtos lucram de verdade. Onde está o desperdício. O que está puxando a margem para baixo. A Estela traduz tudo isso em ações concretas.",
-    principle: "O resultado não é só um número. É o diagnóstico que orienta o próximo movimento.",
-    tags: ["Dashboard de indicadores", "CMV real", "Alertas automáticos", "Laudo mensal Estela", "Insights semanais por e-mail"],
-    bg: "var(--strata-03)",
+    nome: "Resultado",
+    tag: "Inteligência Estela + equipe",
+    desc: "Monitoramento contínuo do CMV real, alertas quando um insumo sobe e laudo mensal mostrando exatamente onde o lucro está vazando.",
+    tags: ["CMV real", "Alertas automáticos", "Laudo mensal", "Insights semanais"],
+    img: "/images/camada-03-resultado.webp",
+    alt: "Tablet com painel de indicadores sobre a mesa de madeira de uma cafeteria",
   },
   {
     num: "04",
-    layer: "CRESCIMENTO",
-    name: "Crescimento",
-    desc: "Com o negócio estruturado e os resultados entendidos, crescer deixa de ser aposta. Vira planejamento.",
-    principle: "Crescer sem base é construir sobre areia. Com as camadas alinhadas, escalar vira estratégia.",
-    tags: ["Plano de crescimento personalizado", "Reunião estratégica mensal", "Simulação de cenários", "Consultoria especializada"],
-    bg: "var(--strata-04)",
+    nome: "Crescimento",
+    tag: "Direção mensal",
+    desc: "Com a margem protegida e números confiáveis, cada reajuste, novo item de vitrine ou expansão deixa de ser aposta e vira plano.",
+    tags: ["Plano de crescimento", "Simulação de cenários", "Decisão de preço"],
+    img: "/images/camada-04-crescimento.webp",
+    alt: "Dono de cafeteria e consultora apertando as mãos sobre a mesa do salão",
   },
 ];
 
 export default function CamadasSection() {
   return (
-    <>
-      {/* Introdução — abre a sequência de camadas empilhadas */}
-      <section
-        className="layer relative"
-        style={{ "--z": 4, background: "var(--strata-01)" } as React.CSSProperties}
-        id="camadas"
-      >
-        <div className="max-w-6xl mx-auto px-6 py-8 md:py-0">
-          <Reveal as="div">
-            <span
-              className="text-[#C16B45] text-xs font-semibold uppercase tracking-widest block mb-2 md:mb-3"
-              style={{ fontFamily: "var(--font-mono)" }}
-            >
-              O método · corte vertical
-            </span>
-            <h2
-              className="text-[#F2F0E9] text-2xl md:text-5xl mb-3 md:mb-5 max-w-2xl leading-snug md:leading-tight"
-              style={{ fontFamily: "var(--font-serif)" }}
-            >
-              Quatro camadas. Cada uma sustenta a seguinte.
-            </h2>
-            <p
-              className="text-[#F2F0E9]/60 max-w-2xl text-sm md:text-lg leading-snug md:leading-relaxed"
-              style={{ fontFamily: "var(--font-sans)" }}
-            >
-              Você não pode ler o resultado antes de conhecer o custo. Não pode planejar o crescimento antes de controlar o caixa. A ordem não é burocracia — é o que faz o número ser verdade.
-            </p>
-          </Reveal>
-        </div>
-      </section>
+    <section id="metodo" data-layer="MÉTODO" aria-labelledby="metodo-titulo" className="bg-surface">
+      <div className="max-w-6xl mx-auto px-5 md:px-8 pt-[88px] pb-12 md:pt-[136px] md:pb-16">
+        <Reveal>
+          <p className="eyebrow text-ink-muted mb-5">O Método · Corte vertical</p>
+          <h2 id="metodo-titulo" className="h2-lg text-ink mb-6 max-w-3xl">
+            Quatro camadas. A nossa equipe <em>opera cada uma</em> para você.
+          </h2>
+          <p className="measure text-ink-muted m-0">
+            Você não precisa dominar planilhas. Enquanto você dedica 3 minutos no fechamento diário, estruturamos as quatro camadas que transformam movimento em margem.
+          </p>
+        </Reveal>
+      </div>
 
-      {/* As 4 camadas — cada uma um "estrato" full-viewport que a próxima
-          soterra ao deslizar por cima (ver .stack / section.layer em globals.css) */}
-      {camadas.map(({ num, layer, name, desc, principle, tags, bg }, i) => (
-        <section
-          key={num}
-          className="layer relative overflow-hidden border-t border-[#262B2E]"
-          style={{ "--z": 5 + i, background: bg } as React.CSSProperties}
-          data-layer={layer}
-        >
-          {/* Numeral gigante em marca d'água — a assinatura visual da camada */}
-          <span
-            aria-hidden="true"
-            className="absolute pointer-events-none select-none text-[#F2F0E9]"
-            style={{
-              fontFamily: "var(--font-serif)",
-              fontSize: "clamp(14rem, 34vw, 32rem)",
-              lineHeight: 0.8,
-              opacity: 0.03,
-              right: "-2vw",
-              top: "50%",
-              transform: "translateY(-50%)",
-            }}
-          >
-            {num}
-          </span>
-
-          <div className="relative max-w-6xl mx-auto px-6 py-6 md:py-0 grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] gap-3 md:gap-16 items-start md:items-center">
-            <Reveal as="div" className="flex flex-col gap-1.5 md:gap-4">
-              <span
-                className="text-[#C16B45] text-xs font-semibold uppercase tracking-widest"
-                style={{ fontFamily: "var(--font-mono)" }}
-              >
-                Camada {num}
-              </span>
-              <div
-                className="text-[#C16B45] leading-none"
-                style={{ fontFamily: "var(--font-mono)", fontSize: "clamp(2rem, 1rem + 5vw, 6rem)" }}
-              >
-                {num}
-              </div>
-              <h3
-                className="text-[#F2F0E9] text-2xl md:text-5xl leading-snug md:leading-tight"
-                style={{ fontFamily: "var(--font-serif)" }}
-              >
-                {name}
-              </h3>
-            </Reveal>
-
-            <Reveal as="div" delay={1} className="flex flex-col gap-2 md:gap-6 md:pt-1">
-              <p
-                className="text-[#F2F0E9]/70 text-[13px] md:text-lg leading-snug md:leading-relaxed"
-                style={{ fontFamily: "var(--font-sans)" }}
-              >
-                {desc}
-              </p>
-              <div className="border-l border-[#C16B45] pl-3 md:pl-5 flex flex-col gap-0.5 md:gap-1">
-                <span
-                  className="text-[#C16B45]/70 text-[10px] font-semibold uppercase tracking-widest"
-                  style={{ fontFamily: "var(--font-mono)" }}
-                >
-                  Princípio
+      {/* Painéis empilháveis — nenhum ancestral tem overflow, para o sticky funcionar no iOS */}
+      <div className="max-w-6xl mx-auto px-5 md:px-8 pb-24 md:pb-[136px]">
+        {CAMADAS.map(({ num, nome, tag, desc, tags, img, alt }) => (
+          <article key={num} className="camada" data-layer={`CAMADA ${num}`} aria-labelledby={`camada-${num}`}>
+            <Image
+              src={img}
+              alt={alt}
+              fill
+              loading="lazy"
+              sizes="(min-width: 1152px) 1088px, 100vw"
+              className="object-cover"
+            />
+            <div
+              className="absolute inset-0"
+              aria-hidden="true"
+              style={{ background: "linear-gradient(180deg, rgba(22,21,20,0.62) 0%, rgba(22,21,20,0.92) 100%)" }}
+            />
+            <div className="relative z-10 flex flex-col justify-between gap-10 min-h-[440px] md:min-h-[520px] p-6 md:p-12">
+              <div className="flex items-start justify-between gap-4">
+                <span className="font-serif text-[3rem] md:text-[4.5rem] leading-none text-accent-dark" aria-hidden="true">
+                  {num}
                 </span>
-                <p
-                  className="text-[#F2F0E9] text-[13px] md:text-lg italic leading-snug md:leading-relaxed max-w-[46ch]"
-                  style={{ fontFamily: "var(--font-serif)" }}
-                >
-                  {principle}
-                </p>
+                <span className="eyebrow text-on-dark-muted text-right max-w-[16ch] md:max-w-none pt-2">{tag}</span>
               </div>
-              <div className="flex flex-wrap gap-2">
-                {tags.map((t) => (
-                  <Tag key={t}>{t}</Tag>
+              <div>
+                <h3 id={`camada-${num}`} className="text-[2rem] md:text-5xl leading-[1.05] tracking-[-0.02em] mb-4">
+                  <span className="sr-only">Camada {num}: </span>
+                  {nome}
+                </h3>
+                <p className="m-0 max-w-[52ch] text-on-dark">{desc}</p>
+              </div>
+              <ul className="list-none p-0 m-0 font-mono text-[11px] tracking-[0.06em] text-on-dark-muted flex flex-wrap gap-x-2 gap-y-1">
+                {tags.map((t, k) => (
+                  <li key={t}>
+                    {t}
+                    {k < tags.length - 1 && <span aria-hidden="true"> ·</span>}
+                  </li>
                 ))}
-              </div>
-            </Reveal>
-          </div>
-        </section>
-      ))}
-    </>
+              </ul>
+            </div>
+          </article>
+        ))}
+        {/* Respiro: mantém o empilhamento fixo por mais um trecho de rolagem antes de soltar */}
+        <div aria-hidden="true" className="h-[22vh] md:h-[26vh]" />
+      </div>
+    </section>
   );
 }

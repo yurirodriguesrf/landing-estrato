@@ -1,18 +1,14 @@
 "use client";
 
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
+import { useState } from "react";
+import Reveal from "./RevealWrapper";
 
 const FAQS = [
   {
     id: "1",
     question: "Preciso ter experiência em gestão financeira?",
     answer:
-      "Não. Na Controladoria de Margem, a parte técnica fica com a equipe Método Estrato: fichas técnicas, cálculo do CMV e o laudo mensal. Você recebe as conclusões em linguagem clara, sem jargão — e continua tomando as decisões do seu negócio.",
+      "Não. Na Arquitetura de Lucro, a parte técnica fica com a equipe Método Estrato: fichas técnicas, cálculo do CMV e o laudo mensal. Você recebe as conclusões em linguagem clara, sem jargão — e continua tomando as decisões do seu negócio.",
   },
   {
     id: "2",
@@ -59,21 +55,47 @@ const FAQS = [
 ];
 
 export default function FaqAccordion() {
+  const [aberto, setAberto] = useState<string | null>(null);
   return (
-    <Accordion type="single" collapsible className="max-w-2xl mx-auto w-full">
-      {FAQS.map(({ id, question, answer }) => (
-        <AccordionItem key={id} value={id}>
-          <AccordionTrigger
-            className="text-base"
-            style={{ fontFamily: "var(--font-sans)" }}
-          >
-            {question}
-          </AccordionTrigger>
-          <AccordionContent style={{ fontFamily: "var(--font-sans)" }}>
-            {answer}
-          </AccordionContent>
-        </AccordionItem>
-      ))}
-    </Accordion>
+    <section id="faq" data-layer="DÚVIDAS" aria-labelledby="faq-titulo" className="bg-paper hairline-top">
+      <Reveal className="max-w-3xl mx-auto px-5 md:px-8 py-20 md:py-[120px]">
+        <p className="eyebrow text-ink-muted mb-5">Perguntas</p>
+        <h2 id="faq-titulo" className="h2 text-ink mb-4">
+          Dúvidas <em>frequentes.</em>
+        </h2>
+        <p className="text-ink-muted mb-10">
+          Se a sua não estiver aqui, escreva para{" "}
+          <a href="mailto:contato@metodoestrato.com" className="link-quiet underline">
+            contato@metodoestrato.com
+          </a>
+          .
+        </p>
+        <div className="hairline-top">
+          {FAQS.map(({ id, question, answer }) => {
+            const open = aberto === id;
+            return (
+              <div key={id} className="hairline-bottom">
+                <h3 className="m-0">
+                  <button
+                    type="button"
+                    id={`faq-btn-${id}`}
+                    aria-expanded={open}
+                    aria-controls={`faq-painel-${id}`}
+                    onClick={() => setAberto(open ? null : id)}
+                    className="w-full min-h-[56px] py-4 flex items-center justify-between gap-6 text-left bg-transparent border-0 cursor-pointer font-sans text-base font-medium text-ink"
+                  >
+                    <span>{question}</span>
+                    <span className="faq-icon text-accent" aria-hidden="true" />
+                  </button>
+                </h3>
+                <div id={`faq-painel-${id}`} role="region" aria-labelledby={`faq-btn-${id}`} hidden={!open}>
+                  <p className="pb-5 pr-10 m-0 text-ink-muted">{answer}</p>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </Reveal>
+    </section>
   );
 }
