@@ -1,0 +1,12 @@
+// Contato comercial — Controladoria de Margem.
+// A venda acontece fora do site: diagnóstico pelo WhatsApp, proposta e contrato.
+const MENSAGEM_DIAGNOSTICO =
+  "Olá! Quero um diagnóstico da Controladoria de Margem para o meu negócio.";
+
+export const WHATSAPP_DIAGNOSTICO_URL = `https://wa.me/5521920235398?text=${encodeURIComponent(MENSAGEM_DIAGNOSTICO)}`;
+
+// Clientes que já têm acesso entram pelo app.
+export const APP_ENTRAR_URL = "https://metodoestrato.com/entrar";
+
+// Plataforma no modo "faça você mesmo" (assinatura no app continua existindo).
+export const APP_CRIAR_CONTA_URL = "https://metodoestrato.com/criar-conta";

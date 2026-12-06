@@ -11,6 +11,7 @@ import PlanosSection from "./components/PlanosSection";
 import Reveal from "./components/RevealWrapper";
 import FloatingImage from "./components/FloatingImage";
 import DepthGauge from "./components/DepthGauge";
+import { WHATSAPP_DIAGNOSTICO_URL, APP_ENTRAR_URL } from "./components/contato";
 
 /**
  * As 6 imagens flutuantes (ver prompts de geração fornecidos ao cliente)
@@ -127,10 +128,10 @@ function Problema() {
 
 function ComoFunciona() {
   const passos = [
-    { num: "1", title: "Crie sua conta", desc: "14 dias grátis, cartão pedido no cadastro. Você é avisado antes de qualquer cobrança." },
-    { num: "2", title: "Cadastre produtos e custos", desc: "Fichas técnicas com insumos reais. O sistema calcula o CMV de cada item." },
-    { num: "3", title: "Feche o dia em 3 minutos", desc: "Faturamento, formas de pagamento e pronto. O hábito que alimenta tudo." },
-    { num: "4", title: "Receba decisões da Estela", desc: "Alertas de preço e de quebra de insumo no e-mail. Projeção completa de caixa todo mês, gerada a partir dos seus dados — disponível após 7 dias de fechamentos." },
+    { num: "1", title: "Diagnóstico", desc: "Uma conversa pelo WhatsApp para entender a sua operação. A proposta vem depois." },
+    { num: "2", title: "A equipe monta as fichas", desc: "Fichas técnicas dos produtos mais vendidos, com insumos reais. O CMV de cada item é calculado por nós." },
+    { num: "3", title: "Você fecha o dia em 3 minutos", desc: "Faturamento e formas de pagamento. É a única tarefa que fica com você." },
+    { num: "4", title: "Laudo mensal de margem", desc: "Todo mês a equipe entrega o laudo: onde a margem vazou e o que ajustar. No meio do caminho, a Estela manda alertas no seu e-mail." },
   ];
 
   return (
@@ -140,7 +141,7 @@ function ComoFunciona() {
           className="text-[#F2F0E9] text-2xl md:text-4xl mb-5 md:mb-14 text-center leading-snug md:leading-tight"
           style={{ fontFamily: "var(--font-serif)" }}
         >
-          Do cadastro ao primeiro CMV real<br />em poucos minutos.
+          Do diagnóstico ao primeiro<br />laudo de margem.
         </h2>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-8">
           {passos.map(({ num, title, desc }) => (
@@ -245,7 +246,7 @@ function Manifesto() {
           className="text-white text-2xl md:text-3xl leading-relaxed"
           style={{ fontFamily: "var(--font-serif)" }}
         >
-          Todo conteúdo de gestão que existe em teoria — aqui vira ferramenta. Para o dono que domina o balcão mas não tem tempo para ser gestor. Para quem tem os números na mão mas não sabe o que eles estão dizendo. O Método Estrato não substitui o seu feeling. <em>Ele te dá o que o feeling não consegue: certeza.</em>
+          Todo conteúdo de gestão que existe em teoria — aqui vira trabalho feito por quem entende. Para o dono que domina o balcão mas não tem tempo para ser gestor. Para quem tem os números na mão mas não sabe o que eles estão dizendo. O Método Estrato não substitui o seu feeling. <em>Ele te dá o que o feeling não consegue: certeza.</em>
         </p>
       </Reveal>
     </section>
@@ -364,7 +365,7 @@ function EstelaSection() {
                   </p>
                 </div>
                 <a
-                  href="https://metodoestrato.com/criar-conta"
+                  href={APP_ENTRAR_URL}
                   className="inline-block bg-[#C16B45] hover:bg-[#A85A38] text-white text-sm font-semibold px-5 py-2.5 rounded transition-colors no-underline text-center"
                   style={{ fontFamily: "var(--font-sans)" }}
                 >
@@ -391,12 +392,12 @@ function Comparativo() {
     "Crescimento na tentativa, sem plano",
   ];
   const comEstrato = [
-    "Fechamento diário em 3 minutos",
-    "CMV real, por produto, sempre atualizado",
-    "Dashboard com resultado em tempo real",
+    "Fichas técnicas montadas pela equipe",
+    "CMV real por produto, acompanhado todo mês",
+    "Laudo mensal dizendo o que ajustar",
     "Precificação com margem calculada",
     "Alerta automático de variação de custo",
-    "Plano de crescimento com a Estela",
+    "Sua parte: fechamento diário em 3 minutos",
   ];
 
   return (
@@ -412,7 +413,7 @@ function Comparativo() {
           className="text-[#F2F0E9]/60 text-center mb-12 text-base"
           style={{ fontFamily: "var(--font-sans)" }}
         >
-          A diferença entre decidir com dado e decidir no escuro.
+          A diferença entre ter alguém cuidando da sua margem e descobrir o prejuízo no fim do mês.
         </p>
 
         <div className="grid md:grid-cols-2 gap-6">
@@ -713,14 +714,16 @@ function CtaFinal() {
           className="text-[#F2F0E9]/60 text-base mb-8"
           style={{ fontFamily: "var(--font-sans)" }}
         >
-          14 dias grátis. Sem planilha. Sem fim de mês surpresa. Cobrança só depois de avisar você.
+          Você cuida do balcão. A equipe Método Estrato cuida da margem. Sem planilha, sem fim de mês surpresa.
         </p>
         <a
-          href="https://metodoestrato.com/criar-conta"
+          href={WHATSAPP_DIAGNOSTICO_URL}
+          target="_blank"
+          rel="noopener noreferrer"
           className="inline-block bg-[#C16B45] hover:bg-[#A85A38] text-white font-semibold px-10 py-4 rounded text-lg transition-colors no-underline"
           style={{ fontFamily: "var(--font-sans)" }}
         >
-          Começar agora →
+          Quero um diagnóstico →
         </a>
       </Reveal>
     </section>
@@ -732,7 +735,7 @@ function CtaFinal() {
 function WhatsAppFloat() {
   return (
     <a
-      href="https://wa.me/5521920235398?text=Ol%C3%A1%21%20Tenho%20interesse%20no%20M%C3%A9todo%20Estrato."
+      href={WHATSAPP_DIAGNOSTICO_URL}
       className="fixed bottom-20 md:bottom-6 right-5 z-[70] flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#1DA850] text-white text-sm font-semibold w-12 h-12 sm:w-auto sm:h-auto sm:px-4 sm:py-3 rounded-full shadow-lg transition-colors no-underline"
       target="_blank"
       rel="noopener noreferrer"

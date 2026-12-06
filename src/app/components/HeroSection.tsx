@@ -6,6 +6,7 @@ import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { Button } from "@/components/ui/button";
 import HeroDashboardMockup from "./HeroDashboardMockup";
+import { WHATSAPP_DIAGNOSTICO_URL } from "./contato";
 
 gsap.registerPlugin(useGSAP);
 
@@ -127,7 +128,7 @@ export default function HeroSection() {
               className="text-[#F2F0E9]/70 text-xs"
               style={{ fontFamily: "var(--font-sans)" }}
             >
-              Proteção de margem para cafeterias e confeitarias
+              Controladoria de Margem para cafeterias e confeitarias
             </span>
           </div>
 
@@ -151,13 +152,13 @@ export default function HeroSection() {
             className="hero-stagger text-[#F2F0E9]/70 text-sm md:text-lg leading-snug md:leading-relaxed mb-4 line-clamp-3 md:line-clamp-none"
             style={{ fontFamily: "var(--font-sans)" }}
           >
-            O Método Estrato calcula o CMV real de cada produto, mostra exatamente onde a sua margem está vazando e avisa antes que o prejuízo apareça no caixa.
+            A equipe Método Estrato monta as fichas técnicas dos seus produtos mais vendidos, acompanha o seu CMV e entrega todo mês um laudo mostrando onde a margem está vazando e o que ajustar. Você só fecha o caixa do dia.
           </p>
 
           <div className="hero-stagger flex flex-wrap gap-2 md:gap-3 mb-3 md:mb-4">
             <Button size="lg" asChild>
-              <a href="https://metodoestrato.com/criar-conta" style={{ fontFamily: "var(--font-sans)" }}>
-                Começar 14 dias grátis →
+              <a href={WHATSAPP_DIAGNOSTICO_URL} target="_blank" rel="noopener noreferrer" style={{ fontFamily: "var(--font-sans)" }}>
+                Quero um diagnóstico →
               </a>
             </Button>
             <Button size="lg" variant="ghost" asChild>
@@ -168,7 +169,7 @@ export default function HeroSection() {
           </div>
 
           <div className="hero-stagger flex flex-wrap gap-x-3 gap-y-1 md:gap-4">
-            {["Avisamos antes de cobrar", "Cancele quando quiser", "Dados protegidos — LGPD"].map((item) => (
+            {["Feito pela equipe, não por você", "Laudo mensal de margem", "Dados protegidos — LGPD"].map((item) => (
               <span
                 key={item}
                 className="flex items-center gap-1.5 text-[#F2F0E9]/50 text-xs md:text-sm"

@@ -26,16 +26,16 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Método Estrato — Gestão em Camadas para Cafeterias e Negócios de Alimentação",
+  title: "Método Estrato — Controladoria de Margem para Cafeterias e Confeitarias",
   description:
-    "Descubra para onde vai o lucro da sua cafeteria, doceria ou padaria artesanal. CMV real, proteção de margem e a Estela, sua CFO de bolso, cuidando do caixa. 14 dias grátis, cartão pedido no cadastro.",
+    "Controladoria de Margem para cafeterias, confeitarias e padarias artesanais: a equipe Método Estrato monta as fichas técnicas, acompanha o CMV e entrega um laudo mensal de margem. Você só fecha o caixa do dia. Proposta após diagnóstico.",
   robots: { index: true, follow: true },
   metadataBase: new URL("https://assine.metodoestrato.com"),
   alternates: { canonical: "/" },
   openGraph: {
-    title: "Método Estrato — Gestão em Camadas para Cafeterias",
+    title: "Método Estrato — Controladoria de Margem para Cafeterias",
     description:
-      "Sem planilha. Sem feeling. Sem fim de mês surpresa. Sistema de inteligência de gestão com IA para o seu café.",
+      "A equipe Método Estrato cuida da margem do seu café: fichas técnicas, CMV acompanhado e laudo mensal. Você só fecha o caixa do dia.",
     type: "website",
     url: "https://assine.metodoestrato.com",
     images: [{ url: "/og-image.png" }],
@@ -44,8 +44,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Método Estrato — Gestão em Camadas para Cafeterias",
-    description: "Sem planilha. Sem feeling. Sem fim de mês surpresa.",
+    title: "Método Estrato — Controladoria de Margem para Cafeterias",
+    description: "A equipe cuida da sua margem. Você cuida do balcão.",
     images: ["/og-image.png"],
   },
   icons: {
@@ -71,18 +71,14 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{
             __html: JSON.stringify({
               "@context": "https://schema.org",
-              "@type": "SoftwareApplication",
-              name: "Método Estrato",
-              applicationCategory: "BusinessApplication",
-              operatingSystem: "Web",
+              "@type": "Service",
+              name: "Controladoria de Margem — Método Estrato",
+              serviceType: "Controladoria de margem e CMV",
               description:
-                "Sistema de gestão em camadas para cafeterias, docerias, padarias artesanais e bistrôs — controle operacional, financeiro, resultado e crescimento com apoio de inteligência artificial.",
+                "Serviço de controladoria de margem para cafeterias, confeitarias, padarias artesanais e bistrôs: a equipe Método Estrato monta as fichas técnicas, acompanha o CMV e entrega um laudo mensal de margem. Proposta após diagnóstico.",
               url: "https://assine.metodoestrato.com",
-              offers: [
-                { "@type": "Offer", name: "Mensal", price: "197.00", priceCurrency: "BRL", category: "monthly" },
-                { "@type": "Offer", name: "Anual", price: "147.00", priceCurrency: "BRL", category: "monthly", description: "Cobrado em 12x, equivalente a R$147/mês" },
-              ],
-              publisher: { "@type": "Organization", name: "Silverback Media Co." },
+              areaServed: "BR",
+              provider: { "@type": "Organization", name: "Silverback Media Co." },
             }),
           }}
         />

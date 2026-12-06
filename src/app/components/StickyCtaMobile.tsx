@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { WHATSAPP_DIAGNOSTICO_URL } from "./contato";
 
 export default function StickyCtaMobile() {
   const [visible, setVisible] = useState(false);
@@ -44,15 +45,17 @@ export default function StickyCtaMobile() {
       aria-hidden={!visible}
     >
       <div style={{ fontFamily: "var(--font-sans)" }}>
-        <div className="text-[#F2F0E9] text-sm font-semibold">14 dias grátis</div>
-        <div className="text-[#F2F0E9]/50 text-xs">Aviso antes de cobrar</div>
+        <div className="text-[#F2F0E9] text-sm font-semibold">Controladoria de Margem</div>
+        <div className="text-[#F2F0E9]/50 text-xs">Proposta após diagnóstico</div>
       </div>
       <a
-        href="https://metodoestrato.com/criar-conta"
+        href={WHATSAPP_DIAGNOSTICO_URL}
+        target="_blank"
+        rel="noopener noreferrer"
         className="bg-[#C16B45] hover:bg-[#A85A38] text-white text-sm font-semibold px-5 py-2.5 rounded transition-colors no-underline flex-shrink-0"
         style={{ fontFamily: "var(--font-sans)" }}
       >
-        Começar →
+        Diagnóstico →
       </a>
     </div>
   );

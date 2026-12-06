@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { WHATSAPP_DIAGNOSTICO_URL } from "./contato";
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
@@ -71,7 +72,7 @@ export default function Navbar() {
                 { href: "#camadas", label: "As Camadas" },
                 { href: "#estela", label: "Estela IA" },
                 { href: "#segmentos", label: "Para quem é" },
-                { href: "#planos", label: "Planos" },
+                { href: "#planos", label: "Como contratar" },
               ].map(({ href, label }) => (
                 <a
                   key={href}
@@ -86,11 +87,13 @@ export default function Navbar() {
             </nav>
 
             <a
-              href="https://metodoestrato.com/criar-conta"
+              href={WHATSAPP_DIAGNOSTICO_URL}
+              target="_blank"
+              rel="noopener noreferrer"
               className="hidden md:inline-flex bg-[#C16B45] hover:bg-[#A85A38] text-white text-sm font-semibold px-4 py-2 rounded transition-colors no-underline"
               style={{ fontFamily: "var(--font-sans)" }}
             >
-              Começar grátis
+              Quero um diagnóstico
             </a>
 
             <button
@@ -126,7 +129,7 @@ export default function Navbar() {
             { href: "#estela", label: "Estela IA" },
             { href: "#comparativo", label: "Comparativo" },
             { href: "#segmentos", label: "Para quem é" },
-            { href: "#planos", label: "Planos" },
+            { href: "#planos", label: "Como contratar" },
             { href: "#faq", label: "Dúvidas" },
           ].map(({ href, label }) => (
             <a
@@ -140,11 +143,13 @@ export default function Navbar() {
             </a>
           ))}
           <a
-            href="https://metodoestrato.com/criar-conta"
+            href={WHATSAPP_DIAGNOSTICO_URL}
+            target="_blank"
+            rel="noopener noreferrer"
             className="mt-2 bg-[#C16B45] hover:bg-[#A85A38] text-white font-semibold px-6 py-3 rounded text-center no-underline transition-colors"
             style={{ fontFamily: "var(--font-sans)" }}
           >
-            Começar 14 dias grátis
+            Quero um diagnóstico
           </a>
         </nav>
       </div>

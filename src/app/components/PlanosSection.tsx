@@ -1,8 +1,8 @@
 "use client";
 
-import { useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import { WHATSAPP_DIAGNOSTICO_URL, APP_CRIAR_CONTA_URL } from "./contato";
 
 function CheckIcon() {
   return (
@@ -19,24 +19,23 @@ function CheckIcon() {
   );
 }
 
+// O que a equipe entrega na Controladoria de Margem
 const features = [
-  "Dashboard financeiro completo (DRE e Despesas)",
-  "CMV real por produto, sempre atualizado",
-  "Fichas técnicas e produtos ilimitados",
-  "Laudo mensal da Estela (IA)",
-  "Insights semanais por e-mail",
+  "Fichas técnicas dos produtos mais vendidos (Curva A), montadas pela equipe",
+  "CMV real por produto, acompanhado todo mês",
+  "Laudo mensal de margem com o que ajustar",
+  "Painel com DRE e despesas sempre à mão",
   "Alertas automáticos de variação de custo",
-  "Fechamento diário em 3 minutos",
-  "Até 3 usuários",
+  "Insights semanais da Estela por e-mail",
+  "Atendimento direto com a equipe pelo WhatsApp",
+  "Sua parte: fechamento do dia em cerca de 3 minutos",
 ];
 
 export default function PlanosSection() {
-  const [modo, setModo] = useState<"mensal" | "anual">("mensal");
-
   return (
     <section className="py-14 md:py-24" id="planos">
       <div className="max-w-6xl mx-auto px-6">
-        {/* Garantia */}
+        {/* Como começa */}
         <Card className="mb-16 max-w-2xl mx-auto text-center">
           <CardHeader className="items-center pb-2">
             <div
@@ -52,17 +51,17 @@ export default function PlanosSection() {
               className="text-2xl"
               style={{ fontFamily: "var(--font-serif)", fontWeight: 400 }}
             >
-              Comece sem risco.
+              Primeiro o diagnóstico. Depois a proposta.
             </CardTitle>
             <CardDescription
               className="text-sm leading-relaxed max-w-sm"
               style={{ fontFamily: "var(--font-sans)" }}
             >
-              Cadastre o cartão e comece a usar agora. Você só é cobrado se não cancelar — e a gente avisa antes, sempre. Sem burocracia para sair, sem multa, sem letra miúda.
+              Tudo começa com uma conversa pelo WhatsApp: você conta como a sua operação funciona e a equipe entende onde a margem pode estar escapando. Só depois disso chega a proposta, com valor e condições definidos em contrato.
             </CardDescription>
           </CardHeader>
           <CardContent className="flex flex-wrap justify-center gap-4 pt-2">
-            {["14 dias grátis", "Aviso antes de qualquer cobrança", "Cancele quando quiser", "Pagamento seguro via Asaas"].map((item) => (
+            {["Diagnóstico antes da proposta", "Proposta sob medida", "Condições em contrato", "Dados protegidos — LGPD"].map((item) => (
               <span
                 key={item}
                 className="flex items-center gap-1.5 text-[#F2F0E9]/70 text-sm"
@@ -79,75 +78,33 @@ export default function PlanosSection() {
           className="text-[#F2F0E9] text-3xl md:text-4xl text-center mb-3"
           style={{ fontFamily: "var(--font-serif)" }}
         >
-          Escolha sua camada de entrada.
+          Contrate o resultado, não mais uma ferramenta.
         </h2>
         <p
           className="text-[#F2F0E9]/60 text-center mb-10 text-base"
           style={{ fontFamily: "var(--font-sans)" }}
         >
-          Acesso completo a todas as camadas e à Estela desde o primeiro dia. Escolha entre mensal ou anual com desconto.
+          Na Controladoria de Margem, a equipe Método Estrato faz o trabalho técnico e você recebe o laudo pronto. O valor depende do tamanho da sua operação e é definido depois do diagnóstico.
         </p>
-
-        {/* Toggle */}
-        <div className="flex justify-center mb-10">
-          <div className="flex bg-[#15171A] border border-[#262B2E] rounded-full p-1 gap-1">
-            <button
-              onClick={() => setModo("mensal")}
-              className={`px-6 py-2 rounded-full text-sm font-semibold transition-colors ${
-                modo === "mensal"
-                  ? "bg-[#C16B45] text-white"
-                  : "text-[#F2F0E9]/60 hover:text-[#F2F0E9]"
-              }`}
-              style={{ fontFamily: "var(--font-sans)" }}
-            >
-              Mensal
-            </button>
-            <button
-              onClick={() => setModo("anual")}
-              className={`px-6 py-2 rounded-full text-sm font-semibold transition-colors ${
-                modo === "anual"
-                  ? "bg-[#C16B45] text-white"
-                  : "text-[#F2F0E9]/60 hover:text-[#F2F0E9]"
-              }`}
-              style={{ fontFamily: "var(--font-sans)" }}
-            >
-              Anual
-            </button>
-          </div>
-        </div>
 
         {/* Card único */}
         <div className="max-w-md mx-auto">
           <Card className="flex flex-col relative border-[#C16B45]">
-            {modo === "anual" && (
-              <span
-                className="absolute -top-3 left-1/2 -translate-x-1/2 bg-[#C16B45] text-white text-[10px] font-semibold px-3 py-1 rounded-full uppercase tracking-wider whitespace-nowrap"
-                style={{ fontFamily: "var(--font-mono)" }}
-              >
-                Economize R$ 600 no ano
-              </span>
-            )}
             <CardHeader className="pb-3">
               <CardTitle
                 className="text-lg"
                 style={{ fontFamily: "var(--font-sans)" }}
               >
-                Método Estrato
+                Controladoria de Margem
               </CardTitle>
               <div
-                className="text-[#F2F0E9] text-2xl font-bold tabular-nums"
+                className="text-[#F2F0E9] text-2xl font-bold"
                 style={{ fontFamily: "var(--font-mono)" }}
               >
-                {modo === "mensal" ? (
-                  <>R$ <span className="text-3xl">197</span>/mês</>
-                ) : (
-                  <>R$ <span className="text-3xl">147</span>/mês</>
-                )}
+                Proposta após diagnóstico
               </div>
               <CardDescription style={{ fontFamily: "var(--font-sans)" }}>
-                {modo === "mensal"
-                  ? "Todas as camadas. A Estela em campo. Sem planos confusos."
-                  : "Cobrança anual em 12x de R$147 no cartão — equivalente a R$147/mês."}
+                A equipe cuida da sua margem. Você cuida do balcão.
               </CardDescription>
             </CardHeader>
             <CardContent className="flex-1">
@@ -167,38 +124,38 @@ export default function PlanosSection() {
             <CardFooter>
               <Button variant="default" className="w-full" asChild>
                 <a
-                  href="https://metodoestrato.com/criar-conta"
+                  href={WHATSAPP_DIAGNOSTICO_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   style={{ fontFamily: "var(--font-sans)" }}
                 >
-                  Começar 14 dias grátis →
+                  Quero um diagnóstico →
                 </a>
               </Button>
             </CardFooter>
           </Card>
         </div>
 
-        {/* Consultoria */}
+        {/* Plataforma no modo faça você mesmo */}
         <div className="max-w-md mx-auto mt-8 text-center bg-[#15171A] border border-[#262B2E] rounded-xl p-7">
           <h3
             className="text-[#F2F0E9] font-semibold text-base mb-2"
             style={{ fontFamily: "var(--font-sans)" }}
           >
-            Quer um olhar técnico no seu negócio?
+            Prefere fazer tudo por conta própria?
           </h3>
           <p
             className="text-[#F2F0E9]/60 text-sm leading-relaxed mb-5"
             style={{ fontFamily: "var(--font-sans)" }}
           >
-            Para quem já fatura bem e quer análise especializada diretamente nos números da sua operação. A consultoria estratégica é vendida separadamente.
+            A plataforma também está disponível no modo faça você mesmo: você cadastra as fichas técnicas e acompanha os números sozinho, sem a equipe.
           </p>
           <a
-            href="https://wa.me/5521920235398"
-            target="_blank"
-            rel="noopener"
+            href={APP_CRIAR_CONTA_URL}
             className="inline-block border border-[#C16B45] text-[#C16B45] text-sm font-semibold px-6 py-2.5 rounded-full hover:bg-[#C16B45]/10 transition-colors no-underline"
             style={{ fontFamily: "var(--font-sans)" }}
           >
-            Falar sobre consultoria
+            Assinar só a plataforma
           </a>
         </div>
 
@@ -206,7 +163,7 @@ export default function PlanosSection() {
           className="text-center text-[#F2F0E9]/60 text-xs mt-8"
           style={{ fontFamily: "var(--font-sans)" }}
         >
-          14 dias de avaliação gratuita · Avisamos antes de cobrar · Cancele quando quiser
+          Diagnóstico pelo WhatsApp · Proposta sob medida · Condições em contrato
         </p>
       </div>
     </section>

@@ -10,15 +10,15 @@ import {
 const FAQS = [
   {
     id: "1",
-    question: "Preciso ter experiência em gestão financeira para usar?",
+    question: "Preciso ter experiência em gestão financeira?",
     answer:
-      "Não. O Método Estrato foi desenhado para donos de cafeteria que não são financistas. O sistema guia você camada por camada, com linguagem clara e sem jargão. A Estela traduz os números em recomendações práticas — você toma a decisão, ela prepara o caminho.",
+      "Não. Na Controladoria de Margem, a parte técnica fica com a equipe Método Estrato: fichas técnicas, cálculo do CMV e o laudo mensal. Você recebe as conclusões em linguagem clara, sem jargão — e continua tomando as decisões do seu negócio.",
   },
   {
     id: "2",
-    question: "Já uso uma planilha própria de DRE — preciso mesmo passar pelas primeiras camadas?",
+    question: "Já uso uma planilha própria de DRE. Por que contratar?",
     answer:
-      "Dá pra pular direto pro dashboard de resultado, mas ele vai repetir os mesmos números que já estão na sua planilha. O que muda é a origem do dado: sem o custo real de cada produto (Camada 01) e sem o fechamento diário (Camada 02) alimentando o sistema, o resultado continua sendo uma estimativa — só que agora bonita. As camadas existem justamente pra parar de estimar.",
+      "Porque a planilha mostra o resultado, mas não explica de onde ele vem. Sem o custo real de cada produto (Camada 01) e sem o fechamento diário (Camada 02), o resultado continua sendo uma estimativa. A equipe parte das fichas técnicas para mostrar quais produtos sustentam a sua margem e quais estão corroendo — e diz o que ajustar.",
   },
   {
     id: "3",
@@ -46,15 +46,15 @@ const FAQS = [
   },
   {
     id: "7",
-    question: "Posso cancelar quando quiser?",
+    question: "Como funciona a contratação?",
     answer:
-      "Sim. Sem fidelidade, sem multa, sem burocracia. Você cancela direto no painel a qualquer momento. Acreditamos que, se o sistema entrega valor, você fica. Se não entrega, você não deveria ser obrigado a pagar por ele.",
+      "Começa com um diagnóstico pelo WhatsApp. Depois dele, a equipe envia uma proposta com valor e condições, que ficam registrados em contrato. Não existe preço de tabela: o valor depende do tamanho da operação e do número de produtos.",
   },
   {
     id: "8",
-    question: "Preciso colocar o cartão de crédito para testar?",
+    question: "O que fica sob a minha responsabilidade?",
     answer:
-      "Sim, pedimos o cartão no cadastro para garantir que sua conta continue ativa sem interrupção. Mas você não paga nada nos 14 dias de teste, e avisamos por e-mail antes de qualquer cobrança — com tempo de sobra para cancelar, se for o caso, sem multa e sem burocracia.",
+      "No dia a dia, só o fechamento do caixa: faturamento e formas de pagamento, em cerca de 3 minutos. No começo, a equipe vai pedir as informações dos seus produtos para montar as fichas técnicas. Depois disso, o acompanhamento do CMV e o laudo mensal ficam com a equipe Método Estrato.",
   },
 ];
 
