@@ -54,7 +54,7 @@ const FAQS = [
 export default function FaqAccordion() {
   return (
     <section id="faq" aria-labelledby="faq-titulo" className="bg-paper hairline-top">
-      <Reveal className="max-w-3xl mx-auto px-6 py-16 md:py-24">
+      <Reveal className="max-w-3xl mx-auto px-6 py-24 md:py-32">
         <p className="eyebrow text-ink-muted mb-4">Perguntas</p>
         <h2 id="faq-titulo" className="text-ink mb-4">
           Dúvidas <em>frequentes.</em>

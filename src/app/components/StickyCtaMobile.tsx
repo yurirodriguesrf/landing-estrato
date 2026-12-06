@@ -56,7 +56,8 @@ export default function StickyCtaMobile() {
         rel="noopener noreferrer"
         className="btn btn-primary w-full"
       >
-        Quero um diagnóstico
+        <span>Quero um diagnóstico</span>
+        <span className="btn-arrow" aria-hidden="true">→</span>
       </a>
     </div>
   );

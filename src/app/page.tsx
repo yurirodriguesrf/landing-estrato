@@ -8,29 +8,31 @@ import FaqAccordion from "./components/FaqAccordion";
 import Reveal from "./components/RevealWrapper";
 import FooterWithModals from "./components/FooterWithModals";
 import StickyCtaMobile from "./components/StickyCtaMobile";
-import { WHATSAPP_DIAGNOSTICO_URL } from "./components/contato";
+import Cta from "./components/Cta";
+import PausaFoto from "./components/PausaFoto";
 
 function CtaFinal() {
   return (
-    <section aria-labelledby="cta-titulo" className="bg-surface hairline-top">
-      <Reveal className="max-w-3xl mx-auto px-6 py-20 md:py-28 text-center">
-        <h2 id="cta-titulo" className="text-ink mb-5">
-          Construa a base. Controle o resultado. <em>Cresça com estratégia.</em>
-        </h2>
-        <p className="text-ink-muted mb-8 mx-auto measure">
-          Você cuida do balcão. A equipe Método Estrato cuida da margem. Sem planilha, sem fim de mês surpresa.
-        </p>
-        <a
-          href={WHATSAPP_DIAGNOSTICO_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="btn btn-primary w-full sm:w-auto"
-        >
-          Quero um diagnóstico
-        </a>
-        <p className="mt-4 text-sm text-ink-muted">Conversa rápida no WhatsApp. Proposta somente após diagnóstico.</p>
-      </Reveal>
-    </section>
+    <>
+      <PausaFoto
+        src="/images/pausa-ficha.webp"
+        alt="Mãos pesando grãos de café em uma balança de precisão, ao lado de uma ficha técnica manuscrita"
+        aspect="4 / 3"
+        aspectDesktop="21 / 9"
+      />
+      <section aria-labelledby="cta-titulo" className="bg-surface">
+        <Reveal className="max-w-6xl mx-auto px-6 py-24 md:py-32">
+          <h2 id="cta-titulo" className="text-ink mb-6 max-w-3xl">
+            Construa a base. Controle o resultado. <em>Cresça com estratégia.</em>
+          </h2>
+          <p className="text-ink-muted mb-10 measure">
+            Você cuida do balcão. A equipe Método Estrato cuida da margem. Sem planilha, sem fim de mês surpresa.
+          </p>
+          <Cta />
+          <p className="mt-4 text-sm text-ink-muted">Conversa rápida no WhatsApp. Proposta somente após diagnóstico.</p>
+        </Reveal>
+      </section>
+    </>
   );
 }
 
@@ -41,6 +43,10 @@ export default function Page() {
       <main id="conteudo">
         <HeroSection />
         <DivisaoTrabalho />
+        <PausaFoto
+          src="/images/pausa-padaria.webp"
+          alt="Salão de uma padaria e cafeteria artesanal, com prateleiras de pães e clientes às mesas"
+        />
         <ComoFunciona />
         <EstelaSection />
         <PlanosSection />

@@ -48,7 +48,7 @@ export default function FooterWithModals() {
           </div>
         </div>
 
-        <div className="hairline-top max-w-6xl mx-auto px-6 py-5 text-center text-xs text-on-dark-muted">
+        <div className="hairline-top max-w-6xl mx-auto px-6 py-6 text-center text-xs text-on-dark-muted">
           © 2026 Método Estrato — Silverback Media Co. Todos os direitos reservados.
         </div>
       </footer>

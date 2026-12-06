@@ -9,24 +9,31 @@ const PASSOS = [
 
 export default function ComoFunciona() {
   return (
-    <section id="como-funciona" aria-labelledby="como-titulo" className="bg-paper hairline-top">
-      <Reveal className="max-w-6xl mx-auto px-6 py-16 md:py-24">
-        <p className="eyebrow text-ink-muted mb-4">Como funciona</p>
-        <h2 id="como-titulo" className="text-ink mb-12 md:mb-16 max-w-3xl">
-          Do diagnóstico ao primeiro laudo de margem.
-        </h2>
-        <ol className="list-none p-0 m-0">
-          {PASSOS.map(({ num, title, desc }) => (
-            <li
-              key={num}
-              className="hairline-top last:border-b last:border-hairline grid md:grid-cols-[96px_1fr_1.4fr] gap-x-8 gap-y-2 py-6 md:py-8"
-            >
-              <span className="eyebrow text-terracota pt-1.5">{num}</span>
-              <h3 className="font-serif text-xl md:text-2xl leading-snug text-ink">{title}</h3>
-              <p className="text-ink-muted">{desc}</p>
-            </li>
-          ))}
-        </ol>
+    <section id="como-funciona" aria-labelledby="como-titulo" className="bg-surface">
+      <Reveal className="max-w-6xl mx-auto px-6 py-24 md:py-32">
+        <div className="vline">
+          <p className="eyebrow vtick text-ink-muted mb-5">Como funciona</p>
+          <h2 id="como-titulo" className="text-ink mb-14 md:mb-16 max-w-3xl">
+            Do diagnóstico ao primeiro laudo de <em>margem.</em>
+          </h2>
+          <ol className="list-none p-0 m-0">
+            {PASSOS.map(({ num, title, desc }) => (
+              <li
+                key={num}
+                className="vtick hairline-top grid md:grid-cols-[140px_1fr_1.4fr] gap-x-8 gap-y-3 py-8 md:py-10"
+              >
+                <span className="font-serif italic text-5xl md:text-6xl leading-none text-terracota" aria-hidden="true">
+                  {num}
+                </span>
+                <h3 className="font-serif text-2xl leading-snug text-ink">
+                  <span className="sr-only">Passo {num}: </span>
+                  {title}
+                </h3>
+                <p className="text-ink-muted">{desc}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
       </Reveal>
     </section>
   );

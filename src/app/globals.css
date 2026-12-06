@@ -67,9 +67,16 @@ body {
 h1, .h1 {
   font-family: var(--font-playfair), Georgia, serif;
   font-weight: 400;
-  font-size: clamp(2.25rem, 5vw, 4.25rem);
-  line-height: 1.06;
-  letter-spacing: -0.02em;
+  font-size: clamp(2.65rem, 11vw, 4.5rem);
+  line-height: 0.98;
+  letter-spacing: -0.025em;
+}
+@media (min-width: 768px) {
+  h1, .h1 {
+    font-size: clamp(2.25rem, 5vw, 4.25rem);
+    line-height: 1.04;
+    letter-spacing: -0.02em;
+  }
 }
 h2, .h2 {
   font-family: var(--font-playfair), Georgia, serif;
@@ -116,39 +123,33 @@ h1 em, h2 em { font-style: italic; }
 }
 .skip-link:focus { top: 1rem; }
 
-/* ── Botões ──────────────────────────────────────────────────── */
+/* ── Botões (acabamento editorial) ───────────────────────────── */
 .btn {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
+  justify-content: space-between;
+  gap: 2rem;
   min-height: 48px;
-  padding: 0.75rem 1.5rem;
-  border-radius: 6px;
+  padding: 1rem 1.5rem;
+  border-radius: 2px;
   font-family: var(--font-inter), system-ui, sans-serif;
-  font-size: 1rem;
-  font-weight: 600;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
   line-height: 1.2;
   text-decoration: none;
   border: 1px solid transparent;
   transition: background-color 0.2s, color 0.2s, border-color 0.2s;
 }
+.btn-arrow { font-weight: 300; font-size: 1.125rem; line-height: 1; }
 .btn-primary {
   background: var(--accent-terracota);
   color: #fff;
 }
 .btn-primary:active { background: var(--accent-terracota-dark); }
-.btn-secondary {
-  background: transparent;
-  color: var(--ink-primary);
-  border-color: var(--hairline);
-}
-.btn-secondary:active { border-color: var(--ink-primary); }
 
-/* Hover só onde existe ponteiro de verdade (evita “toque preso” no iOS) */
 @media (hover: hover) {
   .btn-primary:hover { background: var(--accent-terracota-dark); }
-  .btn-secondary:hover { border-color: var(--ink-primary); }
   .link-quiet:hover { color: var(--accent-terracota); }
 }
 
@@ -156,6 +157,25 @@ h1 em, h2 em { font-style: italic; }
   color: var(--ink-primary);
   text-underline-offset: 3px;
 }
+
+/* ── Corte vertical mineral ──────────────────────────────────── */
+.vline {
+  --vpad: 1.5rem;
+  border-left: 1px solid var(--hairline);
+  padding-left: var(--vpad);
+}
+@media (min-width: 768px) { .vline { --vpad: 2.5rem; } }
+.vtick { position: relative; }
+.vtick::before {
+  content: "";
+  position: absolute;
+  left: calc(var(--vpad) * -1);
+  top: 0.75em;
+  width: 0.75rem;
+  height: 1px;
+  background: var(--ink-primary);
+}
+.on-dark .vtick::before { background: var(--ink-on-dark); }
 
 /* ── Linhas arquitetônicas ───────────────────────────────────── */
 .hairline-top { border-top: 1px solid var(--hairline); }
