@@ -17,7 +17,10 @@
   --hairline-dark: rgba(245, 242, 236, 0.16);
 
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --header-h: 64px;
+  --header-h: 56px;
+}
+@media (min-width: 768px) {
+  :root { --header-h: 64px; }
 }
 
 @theme inline {
@@ -67,9 +70,9 @@
 @layer components {
   /* Tipografia editorial */
   .h1 {
-    font-size: clamp(2.75rem, 11.5vw, 4.75rem);
-    line-height: 0.96;
-    letter-spacing: -0.03em;
+    font-size: clamp(2.25rem, 9.2vw, 4.75rem);
+    line-height: 1;
+    letter-spacing: -0.025em;
   }
   .h2 {
     font-size: clamp(2rem, 8vw, 3.25rem);
@@ -167,28 +170,30 @@
     position: sticky;
     top: var(--camada-top);
     z-index: var(--camada-z);
-    min-height: 440px;
-    border-top: 1px solid var(--hairline-dark);
+    min-height: 420px;
+    background: var(--bg-paper);
+    color: var(--ink-primary);
+    border: 1px solid var(--hairline);
+    border-top: 1px solid rgba(26, 25, 24, 0.28);
     border-radius: 2px;
-    background: var(--bg-obsidian);
-    color: var(--ink-on-dark);
+    box-shadow: 0 -10px 28px rgba(26, 25, 24, 0.06);
     overflow: hidden; /* no próprio elemento sticky, não nos ancestrais */
   }
+  .camada-head { height: 48px; }
   @media (min-width: 768px) {
-    .camada { min-height: 520px; }
+    .camada { min-height: 480px; }
+    .camada-head { height: 56px; }
   }
-  .camada-wrap {
-    --camada-top: 72px;
-  }
-  .camada:nth-child(1) { --camada-top: 72px; --camada-z: 10; }
-  .camada:nth-child(2) { --camada-top: 84px; --camada-z: 20; }
-  .camada:nth-child(3) { --camada-top: 96px; --camada-z: 30; }
-  .camada:nth-child(4) { --camada-top: 108px; --camada-z: 40; }
+  /* Degrau = altura da faixa de cabeçalho: cada título anterior segue 100% visível */
+  .camada:nth-child(1) { --camada-top: 56px; --camada-z: 10; }
+  .camada:nth-child(2) { --camada-top: 104px; --camada-z: 20; }
+  .camada:nth-child(3) { --camada-top: 152px; --camada-z: 30; }
+  .camada:nth-child(4) { --camada-top: 200px; --camada-z: 40; }
   @media (min-width: 768px) {
-    .camada:nth-child(1) { --camada-top: 88px; }
-    .camada:nth-child(2) { --camada-top: 104px; }
-    .camada:nth-child(3) { --camada-top: 120px; }
-    .camada:nth-child(4) { --camada-top: 136px; }
+    .camada:nth-child(1) { --camada-top: 80px; }
+    .camada:nth-child(2) { --camada-top: 136px; }
+    .camada:nth-child(3) { --camada-top: 192px; }
+    .camada:nth-child(4) { --camada-top: 248px; }
   }
 
   /* ── Medidor de profundidade ─────────────────────────────────── */

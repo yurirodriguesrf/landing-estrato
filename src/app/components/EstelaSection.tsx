@@ -4,10 +4,7 @@ import Reveal from "./RevealWrapper";
 function Artefato({ titulo, children }: { titulo: string; children: React.ReactNode }) {
   return (
     <article className="bg-obsidian-card border border-hairline-dark rounded-[2px] p-6 flex flex-col">
-      <div className="flex items-start justify-between gap-3 mb-6">
-        <h3 className="eyebrow text-accent-dark font-mono">{titulo}</h3>
-        <span className="font-mono text-[10px] tracking-[0.08em] text-on-dark-muted text-right">EXEMPLO ILUSTRATIVO</span>
-      </div>
+      <h3 className="eyebrow text-accent-dark font-mono mb-5">{titulo}</h3>
       {children}
     </article>
   );
@@ -36,10 +33,11 @@ export default function EstelaSection() {
         <h2 id="estela-titulo" className="text-[clamp(2.25rem,9vw,3.75rem)] leading-[1.04] tracking-[-0.02em] mb-6 max-w-3xl">
           A CFO de bolso que <em>vigia o seu caixa.</em>
         </h2>
-        <p className="measure text-on-dark-muted mb-14 md:mb-20">
+        <p className="measure text-on-dark-muted mb-10 md:mb-14">
           Ela cruza suas fichas técnicas com seus fechamentos e entrega decisões prontas no seu e-mail e no laudo mensal — antes do prejuízo aparecer.
         </p>
 
+        <p className="font-mono text-[11px] tracking-[0.08em] uppercase text-on-dark-muted mb-5">Exemplos ilustrativos de entregas reais</p>
         <div className="grid gap-5 md:grid-cols-3">
           <Artefato titulo="Alerta semanal de margem">
             <p className="font-mono text-[11px] tracking-[0.06em] text-on-dark-muted mb-3">DECISÃO DA SEMANA</p>

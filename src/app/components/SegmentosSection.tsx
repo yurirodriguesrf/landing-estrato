@@ -77,10 +77,10 @@ export default function SegmentosSection() {
                     role="region"
                     aria-labelledby={`seg-btn-${i}`}
                     hidden={!open}
-                    className="pb-8 pl-11"
+                    className="pb-8 pl-0 md:pl-11"
                   >
                     {/* Mobile: imagem dentro do painel */}
-                    <div className="relative w-full overflow-hidden bg-surface mb-6 md:hidden" style={{ aspectRatio: "4 / 3" }}>
+                    <div className="relative w-full overflow-hidden bg-surface mb-6 md:hidden aspect-[16/10]">
                       <Image src={s.img} alt={s.alt} fill loading="lazy" sizes="100vw" className="object-cover" />
                     </div>
                     <p className="text-ink-muted mb-5">{s.desc}</p>

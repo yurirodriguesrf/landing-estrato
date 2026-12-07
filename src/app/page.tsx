@@ -17,7 +17,7 @@ function Fechamento() {
   return (
     <section
       id="fechamento"
-      data-layer="FUNDAÇÃO"
+      data-layer="BASE"
       aria-labelledby="fechamento-titulo"
       className="bg-obsidian text-on-dark on-dark"
     >

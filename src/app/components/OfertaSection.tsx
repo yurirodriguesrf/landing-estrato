@@ -17,7 +17,7 @@ const ENTREGAS = [
 
 export default function OfertaSection() {
   return (
-    <section id="contratacao" data-layer="CONTRATAÇÃO" aria-labelledby="oferta-titulo" className="bg-surface">
+    <section id="contratacao" data-layer="PROPOSTA" aria-labelledby="oferta-titulo" className="bg-surface">
       <Reveal className="max-w-6xl mx-auto px-5 md:px-8 py-[88px] md:py-[136px]">
         <p className="eyebrow text-ink-muted mb-5">Como funciona a contratação</p>
         <h2 id="oferta-titulo" className="h2-lg text-ink mb-14 md:mb-20 max-w-3xl">

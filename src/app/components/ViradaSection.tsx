@@ -23,7 +23,7 @@ export default function ViradaSection() {
     <section id="virada" data-layer="SUPERFÍCIE" aria-labelledby="virada-titulo" className="bg-paper hairline-top">
       <Reveal className="max-w-6xl mx-auto px-5 md:px-8 py-20 md:py-[120px]">
         <p className="eyebrow text-ink-muted mb-5">A virada</p>
-        <h2 id="virada-titulo" className="h2 text-ink mb-14 md:mb-20 max-w-3xl">
+        <h2 id="virada-titulo" className="h2 text-ink mb-10 md:mb-20 max-w-3xl">
           Faturamento alto não é <em>sinônimo de lucro.</em>
         </h2>
 
@@ -31,7 +31,7 @@ export default function ViradaSection() {
           {ITENS.map(({ num, title, text }, i) => (
             <li
               key={num}
-              className={`py-8 md:py-12 ${i > 0 ? "border-t border-hairline md:border-t-0 md:border-l md:pl-8" : ""} ${i < 2 ? "md:pr-8" : ""}`}
+              className={`py-8 md:py-12 first:pt-2 md:first:pt-12 ${i > 0 ? "border-t border-hairline md:border-t-0 md:border-l md:pl-8" : ""} ${i < 2 ? "md:pr-8" : ""}`}
             >
               <span className="font-serif italic text-[2rem] leading-none text-accent block mb-4" aria-hidden="true">
                 {num}

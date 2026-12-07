@@ -5,7 +5,7 @@ const CAMADAS = [
   {
     num: "01",
     nome: "Operacional",
-    tag: "Feito pela equipe Estrato",
+    tag: "Equipe Estrato",
     desc: "Montamos as fichas técnicas reais dos seus produtos da Curva A, perdas de extração, rendimento e histórico de insumos.",
     tags: ["Fornecedores", "Insumos com histórico de custo", "Fichas técnicas", "Parâmetros de extração"],
     img: "/images/camada-01-operacional.webp",
@@ -14,7 +14,7 @@ const CAMADAS = [
   {
     num: "02",
     nome: "Financeiro",
-    tag: "Sua única rotina: 3 min/dia",
+    tag: "3 min por dia",
     desc: "Você só lança o fechamento diário (faturamento e formas de pagamento). Nós organizamos despesas, CMV e DRE gerencial.",
     tags: ["Fechamento diário", "Formas de pagamento", "Despesas por categoria", "DRE gerencial"],
     img: "/images/camada-02-financeiro.webp",
@@ -23,7 +23,7 @@ const CAMADAS = [
   {
     num: "03",
     nome: "Resultado",
-    tag: "Inteligência Estela + equipe",
+    tag: "Estela + equipe",
     desc: "Monitoramento contínuo do CMV real, alertas quando um insumo sobe e laudo mensal mostrando exatamente onde o lucro está vazando.",
     tags: ["CMV real", "Alertas automáticos", "Laudo mensal", "Insights semanais"],
     img: "/images/camada-03-resultado.webp",
@@ -56,44 +56,51 @@ export default function CamadasSection() {
       </div>
 
       {/* Painéis empilháveis — nenhum ancestral tem overflow, para o sticky funcionar no iOS */}
-      <div className="max-w-6xl mx-auto px-5 md:px-8 pb-24 md:pb-[136px]">
+      <div className="max-w-6xl mx-auto px-5 md:px-8 pb-24 md:pb-[136px] flex flex-col gap-8 md:gap-12">
         {CAMADAS.map(({ num, nome, tag, desc, tags, img, alt }) => (
           <article key={num} className="camada" data-layer={`CAMADA ${num}`} aria-labelledby={`camada-${num}`}>
-            <Image
-              src={img}
-              alt={alt}
-              fill
-              loading="lazy"
-              sizes="(min-width: 1152px) 1088px, 100vw"
-              className="object-cover"
-            />
-            <div
-              className="absolute inset-0"
-              aria-hidden="true"
-              style={{ background: "linear-gradient(180deg, rgba(22,21,20,0.62) 0%, rgba(22,21,20,0.92) 100%)" }}
-            />
-            <div className="relative z-10 flex flex-col justify-between gap-10 min-h-[440px] md:min-h-[520px] p-6 md:p-12">
-              <div className="flex items-start justify-between gap-4">
-                <span className="font-serif text-[3rem] md:text-[4.5rem] leading-none text-accent-dark" aria-hidden="true">
+            {/* Faixa de cabeçalho fixa: 48px (mobile) / 56px (desktop) = degrau do sticky */}
+            <div className="camada-head flex items-center justify-between gap-4 px-6 md:px-10 border-b border-hairline">
+              <div className="flex items-baseline gap-3 min-w-0">
+                <span className="font-mono text-xs text-accent" aria-hidden="true">
                   {num}
                 </span>
-                <span className="eyebrow text-on-dark-muted text-right max-w-[16ch] md:max-w-none pt-2">{tag}</span>
-              </div>
-              <div>
-                <h3 id={`camada-${num}`} className="text-[2rem] md:text-5xl leading-[1.05] tracking-[-0.02em] mb-4">
+                <h3 id={`camada-${num}`} className="font-serif text-lg md:text-xl text-ink leading-none m-0">
                   <span className="sr-only">Camada {num}: </span>
                   {nome}
                 </h3>
-                <p className="m-0 max-w-[52ch] text-on-dark">{desc}</p>
               </div>
-              <ul className="list-none p-0 m-0 font-mono text-[11px] tracking-[0.06em] text-on-dark-muted flex flex-wrap gap-x-2 gap-y-1">
-                {tags.map((t, k) => (
-                  <li key={t}>
-                    {t}
-                    {k < tags.length - 1 && <span aria-hidden="true"> ·</span>}
-                  </li>
-                ))}
-              </ul>
+              <span className="eyebrow text-ink-muted text-right whitespace-nowrap">{tag}</span>
+            </div>
+
+            <div className="grid md:grid-cols-12">
+              {/* Foto limpa, sem overlay */}
+              <div className="relative w-full overflow-hidden bg-surface aspect-[16/10] md:aspect-auto md:min-h-[420px] md:col-span-6">
+                <Image
+                  src={img}
+                  alt={alt}
+                  fill
+                  loading="lazy"
+                  sizes="(min-width: 1152px) 544px, (min-width: 768px) 50vw, 100vw"
+                  className="object-cover"
+                />
+              </div>
+              <div className="md:col-span-6 p-6 md:p-10 flex flex-col justify-between gap-8">
+                <div>
+                  <span className="block font-serif italic text-4xl md:text-6xl text-accent leading-none mb-5" aria-hidden="true">
+                    {num}
+                  </span>
+                  <p className="m-0 max-w-[44ch] text-ink-muted">{desc}</p>
+                </div>
+                <ul className="list-none p-0 m-0 border-t border-hairline pt-4 font-mono text-[11px] tracking-[0.06em] text-ink-muted flex flex-wrap gap-x-2 gap-y-1">
+                  {tags.map((t, k) => (
+                    <li key={t}>
+                      {t}
+                      {k < tags.length - 1 && <span aria-hidden="true"> ·</span>}
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
           </article>
         ))}

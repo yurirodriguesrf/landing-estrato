@@ -66,25 +66,25 @@ export default function Modal({ id, title, isOpen, onClose, children }: ModalPro
       aria-labelledby={`${id}-titulo`}
       onClick={(e) => e.target === e.currentTarget && onClose()}
     >
-      <div ref={dialogRef} className="bg-[#15171A] rounded-lg max-w-2xl w-full max-h-[85vh] flex flex-col overflow-hidden">
-        <div className="p-6 border-b border-[#262B2E] flex-shrink-0">
+      <div ref={dialogRef} className="bg-obsidian border border-hairline-dark rounded-[2px] on-dark max-w-2xl w-full max-h-[85vh] flex flex-col overflow-hidden">
+        <div className="p-6 border-b border-hairline-dark flex-shrink-0">
           <div className="flex items-start justify-between gap-4">
             <div>
               <div
-                className="text-[#C16B45] text-xs font-semibold uppercase tracking-widest mb-1"
+                className="text-accent-dark text-xs font-semibold uppercase tracking-widest mb-1"
                 style={{ fontFamily: "var(--font-mono)" }}
               >
                 Documento legal
               </div>
               <h2
-                className="text-[#F2F0E9] text-xl font-semibold"
+                className="text-on-dark text-xl font-semibold"
                 id={`${id}-titulo`}
                 style={{ fontFamily: "var(--font-serif)" }}
               >
                 {title}
               </h2>
               <p
-                className="text-[#F2F0E9]/50 text-xs mt-1"
+                className="text-on-dark-muted text-xs mt-1"
                 style={{ fontFamily: "var(--font-sans)" }}
               >
                 Última atualização: julho de 2026
@@ -94,14 +94,14 @@ export default function Modal({ id, title, isOpen, onClose, children }: ModalPro
               ref={closeBtnRef}
               onClick={onClose}
               aria-label="Fechar"
-              className="text-[#F2F0E9]/50 hover:text-[#F2F0E9] text-2xl leading-none transition-colors flex-shrink-0 mt-1"
+              className="text-on-dark-muted hover:text-on-dark text-2xl leading-none transition-colors flex-shrink-0 min-w-12 min-h-12 flex items-center justify-center"
             >
               ×
             </button>
           </div>
         </div>
         <div
-          className="overflow-y-auto p-6 text-[#F2F0E9]/80 text-sm leading-relaxed flex-1"
+          className="overflow-y-auto p-6 text-on-dark-muted text-sm leading-relaxed flex-1"
           style={{ fontFamily: "var(--font-sans)" }}
         >
           {children}
