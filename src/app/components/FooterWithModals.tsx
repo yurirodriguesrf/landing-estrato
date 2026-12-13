@@ -2,132 +2,300 @@
 
 import { useState, useCallback } from "react";
 import Modal from "./Modal";
+import { EstratoMark } from "./BrandMarks";
+import {
+  APP_ENTRAR_URL,
+  WHATSAPP_DIAGNOSTICO_URL,
+  trackWhatsAppClick,
+} from "./contato";
 
 export default function FooterWithModals() {
-  const [openModal, setOpenModal] = useState<"termos" | "privacidade" | null>(null);
+  const [openModal, setOpenModal] = useState<"termos" | "privacidade" | null>(
+    null
+  );
   const close = useCallback(() => setOpenModal(null), []);
 
   return (
     <>
-      <footer className="bg-obsidian text-on-dark on-dark border-t border-hairline-dark">
-        <div className="max-w-6xl mx-auto px-5 md:px-8 py-12 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-8">
-          <div>
-            <p className="font-serif text-xl mb-2">Método Estrato</p>
-            <p className="text-sm text-on-dark-muted">
-              Arquitetura de Lucro para cafeterias e confeitarias.
-            </p>
+      <footer
+        data-theme="dark"
+        className="bg-obsidian text-on-dark on-dark border-t border-hairline-dark"
+      >
+        <div className="arch-shell py-14 flex flex-col md:flex-row items-start md:items-center justify-between gap-10">
+          <div className="flex items-start gap-4">
+            <EstratoMark size={34} />
+            <div>
+              <p className="font-serif text-xl leading-tight mb-1">
+                Método Estrato
+              </p>
+              <p className="text-sm text-on-dark-muted m-0">
+                Arquitetura de Lucro para cafeterias, confeitarias e padarias artesanais.
+              </p>
+            </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-1">
+          <div className="flex flex-wrap items-center gap-x-7 gap-y-2">
             {[
               { label: "Termos de uso", action: () => setOpenModal("termos") },
-              { label: "Política de privacidade", action: () => setOpenModal("privacidade") },
+              {
+                label: "Política de privacidade",
+                action: () => setOpenModal("privacidade"),
+              },
             ].map(({ label, action }) => (
               <button
                 key={label}
+                type="button"
                 onClick={action}
-                className="min-h-[48px] text-sm text-on-dark-muted cursor-pointer bg-transparent border-0 p-0 underline underline-offset-4"
+                className="min-h-[48px] text-sm text-on-dark-muted hover:text-on-dark transition-colors cursor-pointer bg-transparent border-0 p-0 underline underline-offset-4"
               >
                 {label}
               </button>
             ))}
             <a
+              href={APP_ENTRAR_URL}
+              className="inline-flex items-center min-h-[48px] text-sm text-on-dark-muted hover:text-on-dark transition-colors underline underline-offset-4"
+            >
+              Área do cliente
+            </a>
+            <a
               href="mailto:contato@metodoestrato.com"
-              className="inline-flex items-center min-h-[48px] text-sm text-on-dark-muted underline underline-offset-4"
+              className="inline-flex items-center min-h-[48px] text-sm text-on-dark-muted hover:text-on-dark transition-colors underline underline-offset-4"
             >
               Contato
             </a>
             <a
-              href="https://wa.me/5521920235398"
+              href={WHATSAPP_DIAGNOSTICO_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center min-h-[48px] text-sm text-on-dark-muted underline underline-offset-4"
+              onClick={() => trackWhatsAppClick("footer")}
+              className="inline-flex items-center min-h-[48px] text-sm text-on-dark-muted hover:text-on-dark transition-colors underline underline-offset-4"
             >
               WhatsApp
             </a>
           </div>
         </div>
 
-        <div className="hairline-top max-w-6xl mx-auto px-5 md:px-8 py-6 text-center text-xs text-on-dark-muted">
-          © 2026 Método Estrato — Silverback Media Co. Todos os direitos reservados.
+        <div className="hairline-top">
+          <div className="arch-shell py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-on-dark-muted">
+            <span>
+              © 2026 Método Estrato — Silverback Media Co. Todos os direitos reservados.
+            </span>
+            <span className="font-mono text-[10.5px] uppercase tracking-[0.08em]">
+              DIREÇÃO: YURI RODRIGUES · BRASIL
+            </span>
+          </div>
         </div>
       </footer>
 
-      {/* Termos Modal */}
+      {/* Termos de Uso — Atualizados para Arquitetura de Lucro + Asaas (PIX/Cartão) */}
       <Modal
         id="modal-termos"
         title="Termos de Uso"
         isOpen={openModal === "termos"}
         onClose={close}
       >
-        <p>Ao criar uma conta e utilizar o Método Estrato, você concorda com os termos descritos neste documento. Leia com atenção.</p>
-        <h2 className="text-on-dark font-semibold mt-5 mb-2" style={{ fontFamily: "var(--font-sans)" }}>1. Sobre o serviço</h2>
-        <p>O Método Estrato é um sistema de gestão em camadas desenvolvido pela Silverback Media Co., voltado para cafeterias, docerias, padarias artesanais e negócios de alimentação. O sistema oferece controle operacional, financeiro, análise de resultados e ferramentas de crescimento.</p>
-        <h2 className="text-on-dark font-semibold mt-5 mb-2" style={{ fontFamily: "var(--font-sans)" }}>2. Conta e acesso</h2>
-        <p>Você é responsável pela segurança das suas credenciais de acesso. Não compartilhe sua senha. Caso identifique uso não autorizado da sua conta, entre em contato imediatamente pelo e-mail <a href="mailto:contato@metodoestrato.com" className="text-accent-dark no-underline hover:underline">contato@metodoestrato.com</a>.</p>
-        <h2 className="text-on-dark font-semibold mt-5 mb-2" style={{ fontFamily: "var(--font-sans)" }}>3. Planos e pagamento</h2>
-        <p>O Método Estrato oferece um período de avaliação gratuita de 14 dias. O cartão de crédito é solicitado no momento do cadastro para garantir a continuidade do serviço, mas nenhuma cobrança é feita durante o período gratuito. Você será avisado por e-mail com antecedência antes da primeira cobrança e poderá cancelar a qualquer momento antes dela, sem custo. Caso não haja cancelamento, a assinatura do plano escolhido passa a ser cobrada automaticamente ao fim do período gratuito, pelos valores vigentes exibidos na tela de assinatura no momento da contratação.</p>
-        <p className="mt-2">Os pagamentos são processados com segurança pelo Asaas. Não armazenamos dados de cartão de crédito.</p>
-        <h2 className="text-on-dark font-semibold mt-5 mb-2" style={{ fontFamily: "var(--font-sans)" }}>4. Cancelamento</h2>
-        <p>Você pode cancelar sua assinatura a qualquer momento diretamente no painel, sem multa ou burocracia. O acesso permanece ativo até o fim do período já pago. Não há reembolso proporcional por dias não utilizados.</p>
-        <h2 className="text-on-dark font-semibold mt-5 mb-2" style={{ fontFamily: "var(--font-sans)" }}>5. Dados e privacidade</h2>
-        <p>O tratamento dos seus dados pessoais é regido pela nossa{" "}
+        <p>
+          Estes Termos de Uso regulam o acesso institucional a{" "}
+          <strong>assine.metodoestrato.com</strong> e estabelecem as diretrizes gerais do serviço de{" "}
+          <strong>Arquitetura de Lucro — Método Estrato</strong>, operado pela Silverback Media Co.
+        </p>
+
+        <h2
+          className="text-on-dark font-semibold mt-5 mb-2"
+          style={{ fontFamily: "var(--font-sans)" }}
+        >
+          1. Natureza do serviço
+        </h2>
+        <p>
+          A Arquitetura de Lucro é um serviço continuado de estruturação operacional, engenharia de fichas técnicas da Curva A, monitoramento de CMV e orientação mensal assistida pela inteligência analítica Estela, apoiado pela infraestrutura tecnológica do Método Estrato.
+        </p>
+
+        <h2
+          className="text-on-dark font-semibold mt-5 mb-2"
+          style={{ fontFamily: "var(--font-sans)" }}
+        >
+          2. Diagnóstico, proposta e contratação
+        </h2>
+        <p>
+          Esta página institucional não realiza cobrança automática nem oferta período de teste gratuito para o serviço acompanhado. A contratação ocorre mediante diagnóstico prévio via WhatsApp, apresentação de proposta comercial sob medida e assinatura de contrato específico detalhando escopo, prazos, responsabilidades e valores. Para usuários que optarem pela modalidade autônoma (self-service) em{" "}
+          <span className="text-on-dark">metodoestrato.com</span>, aplicam-se as condições exibidas no fluxo próprio da plataforma.
+        </p>
+
+        <h2
+          className="text-on-dark font-semibold mt-5 mb-2"
+          style={{ fontFamily: "var(--font-sans)" }}
+        >
+          3. Pagamentos recorrentes (Asaas)
+        </h2>
+        <p>
+          As mensalidades recorrentes previstas em contrato são gerenciadas e processadas por meio da instituição de pagamento homologada{" "}
+          <strong>Asaas</strong>, exclusivamente nas modalidades <strong>PIX ou cartão de crédito</strong>, conforme opção definida na formalização contratual. O Método Estrato não armazena números completos nem códigos de segurança de cartões de crédito em servidores próprios.
+        </p>
+
+        <h2
+          className="text-on-dark font-semibold mt-5 mb-2"
+          style={{ fontFamily: "var(--font-sans)" }}
+        >
+          4. Confidencialidade e acesso
+        </h2>
+        <p>
+          Todas as receitas, fichas técnicas, listas de fornecedores e informações financeiras compartilhadas pelo contratante são tratadas sob sigilo comercial. As credenciais individuais de acesso ao ambiente do cliente são pessoais e intransferíveis; qualquer suspeita de acesso indevido deve ser comunicada imediatamente a{" "}
+          <a
+            href="mailto:contato@metodoestrato.com"
+            className="text-accent-dark no-underline hover:underline"
+          >
+            contato@metodoestrato.com
+          </a>
+          .
+        </p>
+
+        <h2
+          className="text-on-dark font-semibold mt-5 mb-2"
+          style={{ fontFamily: "var(--font-sans)" }}
+        >
+          5. Vigência e rescisão
+        </h2>
+        <p>
+          As condições de vigência, aviso prévio, adimplência e encerramento contratual seguem o instrumento firmado entre as partes no momento da contratação sob medida.
+        </p>
+
+        <h2
+          className="text-on-dark font-semibold mt-5 mb-2"
+          style={{ fontFamily: "var(--font-sans)" }}
+        >
+          6. Limitação de escopo técnico
+        </h2>
+        <p>
+          O Método Estrato atua na controladoria gerencial de margem e engenharia de cardápio, não substituindo a escrituração contábil, fiscal ou jurídica obrigatória prestada por contador habilitado. As análises geradas pela Estela e pela equipe dependem da veracidade dos fechamentos diários e documentos fiscais fornecidos pela operação contratante.
+        </p>
+
+        <h2
+          className="text-on-dark font-semibold mt-5 mb-2"
+          style={{ fontFamily: "var(--font-sans)" }}
+        >
+          7. Privacidade e contato
+        </h2>
+        <p>
+          O tratamento de dados pessoais segue a nossa{" "}
           <button
+            type="button"
             onClick={() => setOpenModal("privacidade")}
             className="text-accent-dark hover:underline cursor-pointer bg-transparent border-0 p-0 inline"
             style={{ fontFamily: "var(--font-sans)" }}
           >
             Política de Privacidade
           </button>
-          . Não vendemos nem compartilhamos seus dados com terceiros para fins comerciais.
+          . Dúvidas podem ser encaminhadas para{" "}
+          <a
+            href="mailto:contato@metodoestrato.com"
+            className="text-accent-dark no-underline hover:underline"
+          >
+            contato@metodoestrato.com
+          </a>
+          .
         </p>
-        <h2 className="text-on-dark font-semibold mt-5 mb-2" style={{ fontFamily: "var(--font-sans)" }}>6. Limitação de responsabilidade</h2>
-        <p>O Método Estrato é uma ferramenta de gestão e não substitui a orientação de um contador ou consultor financeiro. As análises geradas pela Estela (IA) são baseadas nos dados inseridos pelo usuário e têm caráter informativo.</p>
-        <h2 className="text-on-dark font-semibold mt-5 mb-2" style={{ fontFamily: "var(--font-sans)" }}>7. Alterações nestes termos</h2>
-        <p>Podemos atualizar estes termos periodicamente. Notificaremos usuários ativos sobre mudanças relevantes por e-mail com pelo menos 15 dias de antecedência.</p>
-        <h2 className="text-on-dark font-semibold mt-5 mb-2" style={{ fontFamily: "var(--font-sans)" }}>8. Contato</h2>
-        <p>Dúvidas sobre estes termos? Escreva para <a href="mailto:contato@metodoestrato.com" className="text-accent-dark no-underline hover:underline">contato@metodoestrato.com</a>.</p>
       </Modal>
 
-      {/* Privacidade Modal */}
+      {/* Política de Privacidade — Conformidade LGPD real (Meta Pixel + Asaas + Anthropic + Resend) */}
       <Modal
         id="modal-privacidade"
         title="Política de Privacidade"
         isOpen={openModal === "privacidade"}
         onClose={close}
       >
-        <p>Esta política descreve como a Silverback Media Co. coleta, usa e protege as informações pessoais dos usuários do Método Estrato, em conformidade com a Lei Geral de Proteção de Dados (LGPD — Lei 13.709/2018).</p>
-        <h2 className="text-on-dark font-semibold mt-5 mb-2" style={{ fontFamily: "var(--font-sans)" }}>1. Dados que coletamos</h2>
+        <p>
+          Esta Política descreve como a Silverback Media Co. (&ldquo;Método Estrato&rdquo;) coleta, utiliza e protege dados pessoais e informações operacionais, em conformidade com a Lei Geral de Proteção de Dados (LGPD — Lei nº 13.709/2018).
+        </p>
+
+        <h2
+          className="text-on-dark font-semibold mt-5 mb-2"
+          style={{ fontFamily: "var(--font-sans)" }}
+        >
+          1. Dados coletados
+        </h2>
         <ul className="list-disc pl-5 flex flex-col gap-1">
-          <li><strong>Dados de cadastro:</strong> nome, e-mail e senha.</li>
-          <li><strong>Dados fiscais:</strong> CPF ou CNPJ, coletados apenas no momento da contratação de um plano pago, processados pelo Asaas.</li>
-          <li><strong>Dados operacionais:</strong> produtos, insumos, fichas técnicas, fechamentos diários e demais informações inseridas por você no sistema.</li>
-          <li><strong>Dados de uso:</strong> informações técnicas sobre como você utiliza o sistema (páginas acessadas, horários, dispositivo), usadas para melhorar a experiência.</li>
+          <li>
+            <strong>Navegação nesta página institucional:</strong> eventos técnicos de visita e clique nos botões de atendimento para mensuração de campanhas (como endereço IP, navegador, página visualizada e clique de contato).
+          </li>
+          <li>
+            <strong>Atendimento comercial (WhatsApp/e-mail):</strong> nome, telefone, nome do estabelecimento e informações voluntariamente informadas durante o diagnóstico.
+          </li>
+          <li>
+            <strong>Execução contratual e faturamento:</strong> dados cadastrais e fiscais (CPF/CNPJ) necessários à emissão do contrato e gestão de cobranças recorrentes via PIX ou cartão pelo Asaas, além dos dados operacionais (insumos, fichas técnicas e fechamentos diários) na plataforma.
+          </li>
         </ul>
-        <h2 className="text-on-dark font-semibold mt-5 mb-2" style={{ fontFamily: "var(--font-sans)" }}>2. Como usamos seus dados</h2>
+
+        <h2
+          className="text-on-dark font-semibold mt-5 mb-2"
+          style={{ fontFamily: "var(--font-sans)" }}
+        >
+          2. Finalidades do tratamento
+        </h2>
         <ul className="list-disc pl-5 flex flex-col gap-1">
-          <li>Operar e melhorar o serviço.</li>
-          <li>Gerar análises e insights da Estela (IA), baseados nos dados que você inseriu.</li>
-          <li>Processar pagamentos e emitir cobranças, através do Asaas.</li>
-          <li>Enviar comunicações sobre o serviço (insights semanais, laudos mensais, avisos importantes).</li>
+          <li>Realizar o diagnóstico comercial e elaborar propostas sob medida.</li>
+          <li>Executar o acompanhamento de CMV, fichas técnicas, alertas semanais e laudos mensais da Estela.</li>
+          <li>Gerenciar pagamentos recorrentes e controle de adimplência contratual.</li>
+          <li>Mensurar a eficácia de anúncios institucionais divulgados pela marca.</li>
         </ul>
-        <h2 className="text-on-dark font-semibold mt-5 mb-2" style={{ fontFamily: "var(--font-sans)" }}>3. Compartilhamento de dados</h2>
-        <p>Não vendemos seus dados. Compartilhamos informações apenas com:</p>
+
+        <h2
+          className="text-on-dark font-semibold mt-5 mb-2"
+          style={{ fontFamily: "var(--font-sans)" }}
+        >
+          3. Operadores e compartilhamento controlado
+        </h2>
+        <p>Não comercializamos dados pessoais nem receitas de clientes. Compartilhamos apenas o estritamente necessário com operadores homologados:</p>
         <ul className="list-disc pl-5 mt-2 flex flex-col gap-1">
-          <li><strong>Asaas:</strong> processamento de pagamentos.</li>
-          <li><strong>Anthropic:</strong> processamento das análises da Estela, sem armazenamento permanente dos seus dados pela Anthropic.</li>
-          <li><strong>Resend:</strong> envio de e-mails transacionais.</li>
+          <li>
+            <strong>Asaas Gestão Financeira Instituição de Pagamento S.A.:</strong> processamento seguro de cobranças recorrentes via PIX e cartão de crédito e verificação de adimplência.
+          </li>
+          <li>
+            <strong>Meta Platforms, Inc. (Meta Pixel):</strong> mensuração agregada de tráfego e eventos de clique comercial nesta landing page (nenhum dado financeiro ou ficha técnica do cliente é enviado à Meta).
+          </li>
+          <li>
+            <strong>Anthropic:</strong> processamento analítico das leituras da Estela na operação contratada, sem uso para treinamento público de modelos.
+          </li>
+          <li>
+            <strong>Resend &amp; infraestrutura em nuvem (Supabase/AWS):</strong> envio de alertas/laudos transacionais e armazenamento criptografado.
+          </li>
         </ul>
-        <h2 className="text-on-dark font-semibold mt-5 mb-2" style={{ fontFamily: "var(--font-sans)" }}>4. Armazenamento e segurança</h2>
-        <p>Seus dados são armazenados em servidores seguros (Supabase/AWS). Utilizamos criptografia em trânsito (HTTPS) e em repouso. Realizamos backups periódicos para prevenir perda de informações.</p>
-        <h2 className="text-on-dark font-semibold mt-5 mb-2" style={{ fontFamily: "var(--font-sans)" }}>5. Seus direitos (LGPD)</h2>
-        <p>Você tem direito a confirmar a existência de tratamento dos seus dados, acessar, corrigir, eliminar ou solicitar a portabilidade dos seus dados. Para exercer qualquer um desses direitos, entre em contato por <a href="mailto:contato@metodoestrato.com" className="text-accent-dark no-underline hover:underline">contato@metodoestrato.com</a>.</p>
-        <h2 className="text-on-dark font-semibold mt-5 mb-2" style={{ fontFamily: "var(--font-sans)" }}>6. Cookies</h2>
-        <p>Utilizamos cookies essenciais para o funcionamento do sistema (sessão de login). Não utilizamos cookies de rastreamento publicitário.</p>
-        <h2 className="text-on-dark font-semibold mt-5 mb-2" style={{ fontFamily: "var(--font-sans)" }}>7. Retenção de dados</h2>
-        <p>Seus dados operacionais são mantidos enquanto sua conta estiver ativa. Após o cancelamento, os dados são retidos por 90 dias e então eliminados, salvo obrigação legal em contrário.</p>
-        <h2 className="text-on-dark font-semibold mt-5 mb-2" style={{ fontFamily: "var(--font-sans)" }}>8. Contato e DPO</h2>
-        <p>Para questões relacionadas à privacidade dos seus dados, entre em contato pelo e-mail <a href="mailto:contato@metodoestrato.com" className="text-accent-dark no-underline hover:underline">contato@metodoestrato.com</a>.</p>
+
+        <h2
+          className="text-on-dark font-semibold mt-5 mb-2"
+          style={{ fontFamily: "var(--font-sans)" }}
+        >
+          4. Cookies e tecnologias de mensuração
+        </h2>
+        <p>
+          Nesta página institucional utilizamos o Meta Pixel para registrar visualizações de página (<code>PageView</code>) e cliques de início de atendimento (<code>Contact</code>), com base no legítimo interesse de mensuração publicitária. Você pode bloquear cookies e rastreadores a qualquer momento nas configurações do seu navegador ou nas preferências de anúncios da sua conta Meta. Na plataforma operacional autenticada, utilizamos apenas cookies estritamente essenciais de sessão.
+        </p>
+
+        <h2
+          className="text-on-dark font-semibold mt-5 mb-2"
+          style={{ fontFamily: "var(--font-sans)" }}
+        >
+          5. Segurança e retenção
+        </h2>
+        <p>
+          Adotamos criptografia em trânsito (HTTPS/TLS) e em repouso, controle estrito de acesso e backups regulares. Os dados operacionais permanecem armazenados durante a vigência contratual e por até 90 dias após o encerramento para exportação pelo cliente, salvo obrigações legais ou fiscais de guarda.
+        </p>
+
+        <h2
+          className="text-on-dark font-semibold mt-5 mb-2"
+          style={{ fontFamily: "var(--font-sans)" }}
+        >
+          6. Direitos do titular (LGPD) e contato
+        </h2>
+        <p>
+          Você pode solicitar confirmação de tratamento, acesso, correção, anonimização, portabilidade ou eliminação de dados pessoais a qualquer momento pelo e-mail{" "}
+          <a
+            href="mailto:contato@metodoestrato.com"
+            className="text-accent-dark no-underline hover:underline"
+          >
+            contato@metodoestrato.com
+          </a>
+          .
+        </p>
       </Modal>
     </>
   );

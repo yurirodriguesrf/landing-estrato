@@ -1,10 +1,8 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import Script from "next/script";
 import "./globals.css";
 
-// Fontes hospedadas no próprio projeto (variáveis, só o subconjunto latino):
-// sem requisição ao Google no build nem no navegador.
 const playfair = localFont({
   src: [
     { path: "./fonts/playfair-normal.woff2", weight: "400 900", style: "normal" },
@@ -28,26 +26,37 @@ const jetbrainsMono = localFont({
   display: "swap",
 });
 
+export const viewport: Viewport = {
+  themeColor: "#F5F2EC",
+};
+
 export const metadata: Metadata = {
   title: "Método Estrato — Arquitetura de Lucro para Cafeterias e Confeitarias",
   description:
-    "Arquitetura de Lucro para cafeterias, confeitarias e padarias artesanais: a equipe Método Estrato constrói as fichas técnicas, acompanha o CMV real e entrega o plano mensal de decisões. Você só fecha o caixa do dia. Proposta após diagnóstico.",
+    "A equipe Método Estrato constrói suas fichas técnicas da Curva A, monitora o CMV real e entrega decisões prontas todo mês com a Estela. Você cuida do balcão e só fecha o caixa em 3 minutos.",
   robots: { index: true, follow: true },
   metadataBase: new URL("https://assine.metodoestrato.com"),
   alternates: { canonical: "/" },
   openGraph: {
-    title: "Método Estrato — Arquitetura de Lucro para Cafeterias",
+    title: "Método Estrato — Arquitetura de Lucro para Cafeterias e Confeitarias",
     description:
-      "A equipe Método Estrato constrói as fichas técnicas, acompanha o CMV e entrega a decisão pronta todo mês. Você só fecha o caixa do dia.",
+      "A equipe cuida do seu lucro. Você cuida do balcão. Fichas técnicas da Curva A, CMV vivo e direção mensal sob medida.",
     type: "website",
     url: "https://assine.metodoestrato.com",
-    images: [{ url: "/og-image.png" }],
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "Método Estrato — Arquitetura de Lucro para Cafeterias e Confeitarias",
+      },
+    ],
     locale: "pt_BR",
     siteName: "Método Estrato",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Método Estrato — Arquitetura de Lucro para Cafeterias",
+    title: "Método Estrato — Arquitetura de Lucro para Cafeterias e Confeitarias",
     description: "A equipe cuida do seu lucro. Você cuida do balcão.",
     images: ["/og-image.png"],
   },
@@ -68,7 +77,6 @@ export default function RootLayout({
       className={`${playfair.variable} ${inter.variable} ${jetbrainsMono.variable}`}
     >
       <head>
-        <meta name="theme-color" content="#F5F2EC" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -76,12 +84,19 @@ export default function RootLayout({
               "@context": "https://schema.org",
               "@type": "Service",
               name: "Arquitetura de Lucro — Método Estrato",
-              serviceType: "Arquitetura de lucro e controle de CMV",
+              serviceType: "Controladoria de margem, engenharia de cardápio e gestão de CMV",
               description:
-                "Serviço de Arquitetura de Lucro para cafeterias, confeitarias, padarias artesanais e bistrôs: a equipe Método Estrato constrói as fichas técnicas, acompanha o CMV real e entrega o plano mensal de decisões. Proposta após diagnóstico.",
+                "Serviço de Arquitetura de Lucro para cafeterias de especialidade, confeitarias, padarias de fermentação natural e bistrôs: fichas técnicas da Curva A, monitoramento vivo de CMV e laudo mensal executivo com a Estela.",
               url: "https://assine.metodoestrato.com",
               areaServed: "BR",
-              provider: { "@type": "Organization", name: "Silverback Media Co." },
+              provider: {
+                "@type": "Organization",
+                name: "Método Estrato — Silverback Media Co.",
+                founder: {
+                  "@type": "Person",
+                  name: "Yuri Rodrigues",
+                },
+              },
             }),
           }}
         />
@@ -102,6 +117,7 @@ export default function RootLayout({
           `}
         </Script>
         <noscript>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             height={1}
             width={1}

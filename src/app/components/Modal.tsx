@@ -87,7 +87,7 @@ export default function Modal({ id, title, isOpen, onClose, children }: ModalPro
                 className="text-on-dark-muted text-xs mt-1"
                 style={{ fontFamily: "var(--font-sans)" }}
               >
-                Última atualização: julho de 2026
+                Última atualização: dezembro de 2026
               </p>
             </div>
             <button

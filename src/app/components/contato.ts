@@ -10,3 +10,22 @@ export const APP_ENTRAR_URL = "https://metodoestrato.com/entrar";
 
 // Plataforma no modo "faça você mesmo" (assinatura no app continua existindo).
 export const APP_CRIAR_CONTA_URL = "https://metodoestrato.com/criar-conta";
+
+declare global {
+  interface Window {
+    fbq?: (
+      command: string,
+      eventName: string,
+      params?: Record<string, string>
+    ) => void;
+  }
+}
+
+export function trackWhatsAppClick(origem: string) {
+  if (typeof window !== "undefined" && typeof window.fbq === "function") {
+    window.fbq("track", "Contact", {
+      content_name: "Diagnostico Arquitetura de Lucro",
+      content_category: origem,
+    });
+  }
+}

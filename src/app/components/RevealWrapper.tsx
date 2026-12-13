@@ -5,16 +5,20 @@ import React, { useEffect, useRef } from "react";
 interface RevealProps {
   children: React.ReactNode;
   className?: string;
-  as?: "div" | "section" | "li" | "article";
+  delayMs?: number;
+  as?: "div" | "section" | "li" | "article" | "header";
 }
 
 /**
- * Entrada sutil (opacity + translateY 12px), uma única vez.
- * O conteúdo nasce visível no HTML; só depois que o JS roda e o observer
- * está montado é que a classe de preparo é aplicada — se o JS falhar,
- * nada fica preso invisível.
+ * Coreografia editorial de entrada (opacity + translateY com curva exponencial
+ * e suporte a stagger por delayMs). Nasce visível no SSR para resiliência.
  */
-export default function Reveal({ children, className = "", as: Tag = "div" }: RevealProps) {
+export default function Reveal({
+  children,
+  className = "",
+  delayMs = 0,
+  as: Tag = "div",
+}: RevealProps) {
   const ref = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -23,10 +27,13 @@ export default function Reveal({ children, className = "", as: Tag = "div" }: Re
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const rect = el.getBoundingClientRect();
-    // Já visível na primeira pintura: não esconde, evita piscar no topo.
-    if (rect.top < window.innerHeight && rect.bottom > 0) return;
+    if (rect.top < window.innerHeight * 0.92 && rect.bottom > 0) return;
 
+    if (delayMs > 0) {
+      el.style.setProperty("--reveal-delay", `${delayMs}ms`);
+    }
     el.classList.add("reveal-ready");
+
     const io = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -36,11 +43,11 @@ export default function Reveal({ children, className = "", as: Tag = "div" }: Re
           }
         });
       },
-      { threshold: 0.08, rootMargin: "0px 0px -6% 0px" }
+      { threshold: 0.08, rootMargin: "0px 0px -5% 0px" }
     );
     io.observe(el);
     return () => io.disconnect();
-  }, []);
+  }, [delayMs]);
 
   return React.createElement(Tag, { ref, className }, children);
 }
