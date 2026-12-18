@@ -41,39 +41,3 @@ export function EstratoMark({
     </svg>
   );
 }
-
-export function EstelaReticle({ size = 44 }: { size?: number }) {
-  return (
-    <svg
-      viewBox="0 0 48 48"
-      width={size}
-      height={size}
-      aria-hidden="true"
-      className="shrink-0"
-    >
-      <circle
-        cx="24"
-        cy="24"
-        r="22"
-        fill="none"
-        stroke="rgba(245, 242, 236, 0.16)"
-        strokeWidth="1"
-      />
-      <circle
-        cx="24"
-        cy="24"
-        r="14"
-        fill="none"
-        stroke="#D97A57"
-        strokeOpacity="0.55"
-        strokeWidth="1"
-        className="reticle-ring"
-      />
-      <line x1="24" y1="2" x2="24" y2="10" stroke="rgba(245,242,236,0.35)" strokeWidth="1" />
-      <line x1="24" y1="38" x2="24" y2="46" stroke="rgba(245,242,236,0.35)" strokeWidth="1" />
-      <line x1="2" y1="24" x2="10" y2="24" stroke="rgba(245,242,236,0.35)" strokeWidth="1" />
-      <line x1="38" y1="24" x2="46" y2="24" stroke="rgba(245,242,236,0.35)" strokeWidth="1" />
-      <circle cx="24" cy="24" r="3.5" fill="#D97A57" />
-    </svg>
-  );
-}
