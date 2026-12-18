@@ -3,11 +3,7 @@
 import { useState, useCallback } from "react";
 import Modal from "./Modal";
 import { EstratoMark } from "./BrandMarks";
-import {
-  APP_ENTRAR_URL,
-  WHATSAPP_DIAGNOSTICO_URL,
-  trackWhatsAppClick,
-} from "./contato";
+import { WHATSAPP_RAIO_X_URL, trackRaioXLead } from "./contato";
 
 export default function FooterWithModals() {
   const [openModal, setOpenModal] = useState<"termos" | "privacidade" | null>(
@@ -29,7 +25,7 @@ export default function FooterWithModals() {
                 Método Estrato
               </p>
               <p className="text-sm text-on-dark-muted m-0">
-                Arquitetura de Lucro para cafeterias, confeitarias e padarias artesanais.
+                Acompanhamento de lucro para cafeterias.
               </p>
             </div>
           </div>
@@ -52,22 +48,16 @@ export default function FooterWithModals() {
               </button>
             ))}
             <a
-              href={APP_ENTRAR_URL}
-              className="inline-flex items-center min-h-[48px] text-sm text-on-dark-muted hover:text-on-dark transition-colors underline underline-offset-4"
-            >
-              Área do cliente
-            </a>
-            <a
               href="mailto:contato@metodoestrato.com"
               className="inline-flex items-center min-h-[48px] text-sm text-on-dark-muted hover:text-on-dark transition-colors underline underline-offset-4"
             >
               Contato
             </a>
             <a
-              href={WHATSAPP_DIAGNOSTICO_URL}
+              href={WHATSAPP_RAIO_X_URL}
               target="_blank"
               rel="noopener noreferrer"
-              onClick={() => trackWhatsAppClick("footer")}
+              onClick={() => trackRaioXLead("footer")}
               className="inline-flex items-center min-h-[48px] text-sm text-on-dark-muted hover:text-on-dark transition-colors underline underline-offset-4"
             >
               WhatsApp
@@ -81,13 +71,13 @@ export default function FooterWithModals() {
               © 2026 Método Estrato — Silverback Media Co. Todos os direitos reservados.
             </span>
             <span className="font-mono text-[10.5px] uppercase tracking-[0.08em]">
-              DIREÇÃO: YURI RODRIGUES · BRASIL
+              MÉTODO ESTRATO · BRASIL
             </span>
           </div>
         </div>
       </footer>
 
-      {/* Termos de Uso — Atualizados para Arquitetura de Lucro + Asaas (PIX/Cartão) */}
+      {/* Termos de Uso */}
       <Modal
         id="modal-termos"
         title="Termos de Uso"
@@ -95,9 +85,9 @@ export default function FooterWithModals() {
         onClose={close}
       >
         <p>
-          Estes Termos de Uso regulam o acesso institucional a{" "}
-          <strong>assine.metodoestrato.com</strong> e estabelecem as diretrizes gerais do serviço de{" "}
-          <strong>Arquitetura de Lucro — Método Estrato</strong>, operado pela Silverback Media Co.
+          Estes Termos de Uso regulam o acesso a{" "}
+          <strong>assine.metodoestrato.com</strong> e descrevem as condições gerais do serviço mensal de acompanhamento de lucro para cafeterias prestado pelo{" "}
+          <strong>Método Estrato</strong> (Silverback Media Co.).
         </p>
 
         <h2
@@ -107,39 +97,38 @@ export default function FooterWithModals() {
           1. Natureza do serviço
         </h2>
         <p>
-          A Arquitetura de Lucro é um serviço continuado de estruturação operacional, engenharia de fichas técnicas da Curva A, monitoramento de CMV e orientação mensal assistida pela inteligência analítica Estela, apoiado pela infraestrutura tecnológica do Método Estrato.
+          O Método Estrato é um serviço mensal de acompanhamento de lucro por item para cafeterias com loja física, focado na identificação dos 4 pontos cegos da margem (preço, receita, compra e perda) e na entrega mensal de ajustes priorizados.
         </p>
 
         <h2
           className="text-on-dark font-semibold mt-5 mb-2"
           style={{ fontFamily: "var(--font-sans)" }}
         >
-          2. Diagnóstico, proposta e contratação
+          2. Raio-X de Margem e contratação
         </h2>
         <p>
-          Esta página institucional não realiza cobrança automática nem oferta período de teste gratuito para o serviço acompanhado. A contratação ocorre mediante diagnóstico prévio via WhatsApp, apresentação de proposta comercial sob medida e assinatura de contrato específico detalhando escopo, prazos, responsabilidades e valores. Para usuários que optarem pela modalidade autônoma (self-service) em{" "}
-          <span className="text-on-dark">metodoestrato.com</span>, aplicam-se as condições exibidas no fluxo próprio da plataforma.
+          A etapa inicial consiste no Raio-X de Margem gratuito de 20 minutos sobre 3 itens do cardápio. A contratação do serviço (implantação no mês 1 e acompanhamento mensal a partir do mês 2) ocorre mediante formalização contratual entre as partes.
         </p>
 
         <h2
           className="text-on-dark font-semibold mt-5 mb-2"
           style={{ fontFamily: "var(--font-sans)" }}
         >
-          3. Pagamentos recorrentes (Asaas)
+          3. Pagamentos (Asaas)
         </h2>
         <p>
-          As mensalidades recorrentes previstas em contrato são gerenciadas e processadas por meio da instituição de pagamento homologada{" "}
-          <strong>Asaas</strong>, exclusivamente nas modalidades <strong>PIX ou cartão de crédito</strong>, conforme opção definida na formalização contratual. O Método Estrato não armazena números completos nem códigos de segurança de cartões de crédito em servidores próprios.
+          Os pagamentos previstos em contrato são processados por meio da instituição de pagamento homologada{" "}
+          <strong>Asaas</strong>, nas modalidades <strong>PIX ou cartão de crédito</strong>. O Método Estrato não armazena números completos nem códigos de segurança de cartões em servidores próprios.
         </p>
 
         <h2
           className="text-on-dark font-semibold mt-5 mb-2"
           style={{ fontFamily: "var(--font-sans)" }}
         >
-          4. Confidencialidade e acesso
+          4. Confidencialidade
         </h2>
         <p>
-          Todas as receitas, fichas técnicas, listas de fornecedores e informações financeiras compartilhadas pelo contratante são tratadas sob sigilo comercial. As credenciais individuais de acesso ao ambiente do cliente são pessoais e intransferíveis; qualquer suspeita de acesso indevido deve ser comunicada imediatamente a{" "}
+          Todas as receitas, fichas técnicas, notas de compra, contagens de estoque e relatórios de venda enviados pela cafeteria contratante são tratados sob sigilo comercial. Dúvidas podem ser enviadas a{" "}
           <a
             href="mailto:contato@metodoestrato.com"
             className="text-accent-dark no-underline hover:underline"
@@ -153,27 +142,17 @@ export default function FooterWithModals() {
           className="text-on-dark font-semibold mt-5 mb-2"
           style={{ fontFamily: "var(--font-sans)" }}
         >
-          5. Vigência e rescisão
+          5. Escopo e responsabilidades
         </h2>
         <p>
-          As condições de vigência, aviso prévio, adimplência e encerramento contratual seguem o instrumento firmado entre as partes no momento da contratação sob medida.
+          O serviço não inclui pagamento de contas, movimentação bancária, emissão de notas ou contabilidade fiscal. A decisão e a execução dos ajustes recomendados cabem exclusivamente à administração da cafeteria contratante.
         </p>
 
         <h2
           className="text-on-dark font-semibold mt-5 mb-2"
           style={{ fontFamily: "var(--font-sans)" }}
         >
-          6. Limitação de escopo técnico
-        </h2>
-        <p>
-          O Método Estrato atua na controladoria gerencial de margem e engenharia de cardápio, não substituindo a escrituração contábil, fiscal ou jurídica obrigatória prestada por contador habilitado. As análises geradas pela Estela e pela equipe dependem da veracidade dos fechamentos diários e documentos fiscais fornecidos pela operação contratante.
-        </p>
-
-        <h2
-          className="text-on-dark font-semibold mt-5 mb-2"
-          style={{ fontFamily: "var(--font-sans)" }}
-        >
-          7. Privacidade e contato
+          6. Privacidade
         </h2>
         <p>
           O tratamento de dados pessoais segue a nossa{" "}
@@ -185,18 +164,11 @@ export default function FooterWithModals() {
           >
             Política de Privacidade
           </button>
-          . Dúvidas podem ser encaminhadas para{" "}
-          <a
-            href="mailto:contato@metodoestrato.com"
-            className="text-accent-dark no-underline hover:underline"
-          >
-            contato@metodoestrato.com
-          </a>
           .
         </p>
       </Modal>
 
-      {/* Política de Privacidade — Conformidade LGPD real (Meta Pixel + Asaas + Anthropic + Resend) */}
+      {/* Política de Privacidade */}
       <Modal
         id="modal-privacidade"
         title="Política de Privacidade"
@@ -204,7 +176,7 @@ export default function FooterWithModals() {
         onClose={close}
       >
         <p>
-          Esta Política descreve como a Silverback Media Co. (&ldquo;Método Estrato&rdquo;) coleta, utiliza e protege dados pessoais e informações operacionais, em conformidade com a Lei Geral de Proteção de Dados (LGPD — Lei nº 13.709/2018).
+          Esta Política descreve como a Silverback Media Co. (&ldquo;Método Estrato&rdquo;) coleta, utiliza e protege dados pessoais e informações comerciais, em conformidade com a Lei Geral de Proteção de Dados (LGPD — Lei nº 13.709/2018).
         </p>
 
         <h2
@@ -215,13 +187,13 @@ export default function FooterWithModals() {
         </h2>
         <ul className="list-disc pl-5 flex flex-col gap-1">
           <li>
-            <strong>Navegação nesta página institucional:</strong> eventos técnicos de visita e clique nos botões de atendimento para mensuração de campanhas (como endereço IP, navegador, página visualizada e clique de contato).
+            <strong>Navegação nesta página:</strong> eventos técnicos de visita e clique nos botões de agendamento do Raio-X para mensuração de anúncios.
           </li>
           <li>
-            <strong>Atendimento comercial (WhatsApp/e-mail):</strong> nome, telefone, nome do estabelecimento e informações voluntariamente informadas durante o diagnóstico.
+            <strong>Pré-análise e atendimento (formulário e WhatsApp):</strong> nome, cafeteria, cidade, faixa de faturamento e informações dos 3 itens do cardápio informadas voluntariamente pelo responsável.
           </li>
           <li>
-            <strong>Execução contratual e faturamento:</strong> dados cadastrais e fiscais (CPF/CNPJ) necessários à emissão do contrato e gestão de cobranças recorrentes via PIX ou cartão pelo Asaas, além dos dados operacionais (insumos, fichas técnicas e fechamentos diários) na plataforma.
+            <strong>Execução contratual:</strong> dados cadastrais e fiscais (CPF/CNPJ) para emissão contratual e cobrança via Asaas, além de notas de compra, estoque e relatórios de venda enviados mensalmente pelo cliente.
           </li>
         </ul>
 
@@ -232,31 +204,28 @@ export default function FooterWithModals() {
           2. Finalidades do tratamento
         </h2>
         <ul className="list-disc pl-5 flex flex-col gap-1">
-          <li>Realizar o diagnóstico comercial e elaborar propostas sob medida.</li>
-          <li>Executar o acompanhamento de CMV, fichas técnicas, alertas semanais e laudos mensais da Estela.</li>
-          <li>Gerenciar pagamentos recorrentes e controle de adimplência contratual.</li>
-          <li>Mensurar a eficácia de anúncios institucionais divulgados pela marca.</li>
+          <li>Realizar o Raio-X de Margem gratuito sobre 3 itens do cardápio.</li>
+          <li>Executar o acompanhamento mensal de custos, lucro por item e recomendações de ajuste.</li>
+          <li>Gerenciar cobranças contratuais via PIX ou cartão de crédito.</li>
+          <li>Mensurar a eficácia de campanhas institucionais de divulgação.</li>
         </ul>
 
         <h2
           className="text-on-dark font-semibold mt-5 mb-2"
           style={{ fontFamily: "var(--font-sans)" }}
         >
-          3. Operadores e compartilhamento controlado
+          3. Operadores homologados
         </h2>
-        <p>Não comercializamos dados pessoais nem receitas de clientes. Compartilhamos apenas o estritamente necessário com operadores homologados:</p>
+        <p>Não vendemos dados pessoais nem informações comerciais. Compartilhamos apenas o estritamente necessário com:</p>
         <ul className="list-disc pl-5 mt-2 flex flex-col gap-1">
           <li>
-            <strong>Asaas Gestão Financeira Instituição de Pagamento S.A.:</strong> processamento seguro de cobranças recorrentes via PIX e cartão de crédito e verificação de adimplência.
+            <strong>Asaas Gestão Financeira Instituição de Pagamento S.A.:</strong> processamento de cobranças contratuais via PIX e cartão de crédito.
           </li>
           <li>
-            <strong>Meta Platforms, Inc. (Meta Pixel):</strong> mensuração agregada de tráfego e eventos de clique comercial nesta landing page (nenhum dado financeiro ou ficha técnica do cliente é enviado à Meta).
+            <strong>Meta Platforms, Inc. (Meta Pixel):</strong> mensuração agregada de visualizações de página (<code>PageView</code>) e solicitações de Raio-X (<code>Lead</code>) nesta página institucional, sem envio de dados financeiros internos.
           </li>
           <li>
-            <strong>Anthropic:</strong> processamento analítico das leituras da Estela na operação contratada, sem uso para treinamento público de modelos.
-          </li>
-          <li>
-            <strong>Resend &amp; infraestrutura em nuvem (Supabase/AWS):</strong> envio de alertas/laudos transacionais e armazenamento criptografado.
+            <strong>Infraestrutura em nuvem e inteligência analítica interna (Supabase/AWS/Anthropic/Resend):</strong> processamento seguro do trabalho interno da equipe, sem uso para treinamento público.
           </li>
         </ul>
 
@@ -264,30 +233,10 @@ export default function FooterWithModals() {
           className="text-on-dark font-semibold mt-5 mb-2"
           style={{ fontFamily: "var(--font-sans)" }}
         >
-          4. Cookies e tecnologias de mensuração
+          4. Direitos do titular (LGPD) e contato
         </h2>
         <p>
-          Nesta página institucional utilizamos o Meta Pixel para registrar visualizações de página (<code>PageView</code>) e cliques de início de atendimento (<code>Contact</code>), com base no legítimo interesse de mensuração publicitária. Você pode bloquear cookies e rastreadores a qualquer momento nas configurações do seu navegador ou nas preferências de anúncios da sua conta Meta. Na plataforma operacional autenticada, utilizamos apenas cookies estritamente essenciais de sessão.
-        </p>
-
-        <h2
-          className="text-on-dark font-semibold mt-5 mb-2"
-          style={{ fontFamily: "var(--font-sans)" }}
-        >
-          5. Segurança e retenção
-        </h2>
-        <p>
-          Adotamos criptografia em trânsito (HTTPS/TLS) e em repouso, controle estrito de acesso e backups regulares. Os dados operacionais permanecem armazenados durante a vigência contratual e por até 90 dias após o encerramento para exportação pelo cliente, salvo obrigações legais ou fiscais de guarda.
-        </p>
-
-        <h2
-          className="text-on-dark font-semibold mt-5 mb-2"
-          style={{ fontFamily: "var(--font-sans)" }}
-        >
-          6. Direitos do titular (LGPD) e contato
-        </h2>
-        <p>
-          Você pode solicitar confirmação de tratamento, acesso, correção, anonimização, portabilidade ou eliminação de dados pessoais a qualquer momento pelo e-mail{" "}
+          Você pode solicitar confirmação de tratamento, acesso, correção ou eliminação de dados pessoais a qualquer momento pelo e-mail{" "}
           <a
             href="mailto:contato@metodoestrato.com"
             className="text-accent-dark no-underline hover:underline"
