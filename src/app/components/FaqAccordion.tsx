@@ -6,51 +6,45 @@ import Reveal from "./RevealWrapper";
 const FAQS = [
   {
     id: "1",
-    question: "Preciso ter experiência em gestão financeira?",
+    question: "Por que não jogar o relatório do sistema no ChatGPT?",
     answer:
-      "Não. Na Arquitetura de Lucro, a engenharia técnica fica com a equipe Método Estrato: estruturação das fichas técnicas, apuração do CMV e elaboração do laudo mensal. Você recebe conclusões práticas em linguagem direta — e mantém total autonomia sobre as decisões da sua casa.",
+      "A IA responde sobre os números que você der. O trabalho está em ter os números certos todo mês: custo atualizado de cada item, perdas e estoque. É isso que a gente faz por você.",
   },
   {
     id: "2",
-    question: "Já uso uma planilha própria de DRE. Por que contratar?",
+    question: "Preciso trocar o sistema da minha cafeteria?",
     answer:
-      "Porque a planilha mostra o saldo que sobrou, mas não revela onde a margem vazou no meio do caminho. Sem o custo técnico real de cada receita da Curva A (Camada 01) cruzado ao fechamento diário (Camada 02), o DRE continua sendo retrovisor. Nossa equipe identifica exatamente qual produto sustenta o caixa e qual está corroendo o lucro.",
+      "Não. Usamos os relatórios de venda que o seu sistema já gera.",
   },
   {
     id: "3",
-    question: "Funciona para operação pequena ou com cardápio enxuto?",
+    question: "Meu contador já manda o DRE. Qual a diferença?",
     answer:
-      "Especialmente para operações enxutas. Quando o volume é concentrado, cada ponto percentual de desvio em leite, café, manteiga ou chocolate pesa imediatamente no caixa. Como a proposta é dimensionada sob medida para o tamanho do seu cardápio, o serviço se adapta à realidade da sua operação.",
+      "O contador cuida dos impostos e do DRE fiscal. A gente olha o lucro de cada item e o que ajustar, com o fechamento até o dia 5.",
   },
   {
     id: "4",
-    question: "O que é a Estela e qual a diferença dela para um chatbot?",
+    question: "Quanto tempo da minha semana isso ocupa?",
     answer:
-      "A Estela é a analista de inteligência artificial dedicada do Método Estrato. Você não precisa conversar com ela nem saber criar prompts: ela roda nos bastidores junto com a nossa equipe, cruzando variações de insumos, fichas técnicas e fechamentos para gerar alertas semanais por e-mail e o laudo executivo mensal.",
+      "Poucos minutos: mandar as notas pelo WhatsApp e contar o estoque dos itens principais uma vez por mês.",
   },
   {
     id: "5",
-    question: "Não tenho cafeteria — funciona para confeitaria, padaria ou brunch?",
+    question: "Vocês garantem aumento de lucro?",
     answer:
-      "Sim. Se a sua casa vive de produção autoral com ficha técnica — confeitaria, doceria artesanal, padaria de fermentação natural, bistrô ou casa de brunch — a arquitetura em quatro camadas funciona integralmente, incluindo sub-receitas encadeadas, perda de cocção e quebra de vitrine.",
+      "Não prometemos percentual. Garantimos que você vai saber onde estão os pontos cegos da sua margem e o que fazer. A decisão e a execução dos ajustes são suas.",
   },
   {
     id: "6",
-    question: "Minhas receitas e meus dados financeiros ficam protegidos?",
+    question: "Tem período de teste?",
     answer:
-      "Sim. Suas receitas, fichas técnicas e números operacionais são tratados sob estrito sigilo contratual, com criptografia em trânsito e em repouso em conformidade com a LGPD. Nunca comercializamos nem compartilhamos dados estratégicos da sua casa com outras operações.",
+      "Não. A porta de entrada é o Raio-X gratuito: 20 minutos com 3 itens do seu cardápio, antes de qualquer contratação.",
   },
   {
     id: "7",
-    question: "Como funcionam a proposta, o contrato e os pagamentos?",
+    question: "Vocês pagam minhas contas ou acessam minha conta bancária?",
     answer:
-      "Tudo começa no diagnóstico pelo WhatsApp. A partir dele, enviamos uma proposta sob medida registrada em contrato (não existe preço único de tabela, pois o escopo depende do porte da operação e do número de produtos). A gestão das mensalidades recorrentes é processada com segurança pelo Asaas, com pagamento via PIX ou cartão de crédito.",
-  },
-  {
-    id: "8",
-    question: "O que fica sob a minha responsabilidade no dia a dia?",
-    answer:
-      "Na rotina diária, apenas lançar o fechamento do caixa (faturamento do dia e meios de pagamento), o que leva cerca de 3 minutos. Na largada do projeto, nossa equipe coleta com você as receitas e notas dos produtos líderes para montar as fichas técnicas; dali em diante, a vigilância de CMV e os laudos ficam conosco.",
+      "Não. O serviço é sobre custo, preço e lucro de cada item. Pagamentos e contabilidade continuam com você e com o seu contador.",
   },
 ];
 
@@ -67,12 +61,12 @@ export default function FaqAccordion() {
       <div className="arch-shell py-24 md:py-[136px]">
         <Reveal className="grid lg:grid-cols-12 gap-10 lg:gap-16 items-start">
           <div className="lg:col-span-4 lg:sticky lg:top-28">
-            <p className="eyebrow text-accent mb-4">08 · Esclarecimentos</p>
+            <p className="eyebrow text-accent mb-4">Dúvidas</p>
             <h2 id="faq-titulo" className="h2 text-ink mb-5">
-              Perguntas frequentes.
+              Perguntas frequentes
             </h2>
             <p className="text-ink-muted text-[0.95rem] leading-relaxed m-0">
-              Restou alguma dúvida específica sobre a sua operação? Escreva diretamente para{" "}
+              Se precisar falar direto por e-mail, escreva para{" "}
               <a
                 href="mailto:contato@metodoestrato.com"
                 className="link-quiet underline text-ink"
