@@ -1,15 +1,16 @@
-// Contato comercial — Arquitetura de Lucro.
-// A venda acontece fora do site: diagnóstico pelo WhatsApp, proposta e contrato.
-const MENSAGEM_DIAGNOSTICO =
-  "Olá! Quero agendar um diagnóstico de Arquitetura de Lucro para o meu negócio.";
+// Contato comercial — Acompanhamento de lucro para cafeterias (Raio-X de Margem).
+export const WHATSAPP_NUMBER = "5521920235398";
 
-export const WHATSAPP_DIAGNOSTICO_URL = `https://wa.me/5521920235398?text=${encodeURIComponent(MENSAGEM_DIAGNOSTICO)}`;
+export const MENSAGEM_RAIO_X_PADRAO =
+  "Olá! Quero agendar meu Raio-X de Margem.";
 
-// Clientes que já têm acesso entram pelo app.
-export const APP_ENTRAR_URL = "https://metodoestrato.com/entrar";
+export const WHATSAPP_RAIO_X_URL = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+  MENSAGEM_RAIO_X_PADRAO
+)}`;
 
-// Plataforma no modo "faça você mesmo" (assinatura no app continua existindo).
-export const APP_CRIAR_CONTA_URL = "https://metodoestrato.com/criar-conta";
+export function buildWhatsAppUrl(mensagem: string): string {
+  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(mensagem)}`;
+}
 
 declare global {
   interface Window {
@@ -21,11 +22,19 @@ declare global {
   }
 }
 
-export function trackWhatsAppClick(origem: string) {
+export function trackRaioXLead(origem: string) {
   if (typeof window !== "undefined" && typeof window.fbq === "function") {
-    window.fbq("track", "Contact", {
-      content_name: "Diagnostico Arquitetura de Lucro",
+    window.fbq("track", "Lead", {
+      content_name: "Raio-X de Margem",
       content_category: origem,
     });
+  }
+}
+
+export function openRaioXModal(origem: string) {
+  if (typeof window !== "undefined") {
+    window.dispatchEvent(
+      new CustomEvent("estrato:open-raiox", { detail: { origem } })
+    );
   }
 }

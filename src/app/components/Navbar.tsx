@@ -1,17 +1,13 @@
 "use client";
 
 import { EstratoMark } from "./BrandMarks";
-import {
-  APP_ENTRAR_URL,
-  WHATSAPP_DIAGNOSTICO_URL,
-  trackWhatsAppClick,
-} from "./contato";
+import { openRaioXModal } from "./contato";
 
 const LINKS = [
-  { href: "#metodo", label: "O Método" },
-  { href: "#estela", label: "Estela" },
-  { href: "#segmentos", label: "Segmentos" },
-  { href: "#direcao", label: "Direção" },
+  { href: "#pontos-cegos", label: "Pontos cegos" },
+  { href: "#como-funciona", label: "Como funciona" },
+  { href: "#contratacao", label: "Valores" },
+  { href: "#faq", label: "Dúvidas" },
 ];
 
 export default function Navbar() {
@@ -31,7 +27,6 @@ export default function Navbar() {
             <span>Método Estrato</span>
           </a>
 
-          {/* Leitor estratigráfico compacto no mobile/tablet */}
           <p
             className="depth-readout text-[10px] sm:text-[11px] truncate max-w-[175px] sm:max-w-none xl:hidden m-0 ml-auto md:ml-0"
             aria-hidden="true"
@@ -57,27 +52,13 @@ export default function Navbar() {
               ))}
             </nav>
 
-            <span
-              className="hidden lg:inline-block h-3.5 w-px bg-current opacity-20"
-              aria-hidden="true"
-            />
-
-            <a
-              href={APP_ENTRAR_URL}
-              className="nav-muted hidden sm:inline-flex items-center gap-1 min-h-12 text-[0.85rem] font-mono tracking-[0.04em] link-quiet no-underline"
+            <button
+              type="button"
+              onClick={() => openRaioXModal("header")}
+              className="nav-ink inline-flex items-center gap-2.5 min-h-12 text-[0.9rem] font-medium link-quiet underline underline-offset-4 bg-transparent border-0 p-0 cursor-pointer"
             >
-              Entrar <span aria-hidden="true">↗</span>
-            </a>
-
-            <a
-              href={WHATSAPP_DIAGNOSTICO_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => trackWhatsAppClick("header")}
-              className="nav-ink inline-flex items-center gap-2.5 min-h-12 text-[0.9rem] font-medium link-quiet underline underline-offset-4"
-            >
-              Agendar diagnóstico <span aria-hidden="true">→</span>
-            </a>
+              Quero meu Raio-X de Margem <span aria-hidden="true">→</span>
+            </button>
           </div>
         </div>
       </header>

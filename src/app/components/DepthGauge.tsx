@@ -3,21 +3,15 @@
 import { useEffect, useState } from "react";
 
 const DATUMS = [
-  { id: "hero", label: "00 · Superfície", pos: 0 },
-  { id: "metodo", label: "01 · 4 Camadas", pos: 24 },
-  { id: "manifesto", label: "02 · Manifesto", pos: 46 },
-  { id: "estela", label: "03 · Estela (Laudo)", pos: 60 },
-  { id: "segmentos", label: "04 · Segmentos", pos: 74 },
-  { id: "direcao", label: "05 · Direção", pos: 86 },
-  { id: "contratacao", label: "06 · Proposta", pos: 96 },
+  { id: "hero", label: "01 · Início", pos: 0 },
+  { id: "problema", label: "02 · O problema", pos: 14 },
+  { id: "pontos-cegos", label: "03 · 4 pontos cegos", pos: 34 },
+  { id: "como-funciona", label: "04 · 4 etapas", pos: 54 },
+  { id: "diferencial", label: "05 · Comparativo", pos: 68 },
+  { id: "contratacao", label: "06 · Como contratar", pos: 82 },
+  { id: "faq", label: "08 · Dúvidas", pos: 94 },
 ];
 
-/**
- * Régua estratigráfica interativa & motor leve de física de scroll (1 único rAF):
- * 1. Atualiza cota de profundidade e camada ativa;
- * 2. Faz theme-morphing suave do cabeçalho e do rail ao cruzar seções escuras;
- * 3. Aplica recuo físico sutil (scale 1 → 0.974) nos fichários sticky das 4 camadas.
- */
 export default function DepthGauge() {
   const [activeId, setActiveId] = useState("hero");
 
@@ -60,7 +54,6 @@ export default function DepthGauge() {
         : "light";
       document.documentElement.dataset.railTheme = railDark ? "dark" : "light";
 
-      // Física sutil de empilhamento das 4 camadas
       const cards = document.querySelectorAll<HTMLElement>(".camada");
       cards.forEach((card, idx) => {
         const next = cards[idx + 1];
@@ -68,7 +61,6 @@ export default function DepthGauge() {
         const cardRect = card.getBoundingClientRect();
         const nextRect = next.getBoundingClientRect();
         const distance = nextRect.top - cardRect.top;
-        // Quando o próximo cartão se aproxima do topo sticky (de 420px até 50px), recua até 0.976
         const coverPct = Math.min(1, Math.max(0, 1 - (distance - 50) / 360));
         const scale = (1 - coverPct * 0.024).toFixed(4);
         card.style.setProperty("--camada-scale", scale);
@@ -122,7 +114,7 @@ export default function DepthGauge() {
   };
 
   return (
-    <aside className="depth-rail" aria-label="Índice estratigráfico da página">
+    <aside className="depth-rail" aria-label="Índice da página">
       <div className="depth-readout" aria-hidden="true">
         COTA <b data-depth-value>0.0</b> m
       </div>

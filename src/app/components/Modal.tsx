@@ -5,12 +5,22 @@ import { useEffect, useRef } from "react";
 interface ModalProps {
   id: string;
   title: string;
+  eyebrow?: string;
+  subtitle?: string;
   isOpen: boolean;
   onClose: () => void;
   children: React.ReactNode;
 }
 
-export default function Modal({ id, title, isOpen, onClose, children }: ModalProps) {
+export default function Modal({
+  id,
+  title,
+  eyebrow = "Documento legal",
+  subtitle = "Última atualização: dezembro de 2026",
+  isOpen,
+  onClose,
+  children,
+}: ModalProps) {
   const closeBtnRef = useRef<HTMLButtonElement>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<Element | null>(null);
@@ -74,7 +84,7 @@ export default function Modal({ id, title, isOpen, onClose, children }: ModalPro
                 className="text-accent-dark text-xs font-semibold uppercase tracking-widest mb-1"
                 style={{ fontFamily: "var(--font-mono)" }}
               >
-                Documento legal
+                {eyebrow}
               </div>
               <h2
                 className="text-on-dark text-xl font-semibold"
@@ -87,7 +97,7 @@ export default function Modal({ id, title, isOpen, onClose, children }: ModalPro
                 className="text-on-dark-muted text-xs mt-1"
                 style={{ fontFamily: "var(--font-sans)" }}
               >
-                Última atualização: dezembro de 2026
+                {subtitle}
               </p>
             </div>
             <button
