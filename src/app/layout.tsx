@@ -30,17 +30,19 @@ export const viewport: Viewport = {
   themeColor: "#F5F2EC",
 };
 
+const SEO_TITLE = "Método Estrato · Acompanhamento de lucro para cafeterias";
+const SEO_DESCRIPTION =
+  "Descubra os 4 pontos cegos da margem da sua cafeteria (preço, receita, compra e perda) e receba 3 ajustes por mês. Raio-X gratuito de 20 minutos.";
+
 export const metadata: Metadata = {
-  title: "Método Estrato — Arquitetura de Lucro para Cafeterias e Confeitarias",
-  description:
-    "A equipe Método Estrato constrói suas fichas técnicas da Curva A, monitora o CMV real e entrega decisões prontas todo mês com a Estela. Você cuida do balcão e só fecha o caixa em 3 minutos.",
+  title: SEO_TITLE,
+  description: SEO_DESCRIPTION,
   robots: { index: true, follow: true },
   metadataBase: new URL("https://assine.metodoestrato.com"),
   alternates: { canonical: "/" },
   openGraph: {
-    title: "Método Estrato — Arquitetura de Lucro para Cafeterias e Confeitarias",
-    description:
-      "A equipe cuida do seu lucro. Você cuida do balcão. Fichas técnicas da Curva A, CMV vivo e direção mensal sob medida.",
+    title: SEO_TITLE,
+    description: SEO_DESCRIPTION,
     type: "website",
     url: "https://assine.metodoestrato.com",
     images: [
@@ -48,7 +50,7 @@ export const metadata: Metadata = {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "Método Estrato — Arquitetura de Lucro para Cafeterias e Confeitarias",
+        alt: SEO_TITLE,
       },
     ],
     locale: "pt_BR",
@@ -56,8 +58,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Método Estrato — Arquitetura de Lucro para Cafeterias e Confeitarias",
-    description: "A equipe cuida do seu lucro. Você cuida do balcão.",
+    title: SEO_TITLE,
+    description: SEO_DESCRIPTION,
     images: ["/og-image.png"],
   },
   icons: {
@@ -83,10 +85,9 @@ export default function RootLayout({
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "Service",
-              name: "Arquitetura de Lucro — Método Estrato",
-              serviceType: "Controladoria de margem, engenharia de cardápio e gestão de CMV",
-              description:
-                "Serviço de Arquitetura de Lucro para cafeterias de especialidade, confeitarias, padarias de fermentação natural e bistrôs: fichas técnicas da Curva A, monitoramento vivo de CMV e laudo mensal executivo com a Estela.",
+              name: SEO_TITLE,
+              serviceType: "Acompanhamento mensal de lucro e margem para cafeterias",
+              description: SEO_DESCRIPTION,
               url: "https://assine.metodoestrato.com",
               areaServed: "BR",
               provider: {
