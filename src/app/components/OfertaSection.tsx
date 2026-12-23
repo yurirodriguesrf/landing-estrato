@@ -8,7 +8,6 @@ const PLANOS = [
   {
     nome: "Estrato Prime",
     camadas: "Camadas 1 e 2",
-    preco: "R$ 1.497",
     resumo: "Para acertar o cardápio.",
     aberto: true,
     origem: "oferta-prime",
@@ -24,19 +23,24 @@ const PLANOS = [
   {
     nome: "Estrato Platinum",
     camadas: "Camadas 1 a 4",
-    preco: "R$ 2.497",
     resumo: "Para dirigir o negócio. Tudo do Prime, mais:",
     aberto: PLATINUM_ABERTO,
     origem: "oferta-platinum",
     itens: [
       "Resultado do mês e despesas",
       "Quanto a loja precisa vender para se pagar",
+      "CMV e equipe sobre as vendas",
+      "Teto de compras do mês",
+      "Margem por canal: balcão, cartão e delivery",
+      "Engenharia de cardápio todo mês",
+      "Ficha de produção para a equipe",
+      "Preço de lançamento para itens novos",
       "Metas do mês",
       "Plano de ação: responsável, prazo, feito e efeito",
-      "Cardápio revisto a cada 3 meses",
       "Até 1 simulação de preços por mês",
       "2 reuniões mensais",
       "Painel de 1 página",
+      "Projeção de 60 dias no relatório, após 3 meses de histórico",
     ],
   },
 ];
@@ -71,9 +75,6 @@ export default function OfertaSection() {
                   {!p.aberto && <span className="ml-3 text-accent">Em breve</span>}
                 </p>
                 <h3 className="font-serif text-3xl text-ink m-0">{p.nome}</h3>
-                <p className="mt-3 mb-0 text-ink">
-                  a partir de <span className="font-mono text-xl font-medium text-accent tnum">{p.preco}</span>/mês
-                </p>
               </div>
               <div className="flex-1">
                 <p className="m-0 mb-4 font-medium text-ink">{p.resumo}</p>
@@ -96,7 +97,7 @@ export default function OfertaSection() {
 
         <Reveal className="flex flex-col gap-3 text-[0.95rem] leading-relaxed text-ink-muted">
           <p className="m-0">
-            Valores para uma loja. Loja adicional sob proposta. Não inclui contabilidade, impostos, pagamentos, acesso a
+            Planos para uma loja. Loja adicional sob proposta. Não inclui contabilidade, impostos, pagamentos, acesso a
             banco, compras em seu nome nem visitas.
           </p>
           <p className="m-0">

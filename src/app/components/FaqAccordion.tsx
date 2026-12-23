@@ -5,6 +5,12 @@ import Reveal from "./RevealWrapper";
 
 const FAQS = [
   {
+    id: "valor",
+    question: "Quanto custa?",
+    answer:
+      "Os planos começam a partir de R$ 1.497,00 por mês, sem taxa de implantação.",
+  },
+  {
     id: "1",
     question: "Por que não jogar o relatório do sistema no ChatGPT?",
     answer:
@@ -52,7 +58,7 @@ const FAQS = [
       id: "8",
       question: "Qual a diferença entre Prime e Platinum?",
       answer:
-        "O Prime cuida do item: preço, receita, compra e perda, com 3 ajustes por mês. O Platinum acrescenta o resultado do mês, metas e um plano de ação revisto a cada 15 dias.",
+        "O Prime cuida do item: preço, receita, compra e perda, com 3 ajustes por mês. O Platinum acrescenta o dinheiro da loja: resultado do mês, custos de mercadoria e equipe, teto de compras, margem por canal, metas e um plano de ação revisto a cada 15 dias.",
     },
     {
       id: "9",
@@ -73,7 +79,7 @@ const FAQS = [
     },
   ]);
 
-const ORDEM = ["8", "9", "10", "11", "4", "5", "6", "1", "2", "3", "7"];
+const ORDEM = ["8", "valor", "9", "10", "11", "4", "5", "6", "1", "2", "3", "7"];
 
 export default function FaqAccordion() {
   const [aberto, setAberto] = useState<string | null>("8");
