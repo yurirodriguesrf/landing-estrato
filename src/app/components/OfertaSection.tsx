@@ -1,117 +1,108 @@
 import Reveal from "./RevealWrapper";
 import Cta from "./Cta";
 
-const TABELA_OFERTA = [
+// Vire para true quando o resultado do mês e o ponto de equilíbrio estiverem publicados no sistema.
+const PLATINUM_ABERTO = false;
+
+const PLANOS = [
   {
-    etapa: "Raio-X de Margem",
-    valor: "Gratuito",
-    quando: "Antes de contratar. 20 minutos, 3 itens do seu cardápio",
+    nome: "Estrato Prime",
+    camadas: "Camadas 1 e 2",
+    preco: "R$ 1.497",
+    resumo: "Para acertar o cardápio.",
+    aberto: true,
+    origem: "oferta-prime",
+    itens: [
+      "Ficha e custo de cada item, sem limite",
+      "Custos atualizados pelas notas, toda semana",
+      "Aviso quando a margem de um item cair",
+      "Contagem mensal, previsto x real e perdas",
+      "3 ajustes até o dia 5",
+      "1 conversa de 30 minutos por mês",
+    ],
   },
   {
-    etapa: "Implantação",
-    valor: "R$ 1.497",
-    quando: "Mês 1. Mapeamento dos 20 itens que mais vendem",
-  },
-  {
-    etapa: "Acompanhamento mensal",
-    valor: "R$ 897/mês",
-    quando: "A partir do mês 2",
-  },
-  {
-    etapa: "Unidade adicional",
-    valor: "R$ 597/mês",
-    quando: "Mesma marca e mesmo cardápio",
+    nome: "Estrato Platinum",
+    camadas: "Camadas 1 a 4",
+    preco: "R$ 2.497",
+    resumo: "Para dirigir o negócio. Tudo do Prime, mais:",
+    aberto: PLATINUM_ABERTO,
+    origem: "oferta-platinum",
+    itens: [
+      "Resultado do mês e despesas",
+      "Quanto a loja precisa vender para se pagar",
+      "Metas do mês",
+      "Plano de ação: responsável, prazo, feito e efeito",
+      "Cardápio revisto a cada 3 meses",
+      "Até 1 simulação de preços por mês",
+      "2 conversas de 30 minutos por mês",
+      "Painel de 1 página",
+    ],
   },
 ];
 
 export default function OfertaSection() {
   return (
     <section
-      id="contratacao"
-      data-layer="OFERTA"
-      aria-labelledby="oferta-titulo"
+      id="planos"
+      data-layer="PLANOS"
+      aria-labelledby="planos-titulo"
       className="bg-surface hairline-top"
     >
       <div className="arch-shell py-24 md:py-[140px]">
         <Reveal className="mb-12 md:mb-16">
-          <p className="eyebrow text-accent mb-4">Oferta e preço</p>
-          <h2 id="oferta-titulo" className="h2-lg text-ink m-0">
-            Como contratar
+          <p className="eyebrow text-accent mb-4">Planos</p>
+          <h2 id="planos-titulo" className="h2-lg text-ink mb-5">
+            Dois planos. A diferença é até onde a gente desce.
           </h2>
+          <p className="m-0 max-w-2xl text-ink-muted">
+            No <strong className="font-medium text-ink">Prime</strong>, você sabe quanto sobra em cada item e toca os
+            ajustes. No <strong className="font-medium text-ink">Platinum</strong>, sabe quanto sobra no mês e tem cada
+            ação cobrada a cada 15 dias.
+          </p>
         </Reveal>
 
-        <Reveal className="border border-hairline rounded-[2px] bg-paper overflow-hidden mb-10">
-          {/* Desktop: tabela */}
-          <div className="hidden md:block">
-            <table className="w-full border-collapse text-left">
-              <thead>
-                <tr className="border-b border-hairline bg-surface/60">
-                  <th className="py-4 px-7 font-mono text-[11px] uppercase tracking-[0.1em] text-ink-muted w-[30%]">
-                    Etapa
-                  </th>
-                  <th className="py-4 px-7 font-mono text-[11px] uppercase tracking-[0.1em] text-ink-muted w-[22%] border-l border-hairline">
-                    Valor
-                  </th>
-                  <th className="py-4 px-7 font-mono text-[11px] uppercase tracking-[0.1em] text-ink-muted w-[48%] border-l border-hairline">
-                    Quando
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                {TABELA_OFERTA.map(({ etapa, valor, quando }) => (
-                  <tr key={etapa} className="border-t border-hairline first:border-t-0">
-                    <td className="py-5 px-7 font-serif text-xl text-ink">
-                      {etapa}
-                    </td>
-                    <td className="py-5 px-7 font-mono text-sm font-medium text-accent tnum border-l border-hairline">
-                      {valor}
-                    </td>
-                    <td className="py-5 px-7 text-[0.95rem] text-ink-muted border-l border-hairline">
-                      {quando}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-
-          {/* Mobile: lista empilhada */}
-          <div className="md:hidden flex flex-col">
-            {TABELA_OFERTA.map(({ etapa, valor, quando }, i) => (
-              <div
-                key={etapa}
-                className={`p-5 ${i > 0 ? "border-t border-hairline" : ""}`}
-              >
-                <div className="flex items-baseline justify-between gap-4 mb-1.5">
-                  <h3 className="font-serif text-xl text-ink m-0">{etapa}</h3>
-                  <span className="font-mono text-sm font-medium text-accent tnum shrink-0">
-                    {valor}
-                  </span>
-                </div>
-                <p className="m-0 text-sm text-ink-muted">{quando}</p>
+        <Reveal className="grid md:grid-cols-2 gap-6 mb-8">
+          {PLANOS.map((p) => (
+            <article key={p.nome} className="border border-hairline rounded-[2px] bg-paper p-6 sm:p-10 flex flex-col gap-6">
+              <div>
+                <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-ink-muted mb-3">
+                  {p.camadas}
+                  {!p.aberto && <span className="ml-3 text-accent">Em breve</span>}
+                </p>
+                <h3 className="font-serif text-3xl text-ink m-0">{p.nome}</h3>
+                <p className="mt-3 mb-0 text-ink">
+                  a partir de <span className="font-mono text-xl font-medium text-accent tnum">{p.preco}</span>/mês
+                </p>
               </div>
-            ))}
-          </div>
+              <div className="flex-1">
+                <p className="m-0 mb-4 font-medium text-ink">{p.resumo}</p>
+                <ul className="list-none p-0 m-0 flex flex-col">
+                  {p.itens.map((item) => (
+                    <li key={item} className="py-2.5 border-t border-hairline text-[0.95rem] text-ink-muted">
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div>
+                <Cta accent origem={p.aberto ? p.origem : `${p.origem}-espera`}>
+                  {p.aberto ? "Quero meu Raio-X de Margem" : "Quero saber quando abrir"}
+                </Cta>
+              </div>
+            </article>
+          ))}
         </Reveal>
 
-        <Reveal className="border border-hairline rounded-[2px] bg-paper p-6 sm:p-10 grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-          <div className="lg:col-span-8 flex flex-col gap-4 text-[0.95rem] leading-relaxed">
-            <p className="m-0 text-ink">
-              <strong className="font-medium">Incluso:</strong> recebimento das notas pelo WhatsApp, atualização dos custos, alerta de margem, fechamento até o dia 5 com 3 ajustes e uma conversa de 30 minutos por mês.
-            </p>
-            <p className="m-0 text-ink-muted pt-4 border-t border-hairline">
-              <strong className="font-medium text-ink">Não incluso:</strong> pagamento de contas, movimentação bancária, emissão de notas e contabilidade fiscal.
-            </p>
-            <p className="m-0 text-ink-muted pt-4 border-t border-hairline">
-              <strong className="font-medium text-ink">Para quem:</strong> cafeterias com loja física e faturamento a partir de R$ 30 mil por mês.
-            </p>
-          </div>
-
-          <div className="lg:col-span-4 lg:flex lg:justify-end">
-            <Cta accent origem="oferta">
-              Quero meu Raio-X de Margem
-            </Cta>
-          </div>
+        <Reveal className="flex flex-col gap-3 text-[0.95rem] leading-relaxed text-ink-muted">
+          <p className="m-0">
+            Valores para uma loja. Loja adicional sob proposta. Não inclui contabilidade, impostos, pagamentos, acesso a
+            banco, compras em seu nome nem visitas.
+          </p>
+          <p className="m-0">
+            <strong className="font-medium text-ink">Para quem:</strong> cafeterias, bistrôs, padarias artesanais e
+            confeitarias com loja física e faturamento a partir de R$ 60 mil por mês.
+          </p>
         </Reveal>
       </div>
     </section>

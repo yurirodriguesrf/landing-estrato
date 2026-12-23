@@ -33,7 +33,7 @@ function Fechamento() {
               Descubra os pontos cegos da sua margem.
             </h2>
             <p className="text-on-dark-muted text-lg m-0 max-w-xl">
-              Em 20 minutos, você vê o lucro real de 3 itens do seu cardápio.
+              Em 20 minutos, você vê quanto sobra em 3 itens do seu cardápio, depois dos insumos.
             </p>
           </div>
 

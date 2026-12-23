@@ -5,11 +5,11 @@ import { useEffect, useState } from "react";
 const DATUMS = [
   { id: "hero", label: "01 · Início", pos: 0 },
   { id: "problema", label: "02 · O problema", pos: 14 },
-  { id: "pontos-cegos", label: "03 · 4 pontos cegos", pos: 34 },
+  { id: "camadas", label: "03 · 4 camadas", pos: 34 },
   { id: "como-funciona", label: "04 · 4 etapas", pos: 54 },
   { id: "diferencial", label: "05 · Comparativo", pos: 68 },
-  { id: "contratacao", label: "06 · Como contratar", pos: 82 },
-  { id: "faq", label: "08 · Dúvidas", pos: 94 },
+  { id: "planos", label: "06 · Planos", pos: 82 },
+  { id: "faq", label: "07 · Dúvidas", pos: 94 },
 ];
 
 export default function DepthGauge() {

@@ -4,9 +4,9 @@ import { EstratoMark } from "./BrandMarks";
 import { openRaioXModal } from "./contato";
 
 const LINKS = [
-  { href: "#pontos-cegos", label: "Pontos cegos" },
+  { href: "#camadas", label: "Camadas" },
   { href: "#como-funciona", label: "Como funciona" },
-  { href: "#contratacao", label: "Valores" },
+  { href: "#planos", label: "Planos" },
   { href: "#faq", label: "Dúvidas" },
 ];
 

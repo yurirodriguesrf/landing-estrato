@@ -30,9 +30,9 @@ export const viewport: Viewport = {
   themeColor: "#F5F2EC",
 };
 
-const SEO_TITLE = "Método Estrato · Acompanhamento de lucro para cafeterias";
+const SEO_TITLE = "Método Estrato · Margem para cafeterias, bistrôs, padarias e confeitarias";
 const SEO_DESCRIPTION =
-  "Descubra os 4 pontos cegos da margem da sua cafeteria (preço, receita, compra e perda) e receba 3 ajustes por mês. Raio-X gratuito de 20 minutos.";
+  "Veja quanto sobra em cada item e os pontos cegos da margem: preço, receita, compra e perda. Raio-X gratuito de 20 minutos.";
 
 export const metadata: Metadata = {
   title: SEO_TITLE,
@@ -86,7 +86,7 @@ export default function RootLayout({
               "@context": "https://schema.org",
               "@type": "Service",
               name: SEO_TITLE,
-              serviceType: "Acompanhamento mensal de lucro e margem para cafeterias",
+              serviceType: "Acompanhamento mensal de margem para cafeterias, bistrôs, padarias e confeitarias",
               description: SEO_DESCRIPTION,
               url: "https://assine.metodoestrato.com",
               areaServed: "BR",

@@ -12,7 +12,7 @@ export default function HeroSection() {
       <div className="arch-shell flex-1 flex flex-col justify-between py-7 md:py-10 lg:py-12">
         <div className="hidden md:flex items-center justify-between pb-5 border-b border-hairline">
           <p className="eyebrow text-accent m-0">
-            Acompanhamento de lucro para cafeterias
+            Margem para cafeterias, bistrôs, padarias artesanais e confeitarias
           </p>
           <p className="eyebrow text-ink-subtle m-0 tnum">
             MÉTODO ESTRATO
@@ -22,18 +22,18 @@ export default function HeroSection() {
         <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center my-auto py-4 md:py-8">
           <div className="lg:col-span-7 flex flex-col justify-center">
             <p className="md:hidden eyebrow text-accent mb-3">
-              Acompanhamento de lucro para cafeterias
+              Margem para cafeterias, bistrôs, padarias artesanais e confeitarias
             </p>
 
             <h1 id="hero-titulo" className="h1-hero text-ink mb-5 md:mb-7">
-              Sua cafeteria vende.{" "}
+              Você vê o que vende.{" "}
               <span className="block mt-1">
-                Mas você enxerga <em className="text-accent">quanto sobra</em> em cada item?
+                Falta ver <em className="text-accent">quanto sobra</em>.
               </span>
             </h1>
 
             <p className="measure text-ink-muted text-base md:text-[1.125rem] leading-relaxed mb-7 md:mb-9">
-              O Método Estrato mostra os 4 pontos cegos da sua margem (preço, receita, compra e perda) e te acompanha todo mês na correção. Você só manda as notas no WhatsApp.
+              O Método Estrato desce camada por camada no seu negócio e mostra os pontos cegos da margem: preço, receita, compra e perda.
             </p>
 
             <div>
@@ -43,7 +43,7 @@ export default function HeroSection() {
             </div>
 
             <p className="mt-3.5 text-xs md:text-sm text-ink-muted mb-0">
-              20 minutos, gratuito. Calculamos ao vivo o lucro real de 3 itens do seu cardápio.
+              20 minutos, gratuito. Calculamos com você quanto sobra em 3 itens, depois dos insumos.
             </p>
           </div>
 

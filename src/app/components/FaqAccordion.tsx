@@ -12,7 +12,7 @@ const FAQS = [
   },
   {
     id: "2",
-    question: "Preciso trocar o sistema da minha cafeteria?",
+    question: "Preciso trocar o sistema da minha loja?",
     answer:
       "Não. Usamos os relatórios de venda que o seu sistema já gera.",
   },
@@ -26,13 +26,13 @@ const FAQS = [
     id: "4",
     question: "Quanto tempo da minha semana isso ocupa?",
     answer:
-      "Poucos minutos: mandar as notas pelo WhatsApp e contar o estoque dos itens principais uma vez por mês.",
+      "Você envia notas e vendas, conta o estoque principal e participa de 1 conversa por mês (2 no Platinum). No início há também o envio de cardápio e receitas.",
   },
   {
     id: "5",
     question: "Vocês garantem aumento de lucro?",
     answer:
-      "Não prometemos percentual. Garantimos que você vai saber onde estão os pontos cegos da sua margem e o que fazer. A decisão e a execução dos ajustes são suas.",
+      "Não. Você recebe os números e os ajustes em ordem de prioridade. A decisão e a execução são suas.",
   },
   {
     id: "6",
@@ -46,10 +46,37 @@ const FAQS = [
     answer:
       "Não. O serviço é sobre custo, preço e lucro de cada item. Pagamentos e contabilidade continuam com você e com o seu contador.",
   },
-];
+]
+  .concat([
+    {
+      id: "8",
+      question: "Qual a diferença entre Prime e Platinum?",
+      answer:
+        "O Prime cuida do item: preço, receita, compra e perda, com 3 ajustes por mês. O Platinum acrescenta o resultado do mês, metas e um plano de ação revisto a cada 15 dias.",
+    },
+    {
+      id: "9",
+      question: "Tem limite de itens?",
+      answer:
+        "Não. Começamos pelos que mais vendem, e o restante entra em até 90 dias, contados do envio das informações.",
+    },
+    {
+      id: "10",
+      question: "Quando pago e quando começa?",
+      answer: "Você paga o mês antes. Com o pagamento confirmado, começamos.",
+    },
+    {
+      id: "11",
+      question: "Como cancelo?",
+      answer:
+        "Pelo botão no sistema, sem multa. Não há novas cobranças, e o mês pago segue até o fim.",
+    },
+  ]);
+
+const ORDEM = ["8", "9", "10", "11", "4", "5", "6", "1", "2", "3", "7"];
 
 export default function FaqAccordion() {
-  const [aberto, setAberto] = useState<string | null>("1");
+  const [aberto, setAberto] = useState<string | null>("8");
 
   return (
     <section
@@ -78,7 +105,8 @@ export default function FaqAccordion() {
           </div>
 
           <div className="lg:col-span-8 hairline-top">
-            {FAQS.map(({ id, question, answer }) => {
+            {ORDEM.map((id, posicao) => {
+              const { question, answer } = FAQS.find((f) => f.id === id)!;
               const open = aberto === id;
               return (
                 <div key={id} className="hairline-bottom">
@@ -93,7 +121,7 @@ export default function FaqAccordion() {
                     >
                       <span className="flex items-baseline gap-4">
                         <span className="font-mono text-[11px] text-accent tnum">
-                          0{id}
+                          {String(posicao + 1).padStart(2, "0")}
                         </span>
                         <span>{question}</span>
                       </span>

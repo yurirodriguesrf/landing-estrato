@@ -31,7 +31,7 @@ export default function ViradaSection() {
         <Reveal className="mb-12 md:mb-20">
           <p className="eyebrow text-accent mb-4">O problema</p>
           <h2 id="problema-titulo" className="h2 text-ink m-0">
-            Faturamento não mostra o lucro.
+            O faturamento é só a superfície.
           </h2>
         </Reveal>
 

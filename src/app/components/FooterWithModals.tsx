@@ -25,7 +25,7 @@ export default function FooterWithModals() {
                 Método Estrato
               </p>
               <p className="text-sm text-on-dark-muted m-0">
-                Acompanhamento de lucro para cafeterias.
+                Margem para cafeterias, bistrôs, padarias e confeitarias.
               </p>
             </div>
           </div>
@@ -86,7 +86,7 @@ export default function FooterWithModals() {
       >
         <p>
           Estes Termos de Uso regulam o acesso a{" "}
-          <strong>assine.metodoestrato.com</strong> e descrevem as condições gerais do serviço mensal de acompanhamento de lucro para cafeterias prestado pelo{" "}
+          <strong>assine.metodoestrato.com</strong> e descrevem as condições gerais do serviço mensal de acompanhamento de margem para cafeterias, bistrôs, padarias artesanais e confeitarias prestado pelo{" "}
           <strong>Método Estrato</strong> (Silverback Media Co.).
         </p>
 
@@ -97,7 +97,7 @@ export default function FooterWithModals() {
           1. Natureza do serviço
         </h2>
         <p>
-          O Método Estrato é um serviço mensal de acompanhamento de lucro por item para cafeterias com loja física, focado na identificação dos 4 pontos cegos da margem (preço, receita, compra e perda) e na entrega mensal de ajustes priorizados.
+          O Método Estrato é um serviço mensal de acompanhamento de margem para estabelecimentos com loja física, oferecido em dois planos: Prime (custo e margem de cada item, estoque, perdas e 3 ajustes por mês) e Platinum (tudo do Prime, mais resultado do mês, metas e plano de ação).
         </p>
 
         <h2
@@ -107,7 +107,7 @@ export default function FooterWithModals() {
           2. Raio-X de Margem e contratação
         </h2>
         <p>
-          A etapa inicial consiste no Raio-X de Margem gratuito de 20 minutos sobre 3 itens do cardápio. A contratação do serviço (implantação no mês 1 e acompanhamento mensal a partir do mês 2) ocorre mediante formalização contratual entre as partes.
+          A etapa inicial consiste no Raio-X de Margem gratuito de 20 minutos sobre 3 itens do cardápio. A contratação ocorre mediante formalização contratual. A mensalidade é paga antes, a operação começa com o pagamento confirmado e não há taxa de implantação.
         </p>
 
         <h2
@@ -128,7 +128,7 @@ export default function FooterWithModals() {
           4. Confidencialidade
         </h2>
         <p>
-          Todas as receitas, fichas técnicas, notas de compra, contagens de estoque e relatórios de venda enviados pela cafeteria contratante são tratados sob sigilo comercial. Dúvidas podem ser enviadas a{" "}
+          Todas as receitas, fichas técnicas, notas de compra, contagens de estoque e relatórios de venda enviados pelo estabelecimento contratante são tratados sob sigilo comercial. Dúvidas podem ser enviadas a{" "}
           <a
             href="mailto:contato@metodoestrato.com"
             className="text-accent-dark no-underline hover:underline"
@@ -145,7 +145,7 @@ export default function FooterWithModals() {
           5. Escopo e responsabilidades
         </h2>
         <p>
-          O serviço não inclui pagamento de contas, movimentação bancária, emissão de notas ou contabilidade fiscal. A decisão e a execução dos ajustes recomendados cabem exclusivamente à administração da cafeteria contratante.
+          O serviço não inclui pagamento de contas, movimentação bancária, emissão de notas ou contabilidade fiscal. A decisão e a execução dos ajustes recomendados cabem exclusivamente à administração do estabelecimento contratante. Não há fidelidade nem multa: o cancelamento é feito pelo botão no sistema, não gera novas cobranças e o acesso segue até o fim do mês já pago. Os dados ficam guardados por 30 dias após o fim do acesso.
         </p>
 
         <h2
@@ -190,7 +190,7 @@ export default function FooterWithModals() {
             <strong>Navegação nesta página:</strong> eventos técnicos de visita e clique nos botões de agendamento do Raio-X para mensuração de anúncios.
           </li>
           <li>
-            <strong>Pré-análise e atendimento (formulário e WhatsApp):</strong> nome, cafeteria, cidade, faixa de faturamento e informações dos 3 itens do cardápio informadas voluntariamente pelo responsável.
+            <strong>Pré-análise e atendimento (formulário e WhatsApp):</strong> nome, estabelecimento, cidade, faixa de faturamento e informações dos 3 itens do cardápio informadas voluntariamente pelo responsável.
           </li>
           <li>
             <strong>Execução contratual:</strong> dados cadastrais e fiscais (CPF/CNPJ) para emissão contratual e cobrança via Asaas, além de notas de compra, estoque e relatórios de venda enviados mensalmente pelo cliente.

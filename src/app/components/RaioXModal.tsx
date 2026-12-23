@@ -82,7 +82,7 @@ export default function RaioXModal() {
   const avancarParaItens = (e: React.FormEvent) => {
     e.preventDefault();
     if (!responsavel.trim() || !cafeteriaCidade.trim()) {
-      setErro("Preencha seu nome e o nome/cidade da cafeteria para continuar.");
+      setErro("Preencha seu nome e o nome do negócio e a cidade para continuar.");
       return;
     }
     setErro("");
@@ -114,7 +114,7 @@ export default function RaioXModal() {
       "",
       "--- FICHA RAIO-X DE MARGEM ---",
       `Responsável: ${responsavel.trim()}`,
-      `Cafeteria / Cidade: ${cafeteriaCidade.trim()}`,
+      `Negócio / Cidade: ${cafeteriaCidade.trim()}`,
       `Faturamento mensal: ${faturamento}`,
       `Insumos-base: Café ${cafeTxt} | Leite ${leiteTxt}`,
       "",
@@ -137,7 +137,7 @@ export default function RaioXModal() {
       title="Raio-X de Margem (20 min, gratuito)"
       subtitle={
         etapa === 1
-          ? "Etapa 1 de 2 · Dados rápidos da sua cafeteria"
+          ? "Etapa 1 de 2 · Dados rápidos do seu negócio"
           : etapa === 2
             ? "Etapa 2 de 2 · Os 3 itens que mais vendem no balcão"
             : "Ficha pronta para envio no WhatsApp"
@@ -176,7 +176,7 @@ export default function RaioXModal() {
                 htmlFor="rx-cafeteria"
                 className="block font-mono text-[11px] uppercase tracking-[0.08em] text-on-dark mb-1.5"
               >
-                Cafeteria e cidade *
+                Negócio e cidade *
               </label>
               <input
                 id="rx-cafeteria"

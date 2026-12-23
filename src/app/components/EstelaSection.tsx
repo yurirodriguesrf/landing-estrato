@@ -21,8 +21,8 @@ const COMPARATIVO = [
   },
   {
     opcao: "Método Estrato",
-    entrega: "Os pontos cegos identificados e 3 ajustes por mês",
-    deixa: "Você só manda as notas e decide",
+    entrega: "Camadas do cardápio à decisão, conforme o plano",
+    deixa: "Com os números e os próximos ajustes",
     destaque: true,
   },
 ];

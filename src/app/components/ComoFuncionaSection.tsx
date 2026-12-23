@@ -3,27 +3,27 @@ import Reveal from "./RevealWrapper";
 const ETAPAS = [
   {
     num: "01",
-    nome: "Mapear",
-    quando: "mês 1",
-    desc: "Calculamos o custo real dos 20 itens que mais vendem e definimos a margem-alvo de cada um.",
+    nome: "Começar",
+    quando: "após o pagamento",
+    desc: "Pagamento confirmado, a operação começa. Você envia cardápio, notas, receitas e relatório de vendas.",
   },
   {
     num: "02",
-    nome: "Medir",
-    quando: "todo mês",
-    desc: "Você manda as notas no WhatsApp e a contagem do estoque. A gente compara o custo previsto com o real.",
+    nome: "Mapear",
+    quando: "até 90 dias",
+    desc: "Montamos as fichas pelos itens que mais vendem. O restante do cardápio entra em etapas.",
   },
   {
     num: "03",
-    nome: "Corrigir",
+    nome: "Medir",
     quando: "todo mês",
-    desc: "Você recebe a leitura dos 4 pontos cegos e 3 ajustes priorizados, com responsável e data.",
+    desc: "Você envia as notas no WhatsApp e conta o estoque principal. Comparamos o previsto com o real.",
   },
   {
     num: "04",
-    nome: "Acompanhar",
-    quando: "contínuo",
-    desc: "Alerta quando a margem de um item cai, fechamento do mês até o dia 5 e uma conversa de 30 minutos.",
+    nome: "Corrigir",
+    quando: "todo mês",
+    desc: "Até o dia 5, você recebe 3 ajustes por ordem de prioridade. No Platinum, eles viram plano de ação acompanhado.",
   },
 ];
 
@@ -39,7 +39,7 @@ export default function ComoFuncionaSection() {
         <Reveal className="mb-14 md:mb-20">
           <p className="eyebrow text-accent mb-4">Como funciona</p>
           <h2 id="como-funciona-titulo" className="h2-lg text-ink m-0">
-            O método em 4 etapas
+            Do pagamento ao primeiro ajuste
           </h2>
         </Reveal>
 
@@ -80,7 +80,7 @@ export default function ComoFuncionaSection() {
 
         <Reveal className="mt-10 pt-6 hairline-top">
           <p className="m-0 text-sm md:text-base text-ink">
-            <strong className="font-medium">O que fica com você:</strong> mandar as notas, contar o estoque dos itens principais uma vez por mês e decidir os ajustes.
+            <strong className="font-medium">O que fica com você:</strong> enviar notas e relatório de vendas, contar o estoque principal (duas vezes no primeiro mês, depois uma) e decidir os ajustes.
           </p>
         </Reveal>
       </div>
