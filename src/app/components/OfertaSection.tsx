@@ -1,8 +1,8 @@
 import Reveal from "./RevealWrapper";
 import Cta from "./Cta";
 
-// Vire para true quando o resultado do mês e o ponto de equilíbrio estiverem publicados no sistema.
-const PLATINUM_ABERTO = false;
+// false mostra o selo "Em breve" no Platinum.
+const PLATINUM_ABERTO = true;
 
 const PLANOS = [
   {
@@ -18,7 +18,7 @@ const PLANOS = [
       "Aviso quando a margem de um item cair",
       "Contagem mensal, previsto x real e perdas",
       "3 ajustes até o dia 5",
-      "1 conversa de 30 minutos por mês",
+      "1 reunião mensal",
     ],
   },
   {
@@ -35,7 +35,7 @@ const PLANOS = [
       "Plano de ação: responsável, prazo, feito e efeito",
       "Cardápio revisto a cada 3 meses",
       "Até 1 simulação de preços por mês",
-      "2 conversas de 30 minutos por mês",
+      "2 reuniões mensais",
       "Painel de 1 página",
     ],
   },

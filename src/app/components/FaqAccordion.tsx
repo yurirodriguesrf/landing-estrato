@@ -26,7 +26,7 @@ const FAQS = [
     id: "4",
     question: "Quanto tempo da minha semana isso ocupa?",
     answer:
-      "Você envia notas e vendas, conta o estoque principal e participa de 1 conversa por mês (2 no Platinum). No início há também o envio de cardápio e receitas.",
+      "Você envia notas e vendas, conta o estoque principal e participa de 1 reunião por mês (2 no Platinum). No início há também o envio de cardápio e receitas.",
   },
   {
     id: "5",
