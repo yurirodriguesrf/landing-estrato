@@ -375,6 +375,8 @@ h1 .linha{display:block}
 .nivel.vazio{border-left:1px dashed #1f212466;margin-left:5px;color:#4b4a46}
 .nivel.comum li b{font-weight:500}
 .plano-cta{padding-top:18px}
+.plano .preco{margin-top:14px}
+.preco b{font:500 clamp(1.8rem,3vw,2.6rem)/1.1 var(--tit);letter-spacing:-.02em;margin-right:6px;white-space:nowrap}
 .letra{margin-top:40px;font-size:.88rem;max-width:62em}
 .saida{margin-top:12vh;display:grid;grid-template-columns:1.2fr 1fr;gap:40px 6vw;align-items:end}
 .frase{font:400 clamp(1.8rem,3.6vw,3.2rem)/1.2 var(--tit)}

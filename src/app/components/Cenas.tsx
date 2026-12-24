@@ -116,13 +116,13 @@ export default function Cenas() {
  <p className="sub">O Prime chega ao item. O Platinum segue até o mês e a decisão.</p>
  <div className="grade">
 <article className="plano prime">
-  <header><h3>Estrato Prime</h3><p>Para acertar o cardápio.</p></header>
+  <header><h3>Estrato Prime</h3><p>Para acertar o cardápio.</p><p className="preco"><b>R$ 1.497</b> por mês, por loja</p></header>
   <div className="nivel"><h4>1. Cardápio</h4><ul><li>Ficha e custo de cada item, sem limite</li><li>Custos atualizados pelas notas, toda semana</li><li>Aviso nosso quando a margem de um item cair</li></ul></div><div className="nivel"><h4>2. Estoque</h4><ul><li>Contagem mensal, previsto x real e perdas</li></ul></div><div className="nivel vazio"><h4>3. Resultado</h4><p>O Prime termina na camada 2.</p></div><div className="nivel vazio"><h4>4. Direção</h4><p>O Prime termina na camada 2.</p></div>
   <div className="nivel comum"><ul><li>3 ajustes até o dia 5</li><li><b>1 reunião mensal</b></li></ul></div>
   <div className="plano-cta"><Cta className="btn" origem="oferta-prime">Quero meu Raio-X de Margem</Cta></div>
 </article>
 <article className="plano platinum">
-  <header><h3>Estrato Platinum</h3><p>Para dirigir o negócio.</p></header>
+  <header><h3>Estrato Platinum</h3><p>Para dirigir o negócio.</p><p className="preco"><b>R$ 2.997</b> por mês, por loja</p></header>
   <div className="nivel"><h4>1. Cardápio</h4><ul><li>Ficha e custo de cada item, sem limite</li><li>Custos atualizados pelas notas, toda semana</li><li>Aviso nosso quando a margem de um item cair</li></ul></div><div className="nivel"><h4>2. Estoque</h4><ul><li>Contagem mensal, previsto x real e perdas</li></ul></div><div className="nivel"><h4>3. Resultado</h4><ul><li>Resultado do mês e despesas</li><li>Quanto a loja precisa vender para se pagar</li><li>CMV e equipe sobre as vendas</li><li>Teto de compras do mês</li><li>Margem por canal: balcão, cartão e delivery</li><li>Dashboard com a evolução mensal</li><li>Projeção de 60 dias no relatório, após 3 meses de histórico</li></ul></div><div className="nivel"><h4>4. Direção</h4><ul><li>Metas do mês</li><li>Plano de ação: responsável, prazo, feito e efeito</li><li>Engenharia de cardápio todo mês</li><li>Ficha de produção para a equipe</li><li>Preço de lançamento para itens novos</li><li>Até 1 simulação de preços por mês</li></ul></div>
   <div className="nivel comum"><ul><li>3 ajustes até o dia 5</li><li><b>2 reuniões mensais</b></li></ul></div>
   <div className="plano-cta"><Cta className="btn" origem="oferta-platinum">Quero meu Raio-X de Margem</Cta></div>
