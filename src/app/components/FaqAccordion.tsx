@@ -14,7 +14,7 @@ const FAQS = [
     id: "1",
     question: "Por que não jogar o relatório do sistema no ChatGPT?",
     answer:
-      "A IA responde sobre os números que você der. O trabalho está em ter os números certos todo mês: custo atualizado de cada item, perdas e estoque. É isso que a gente faz por você.",
+      "A IA responde sobre os números que você der. O trabalho está em ter os números certos todo mês: custo atualizado de cada item, perdas e estoque. É isso que nós fazemos por você.",
   },
   {
     id: "2",
@@ -24,9 +24,9 @@ const FAQS = [
   },
   {
     id: "3",
-    question: "Meu contador já manda o DRE. Qual a diferença?",
+    question: "Meu contador já manda a DRE. Qual a diferença?",
     answer:
-      "O contador cuida dos impostos e do DRE fiscal. A gente olha o lucro de cada item e o que ajustar, com o fechamento até o dia 5.",
+      "O contador cuida dos impostos e da DRE fiscal. Nós olhamos o lucro de cada item e o que ajustar, com o fechamento até o 5º dia útil.",
   },
   {
     id: "4",

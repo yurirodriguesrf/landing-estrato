@@ -58,7 +58,7 @@ export default function Cenas() {
   <div className="cena-img"><picture><source media="(max-width:860px)" srcSet="/images/v2/direcao-9x16.webp" /><img src="/images/v2/direcao-16x9.webp" alt="Mãos reorganizando cartões do cardápio no balcão" loading="lazy" /></picture></div>
   <div className="cena-txt">
     <p className="cena-meta"><span>Camada 4, Direção</span><span>Platinum</span></p>
-    <h3>O que fazer agora, e foi feito?</h3>
+    <h3>O que fazer agora — e o que foi feito?</h3>
     <p>Metas do mês e um plano de ação com responsável e prazo. A cada 15 dias, voltamos ao que foi feito e ao efeito.</p>
     <p className="cego">Decisão sem acompanhamento vira intenção.</p>
   </div>
@@ -77,7 +77,7 @@ export default function Cenas() {
   </div>
   <div className="pilha">
 <article className="folha" data-i="0">
-  <header><h3>Relatório do mês</h3><p>Até o dia 5. Prime e Platinum.</p></header>
+  <header><h3>Relatório do mês</h3><p>Até o 5º dia útil. Prime e Platinum.</p></header>
   <dl><div><dt>1. Preço</dt><dd>Rever o preço do item cujo custo subiu.</dd></div><div><dt>2. Receita</dt><dd>Voltar a porção do item à ficha técnica.</dd></div><div><dt>3. Perda</dt><dd>Ajustar a produção do que sobra na vitrine.</dd></div></dl>
   <footer><span>Três ajustes, em ordem de prioridade.</span><span>Modelo ilustrativo, sem dados de cliente</span></footer>
 </article>
@@ -88,7 +88,7 @@ export default function Cenas() {
 </article>
 <article className="folha" data-i="2">
   <header><h3>Dashboard com a evolução mensal</h3><p>Platinum.</p></header>
-  <dl><div><dt>Sobrou</dt><dd>Resultado do mês, com as despesas.</dd></div><div><dt>Falta vender</dt><dd>Quanto a loja precisa para se pagar.</dd></div><div><dt>Próximas ações</dt><dd>Responsável, prazo, situação e efeito.</dd></div></dl>
+  <dl><div><dt>Sobrou</dt><dd>Resultado do mês, com as despesas.</dd></div><div><dt>Para se pagar</dt><dd>Quanto ainda falta vender no mês para pagar as contas.</dd></div><div><dt>Próximas ações</dt><dd>Responsável, prazo, situação e efeito.</dd></div></dl>
   <footer><span>O negócio inteiro, mês a mês.</span><span>Modelo ilustrativo, sem dados de cliente</span></footer>
 </article></div>
  </div>
@@ -99,32 +99,33 @@ export default function Cenas() {
   <figure><picture><source media="(max-width:860px)" srcSet="/images/v2/parte-9x16.webp" /><img src="/images/v2/parte-16x9.webp" alt="Mãos fotografando uma nota de fornecedor com o celular" loading="lazy" /></picture></figure>
   <div className="parte-txt">
    <h2 id="t-parte">Sua parte são quatro coisas.</h2>
-   <ol><li>Mandar as notas pelo WhatsApp.</li><li>Enviar o relatório de vendas do seu sistema.</li><li>Contar o estoque principal.</li><li>Decidir e executar os ajustes.</li></ol>
+   <ol><li>Mandar as notas pelo WhatsApp.</li><li>Enviar o relatório de vendas do seu sistema (no Platinum, também as despesas do mês).</li><li>Contar o estoque principal.</li><li>Decidir e executar os ajustes.</li></ol>
   </div>
  </div>
 </section>
 
 <section className="quem" aria-labelledby="t-quem">
  <h2 id="t-quem" className="oculto">Para quem</h2>
- <p className="palavras" data-chips>Cafeterias <i><img src="/images/v2/cafeterias.webp" alt="" loading="lazy" /></i>, bistrôs <i><img src="/images/v2/bistros.webp" alt="" loading="lazy" /></i>, padarias artesanais <i><img src="/images/v2/cardapio.webp" alt="" loading="lazy" /></i> e confeitarias <i><img src="/images/v2/confeitarias.webp" alt="" loading="lazy" /></i>.</p>
- <p className="piso">Com loja física e faturamento a partir de R$ 60 mil por mês.</p>
+ <p className="palavras" data-chips><span className="par">Cafeterias <i><img src="/images/v2/cafeterias.webp" alt="" loading="lazy" /></i>,</span> <span className="par">bistrôs <i><img src="/images/v2/bistros.webp" alt="" loading="lazy" /></i>,</span> padarias <span className="par">artesanais <i><img src="/images/v2/cardapio.webp" alt="" loading="lazy" /></i></span> e <span className="par">confeitarias <i><img src="/images/v2/confeitarias.webp" alt="" loading="lazy" /></i>.</span></p>
+ <p className="piso">Com loja física e faturamento a partir de R$&nbsp;60&nbsp;mil por mês.</p>
  <p className="contraste" data-rise>Um programa espera você alimentar. O contador olha o fiscal. O BPO organiza o caixa. Nós olhamos o que sobra em cada item e o que fazer com isso.</p>
 </section>
 
 <section className="planos" id="planos" aria-labelledby="t-planos">
+ <p className="dentro">Montar essa rotina dentro de casa exige contratar alguém com domínio de custos e DRE — assumindo salário, encargos, treinamento e o risco de perder o histórico se a pessoa sair — ou parar sua operação para fazer você mesmo. No Método Estrato, você contrata só a inteligência de margem, sem vínculo trabalhista e sem taxa de implantação.</p>
  <h2 id="t-planos" data-rise>Dois planos. Muda a profundidade.</h2>
  <p className="sub">O Prime chega ao item. O Platinum segue até o mês e a decisão.</p>
  <div className="grade">
 <article className="plano prime">
   <header><h3>Estrato Prime</h3><p>Para acertar o cardápio.</p><p className="preco"><b>R$ 1.497</b> por mês, por loja</p></header>
   <div className="nivel"><h4>1. Cardápio</h4><ul><li>Ficha e custo de cada item, sem limite</li><li>Custos atualizados pelas notas, toda semana</li><li>Aviso nosso quando a margem de um item cair</li></ul></div><div className="nivel"><h4>2. Estoque</h4><ul><li>Contagem mensal, previsto x real e perdas</li></ul></div><div className="nivel vazio"><h4>3. Resultado</h4><p>O Prime termina na camada 2.</p></div><div className="nivel vazio"><h4>4. Direção</h4><p>O Prime termina na camada 2.</p></div>
-  <div className="nivel comum"><ul><li>3 ajustes até o dia 5</li><li><b>1 reunião mensal</b></li></ul></div>
+  <div className="nivel comum"><ul><li>3 ajustes até o 5º dia útil</li><li><b>1 reunião mensal</b></li></ul></div>
   <div className="plano-cta"><Cta className="btn" origem="oferta-prime">Quero meu Raio-X de Margem</Cta></div>
 </article>
 <article className="plano platinum">
   <header><h3>Estrato Platinum</h3><p>Para dirigir o negócio.</p><p className="preco"><b>R$ 2.997</b> por mês, por loja</p></header>
-  <div className="nivel"><h4>1. Cardápio</h4><ul><li>Ficha e custo de cada item, sem limite</li><li>Custos atualizados pelas notas, toda semana</li><li>Aviso nosso quando a margem de um item cair</li></ul></div><div className="nivel"><h4>2. Estoque</h4><ul><li>Contagem mensal, previsto x real e perdas</li></ul></div><div className="nivel"><h4>3. Resultado</h4><ul><li>Resultado do mês e despesas</li><li>Quanto a loja precisa vender para se pagar</li><li>CMV e equipe sobre as vendas</li><li>Teto de compras do mês</li><li>Margem por canal: balcão, cartão e delivery</li><li>Dashboard com a evolução mensal</li><li>Projeção de 60 dias no relatório, após 3 meses de histórico</li></ul></div><div className="nivel"><h4>4. Direção</h4><ul><li>Metas do mês</li><li>Plano de ação: responsável, prazo, feito e efeito</li><li>Engenharia de cardápio todo mês</li><li>Ficha de produção para a equipe</li><li>Preço de lançamento para itens novos</li><li>Até 1 simulação de preços por mês</li></ul></div>
-  <div className="nivel comum"><ul><li>3 ajustes até o dia 5</li><li><b>2 reuniões mensais</b></li></ul></div>
+  <div className="nivel"><h4>1. Cardápio</h4><ul><li>Ficha e custo de cada item, sem limite</li><li>Custos atualizados pelas notas, toda semana</li><li>Aviso nosso quando a margem de um item cair</li></ul></div><div className="nivel"><h4>2. Estoque</h4><ul><li>Contagem mensal, previsto x real e perdas</li></ul></div><div className="nivel"><h4>3. Resultado</h4><ul><li>Resultado do mês e despesas</li><li>Quanto a loja precisa vender para se pagar</li><li>CMV e equipe sobre as vendas</li><li>Teto de compras do mês</li><li>Margem por canal: balcão, delivery e taxas de cartão</li><li>Dashboard com a evolução mensal</li><li>Projeção de 60 dias no relatório, após 3 meses de histórico</li></ul></div><div className="nivel"><h4>4. Direção</h4><ul><li>Metas do mês</li><li>Plano de ação: responsável, prazo, feito e efeito</li><li>Engenharia de cardápio todo mês</li><li>Ficha de produção para a equipe</li><li>Preço de lançamento para itens novos</li><li>Até 1 simulação de preços por mês</li></ul></div>
+  <div className="nivel comum"><ul><li>3 ajustes até o 5º dia útil</li><li><b>2 reuniões mensais</b></li></ul></div>
   <div className="plano-cta"><Cta className="btn" origem="oferta-platinum">Quero meu Raio-X de Margem</Cta></div>
 </article></div>
  <p className="letra">Planos para uma loja. Loja adicional sob proposta. O aviso de margem é enviado por nós, por mensagem; não é automático. Não inclui contabilidade, impostos, pagamentos, acesso a banco, compras em seu nome nem visitas.</p>

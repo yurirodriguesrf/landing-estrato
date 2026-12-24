@@ -354,6 +354,7 @@ h1 .linha{display:block}
 
 .quem{padding:18vh var(--x);text-align:left}
 .palavras{font:400 clamp(2.1rem,6.2vw,6rem)/1.3 var(--tit);letter-spacing:-.02em;max-width:15em}
+.palavras .par{white-space:nowrap}
 .palavras i{display:inline-block;width:1.45em;height:.82em;overflow:hidden;vertical-align:-.06em}
 .palavras i img{width:1.45em;height:100%;object-fit:cover;object-position:50% 62%}
 .piso{margin-top:28px;color:var(--m)}
@@ -375,6 +376,7 @@ h1 .linha{display:block}
 .nivel.vazio{border-left:1px dashed #1f212466;margin-left:5px;color:#4b4a46}
 .nivel.comum li b{font-weight:500}
 .plano-cta{padding-top:18px}
+.dentro{max-width:40em;font-size:clamp(1.15rem,1.7vw,1.45rem);line-height:1.5;border-bottom:1px solid #1f212440;padding-bottom:6vh;margin-bottom:8vh}
 .plano .preco{margin-top:14px}
 .preco b{font:500 clamp(1.8rem,3vw,2.6rem)/1.1 var(--tit);letter-spacing:-.02em;margin-right:6px;white-space:nowrap}
 .letra{margin-top:40px;font-size:.88rem;max-width:62em}
@@ -438,7 +440,7 @@ h1 .linha{display:block}
  .marca{font-size:1rem}
  .heroi-pe{grid-template-columns:1fr;margin-top:22px;gap:18px}
  .heroi-pe p{font-size:.97rem}
- .heroi-pe .btn{width:100%}
+ .heroi-pe .btn,.plano-cta .btn,.final .btn{width:100%}
  .fundo ul{grid-template-columns:1fr 1fr}
  .fundo li b{font-size:1.25rem}
  .fundo li{font-size:.9rem;line-height:1.4}

@@ -25,12 +25,12 @@ export default function FooterWithModals() {
                 Método Estrato
               </p>
               <p className="text-sm text-on-dark-muted m-0">
-                Inteligência de Gestão para cafeterias, bistrôs, padarias e confeitarias.
+                Inteligência de Gestão para cafeterias, bistrôs, padarias artesanais e confeitarias.
               </p>
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-x-7 gap-y-2">
+          <div className="grid grid-cols-2 w-full justify-items-start gap-x-7 gap-y-2 sm:flex sm:w-auto sm:flex-wrap sm:items-center">
             {[
               { label: "Termos de uso", action: () => setOpenModal("termos") },
               {
@@ -190,7 +190,7 @@ export default function FooterWithModals() {
             <strong>Pré-análise e atendimento (formulário e WhatsApp):</strong> nome, estabelecimento, cidade, faixa de faturamento e informações dos 3 itens do cardápio informadas voluntariamente pelo responsável.
           </li>
           <li>
-            <strong>Execução contratual:</strong> dados cadastrais e fiscais (CPF/CNPJ) para emissão contratual e cobrança via Asaas, além de notas de compra, estoque e relatórios de venda enviados mensalmente pelo cliente.
+            <strong>Execução contratual:</strong> dados cadastrais e fiscais (CPF/CNPJ) para emissão contratual e cobrança via Asaas, além das notas de compra enviadas toda semana, da contagem do estoque principal e dos relatórios de venda enviados todo mês e, no plano Platinum, das despesas do mês.
           </li>
         </ul>
 
@@ -219,7 +219,10 @@ export default function FooterWithModals() {
             <strong>Asaas Gestão Financeira Instituição de Pagamento S.A.:</strong> processamento de cobranças contratuais via PIX e cartão de crédito.
           </li>
           <li>
-            <strong>Meta Platforms, Inc. (Meta Pixel):</strong> mensuração agregada de visualizações de página (<code>PageView</code>) e solicitações de Raio-X (<code>Lead</code>) nesta página institucional, sem envio de dados financeiros internos.
+            <strong>Meta Platforms, Inc. (Meta Pixel):</strong> mensuração agregada de visualizações de página (<code>PageView</code>) e solicitações de Raio-X (<code>Lead</code>) nesta página institucional. O Meta Pixel registra apenas eventos da página, sem dados financeiros.
+          </li>
+          <li>
+            <strong>WhatsApp (Meta):</strong> canal escolhido pelo cliente para o envio de notas fiscais e relatórios. Esse envio é separado do Meta Pixel.
           </li>
           <li>
             <strong>Infraestrutura em nuvem e inteligência analítica interna (Supabase/AWS/Anthropic/Resend):</strong> processamento seguro do trabalho interno da equipe, sem uso para treinamento público.
