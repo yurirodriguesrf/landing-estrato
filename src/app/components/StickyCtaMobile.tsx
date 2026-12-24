@@ -48,18 +48,18 @@ export default function StickyCtaMobile() {
         visible ? "translate-y-0" : "translate-y-full"
       }`}
       style={{
-        background: "rgba(22, 21, 20, 0.94)",
+        background: "rgba(31, 33, 36, 0.95)",
         height: "calc(62px + env(safe-area-inset-bottom))",
         paddingBottom: "env(safe-area-inset-bottom)",
       }}
       inert={!visible}
     >
       <div className="min-w-0">
-        <span className="block font-mono text-[10px] uppercase tracking-[0.08em] text-accent-dark">
+        <span className="block text-[10px] uppercase tracking-[0.08em] text-accent-dark">
           20 min · Gratuito
         </span>
         <span className="block text-xs text-on-dark truncate">
-          3 itens do seu cardápio
+          3 itens do cardápio
         </span>
       </div>
       <button

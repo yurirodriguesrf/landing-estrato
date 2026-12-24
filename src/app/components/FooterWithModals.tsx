@@ -25,7 +25,7 @@ export default function FooterWithModals() {
                 Método Estrato
               </p>
               <p className="text-sm text-on-dark-muted m-0">
-                Margem para cafeterias, bistrôs, padarias e confeitarias.
+                Inteligência de Gestão para cafeterias, bistrôs, padarias e confeitarias.
               </p>
             </div>
           </div>
@@ -69,9 +69,6 @@ export default function FooterWithModals() {
           <div className="arch-shell py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-on-dark-muted">
             <span>
               © 2026 Método Estrato — Silverback Media Co. Todos os direitos reservados.
-            </span>
-            <span className="font-mono text-[10.5px] uppercase tracking-[0.08em]">
-              MÉTODO ESTRATO · BRASIL
             </span>
           </div>
         </div>

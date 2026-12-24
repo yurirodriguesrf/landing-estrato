@@ -89,20 +89,19 @@ export default function FaqAccordion() {
       id="faq"
       data-layer="DÚVIDAS"
       aria-labelledby="faq-titulo"
-      className="bg-paper hairline-top"
+      className="bg-obsidian text-on-dark on-dark hairline-top"
     >
       <div className="arch-shell py-24 md:py-[136px]">
         <Reveal className="grid lg:grid-cols-12 gap-10 lg:gap-16 items-start">
           <div className="lg:col-span-4 lg:sticky lg:top-28">
-            <p className="eyebrow text-accent mb-4">Dúvidas</p>
-            <h2 id="faq-titulo" className="h2 text-ink mb-5">
-              Perguntas frequentes
+                        <h2 id="faq-titulo" className="h2 mb-5">
+              Antes de começar.
             </h2>
-            <p className="text-ink-muted text-[0.95rem] leading-relaxed m-0">
+            <p className="text-on-dark-muted text-[0.95rem] leading-relaxed m-0">
               Se precisar falar direto por e-mail, escreva para{" "}
               <a
                 href="mailto:contato@metodoestrato.com"
-                className="link-quiet underline text-ink"
+                className="link-quiet underline text-on-dark"
               >
                 contato@metodoestrato.com
               </a>
@@ -123,15 +122,15 @@ export default function FaqAccordion() {
                       aria-expanded={open}
                       aria-controls={`faq-painel-${id}`}
                       onClick={() => setAberto(open ? null : id)}
-                      className="w-full min-h-[62px] py-4 flex items-center justify-between gap-6 text-left bg-transparent border-0 cursor-pointer font-sans text-base font-medium text-ink hover:text-accent transition-colors"
+                      className="w-full min-h-[62px] py-4 flex items-center justify-between gap-6 text-left bg-transparent border-0 cursor-pointer font-sans text-base font-medium text-on-dark hover:text-accent-dark transition-colors"
                     >
                       <span className="flex items-baseline gap-4">
-                        <span className="font-mono text-[11px] text-accent tnum">
+                        <span className="text-[12px] text-accent-dark tnum">
                           {String(posicao + 1).padStart(2, "0")}
                         </span>
                         <span>{question}</span>
                       </span>
-                      <span className="faq-icon text-accent" aria-hidden="true" />
+                      <span className="faq-icon text-accent-dark" aria-hidden="true" />
                     </button>
                   </h3>
 
@@ -143,7 +142,7 @@ export default function FaqAccordion() {
                     className="accordion-grid"
                   >
                     <div className="accordion-inner">
-                      <p className="pb-6 pl-8 pr-6 m-0 text-ink-muted text-[0.95rem] leading-relaxed">
+                      <p className="pb-6 pl-8 pr-6 m-0 text-on-dark-muted text-[0.95rem] leading-relaxed">
                         {answer}
                       </p>
                     </div>

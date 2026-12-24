@@ -3,36 +3,27 @@ import localFont from "next/font/local";
 import Script from "next/script";
 import "./globals.css";
 
-const playfair = localFont({
-  src: [
-    { path: "./fonts/playfair-normal.woff2", weight: "400 900", style: "normal" },
-    { path: "./fonts/playfair-italic.woff2", weight: "400 900", style: "italic" },
-  ],
-  variable: "--font-playfair",
+const titulos = localFont({
+  src: "./fonts/InstrumentSans.woff2",
+  weight: "400 700",
+  variable: "--font-titulo",
   display: "swap",
 });
 
-const inter = localFont({
-  src: "./fonts/inter-latin.woff2",
-  weight: "100 900",
-  variable: "--font-inter",
-  display: "swap",
-});
-
-const jetbrainsMono = localFont({
-  src: "./fonts/jetbrains-latin.woff2",
-  weight: "100 800",
-  variable: "--font-jetbrains",
+const corpo = localFont({
+  src: "./fonts/DMSans-Variable.woff2",
+  weight: "100 1000",
+  variable: "--font-corpo",
   display: "swap",
 });
 
 export const viewport: Viewport = {
-  themeColor: "#F5F2EC",
+  themeColor: "#1F2124",
 };
 
-const SEO_TITLE = "Método Estrato · Margem para cafeterias, bistrôs, padarias e confeitarias";
+const SEO_TITLE = "Método Estrato | Inteligência de Gestão";
 const SEO_DESCRIPTION =
-  "Veja quanto sobra em cada item e os pontos cegos da margem: preço, receita, compra e perda. Raio-X gratuito de 20 minutos.";
+  "Inteligência de Gestão para cafeterias, bistrôs, padarias artesanais e confeitarias: margem e CMV acompanhados todo mês. Raio-X gratuito de 20 minutos.";
 
 export const metadata: Metadata = {
   title: SEO_TITLE,
@@ -76,7 +67,7 @@ export default function RootLayout({
   return (
     <html
       lang="pt-BR"
-      className={`${playfair.variable} ${inter.variable} ${jetbrainsMono.variable}`}
+      className={`${titulos.variable} ${corpo.variable}`}
     >
       <head>
         <script

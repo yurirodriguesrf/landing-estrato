@@ -1,8 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Método Estrato">
-  <rect width="64" height="64" rx="4" fill="#161514"/>
-  <line x1="14" y1="12" x2="14" y2="52" stroke="#F5F2EC" stroke-opacity="0.28" stroke-width="1.5"/>
-  <rect x="20" y="15" width="30" height="4.5" fill="#F5F2EC" fill-opacity="0.45"/>
-  <rect x="20" y="25" width="24" height="4.5" fill="#F5F2EC" fill-opacity="0.72"/>
-  <rect x="20" y="35" width="32" height="5" fill="#D97A57"/>
-  <rect x="20" y="45.5" width="27" height="5.5" fill="#F5F2EC"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="1080" height="1080"><rect width="64" height="64" fill="#1F2124"/><g transform="translate(32 32) scale(0.78) translate(-32 -34)"><g fill="#F2F0E9"><rect x="10" y="12" width="40" height="6" opacity=".45"/><rect x="10" y="24" width="32" height="6" opacity=".7"/><rect x="10" y="36" width="44" height="7" fill="#C16B45"/><rect x="10" y="49" width="36" height="7"/></g></g></svg>
