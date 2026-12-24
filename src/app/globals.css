@@ -322,6 +322,15 @@ h1 .linha{display:block}
 .cego{color:var(--m);margin-top:12px}
 .veio{display:none}
 
+.etapas{padding:14vh var(--x) 4vh}
+.etapas h2{font-size:clamp(2rem,3.9vw,3.6rem)}
+.etapas ol{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:32px 24px;margin-top:56px}
+.etapas li{border-top:2px solid var(--t);padding-top:18px}
+.etapas li span{font-size:.88rem;color:var(--m)}
+.etapas h3{font-size:1.7rem;margin:6px 0 10px}
+.etapas li p{font-size:.97rem;color:var(--m)}
+.etapas-nota{margin-top:40px;max-width:48em}
+@media(max-width:860px){.etapas ol{grid-template-columns:1fr;margin-top:36px}}
 .entrega{padding:14vh var(--x)}
 .entrega h2{font-size:clamp(2rem,3.9vw,3.6rem)}
 .entrega-txt p{color:var(--m);margin-top:20px;max-width:30em}

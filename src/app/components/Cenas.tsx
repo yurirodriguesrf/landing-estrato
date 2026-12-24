@@ -1,5 +1,6 @@
 /* eslint-disable @next/next/no-img-element */
 import Cta from "./Cta";
+import ComoFunciona from "./ComoFunciona";
 
 export default function Cenas() {
   return (
@@ -65,6 +66,8 @@ export default function Cenas() {
    <div className="veio" aria-hidden="true"><i></i></div>
  </div></div>
 </section>
+
+<ComoFunciona />
 
 <section className="entrega" aria-labelledby="t-entrega">
  <div className="palco">
