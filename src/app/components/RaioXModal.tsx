@@ -5,13 +5,14 @@ import Modal from "./Modal";
 import {
   WHATSAPP_RAIO_X_URL,
   buildWhatsAppUrl,
+  openRaioXModal,
   trackRaioXLead,
 } from "./contato";
 
 interface ItemCardapio {
   nome: string;
   precoVenda: string;
-  origemItem: "Producao propria" | "Revenda (comprado pronto)";
+  origemItem: "Produção própria" | "Revenda (comprado pronto)";
   baseCusto: string;
 }
 
@@ -22,10 +23,18 @@ const FAIXAS_FATURAMENTO = [
   "Acima de R$ 120 mil/mês",
 ];
 
+// Aceita "16", "16,50", "16.50", "1.200,00" e o mesmo com "R$" na frente.
+function lerPreco(texto: string): string | null {
+  const limpo = texto.replace(/^\s*R\$\s*/i, "").trim();
+  if (!/^([1-9]\d{0,2}(\.\d{3})+(,\d{1,2})?|\d+([.,]\d{1,2})?)$/.test(limpo)) return null;
+  if (!/[1-9]/.test(limpo)) return null;
+  return limpo.replace(/\.(\d{1,2})$/, ",$1"); // 9.50 -> 9,50
+}
+
 const ITEM_VAZIO: ItemCardapio = {
   nome: "",
   precoVenda: "",
-  origemItem: "Producao propria",
+  origemItem: "Produção própria",
   baseCusto: "",
 };
 
@@ -36,7 +45,7 @@ export default function RaioXModal() {
 
   const [responsavel, setResponsavel] = useState("");
   const [cafeteriaCidade, setCafeteriaCidade] = useState("");
-  const [faturamento, setFaturamento] = useState(FAIXAS_FATURAMENTO[1]);
+  const [faturamento, setFaturamento] = useState("");
   const [precoKgCafe, setPrecoKgCafe] = useState("");
   const [precoLitroLeite, setPrecoLitroLeite] = useState("");
 
@@ -56,11 +65,17 @@ export default function RaioXModal() {
       setIsOpen(true);
     };
     window.addEventListener("estrato:open-raiox", handler);
+    // Link direto (bio do Instagram): /raio-x abre o formulário ao carregar.
+    if (window.location.pathname.replace(/\/$/, "") === "/raio-x") {
+      openRaioXModal("link_direto");
+    }
     return () => window.removeEventListener("estrato:open-raiox", handler);
   }, []);
 
   const close = useCallback(() => {
     setIsOpen(false);
+    // Reabrir depois da tela final volta ao início, com os dados preservados.
+    setEtapa((e) => (e === 3 ? 1 : e));
   }, []);
 
   const atualizarItem = (
@@ -82,7 +97,14 @@ export default function RaioXModal() {
   const avancarParaItens = (e: React.FormEvent) => {
     e.preventDefault();
     if (!responsavel.trim() || !cafeteriaCidade.trim()) {
-      setErro("Preencha seu nome e o nome do negócio e a cidade para continuar.");
+      setErro("Preencha seu nome, o nome do negócio e a cidade para continuar.");
+      return;
+    }
+    if (
+      (precoKgCafe.trim() && !lerPreco(precoKgCafe)) ||
+      (precoLitroLeite.trim() && !lerPreco(precoLitroLeite))
+    ) {
+      setErro("Café e leite: informe só o valor, como 95,00, ou deixe em branco.");
       return;
     }
     setErro("");
@@ -91,10 +113,18 @@ export default function RaioXModal() {
 
   const concluirEnvio = (e: React.FormEvent) => {
     e.preventDefault();
-    const preenchidos = itens.filter((i) => i.nome.trim() && i.precoVenda.trim());
-    if (preenchidos.length === 0) {
-      setErro("Informe pelo menos o Item 1 com nome e preço de venda.");
-      return;
+    for (const [i, it] of itens.entries()) {
+      const temNome = it.nome.trim() !== "";
+      const temPreco = it.precoVenda.trim() !== "";
+      if (i > 0 && !temNome && !temPreco && !it.baseCusto.trim()) continue;
+      if (!temNome) {
+        setErro(`Item ${i + 1}: informe o nome do produto.`);
+        return;
+      }
+      if (!lerPreco(it.precoVenda)) {
+        setErro(`Item ${i + 1}: informe o preço do cardápio em números, como 16,00.`);
+        return;
+      }
     }
     setErro("");
 
@@ -102,12 +132,12 @@ export default function RaioXModal() {
       .map((it, i) => {
         if (!it.nome.trim()) return `ITEM ${i + 1}: (não informado)`;
         const base = it.baseCusto.trim() ? it.baseCusto.trim() : "a levantar ao vivo";
-        return `ITEM ${i + 1}: ${it.nome.trim()} | Venda: R$ ${it.precoVenda.trim()} | ${it.origemItem} | Base: ${base}`;
+        return `ITEM ${i + 1}: ${it.nome.trim()} | Venda: R$ ${lerPreco(it.precoVenda)} | ${it.origemItem} | Base: ${base}`;
       })
       .join("\n");
 
-    const cafeTxt = precoKgCafe.trim() ? `R$ ${precoKgCafe.trim()}/kg` : "não informado";
-    const leiteTxt = precoLitroLeite.trim() ? `R$ ${precoLitroLeite.trim()}/L` : "não informado";
+    const cafeTxt = precoKgCafe.trim() ? `R$ ${lerPreco(precoKgCafe)}/kg` : "não informado";
+    const leiteTxt = precoLitroLeite.trim() ? `R$ ${lerPreco(precoLitroLeite)}/L` : "não informado";
 
     const mensagem = [
       "Olá! Quero agendar meu Raio-X de Margem.",
@@ -115,7 +145,7 @@ export default function RaioXModal() {
       "--- FICHA RAIO-X DE MARGEM ---",
       `Responsável: ${responsavel.trim()}`,
       `Negócio / Cidade: ${cafeteriaCidade.trim()}`,
-      `Faturamento mensal: ${faturamento}`,
+      `Faturamento mensal: ${faturamento || "não informado"}`,
       `Insumos-base: Café ${cafeTxt} | Leite ${leiteTxt}`,
       "",
       linhasItens,
@@ -140,10 +170,11 @@ export default function RaioXModal() {
           ? "Etapa 1 de 2 · Dados rápidos do seu negócio"
           : etapa === 2
             ? "Etapa 2 de 2 · Os 3 itens que mais vendem no balcão"
-            : "Ficha pronta para envio no WhatsApp"
+            : "Falta um passo: enviar no WhatsApp"
       }
       eyebrow="Pré-análise · 3 itens do cardápio"
       isOpen={isOpen}
+      scrollKey={etapa}
       onClose={close}
     >
       {etapa === 1 && (
@@ -203,6 +234,7 @@ export default function RaioXModal() {
               onChange={(e) => setFaturamento(e.target.value)}
               className={inputCls}
             >
+              <option value="">Selecione</option>
               {FAIXAS_FATURAMENTO.map((f) => (
                 <option key={f} value={f}>
                   {f}
@@ -253,7 +285,7 @@ export default function RaioXModal() {
             </div>
           </div>
 
-          {erro && <p className="text-accent-dark text-xs m-0">{erro}</p>}
+          {erro && <p role="alert" className="text-accent-dark text-xs m-0">{erro}</p>}
 
           <div className="pt-3 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-hairline-dark">
             <a
@@ -268,7 +300,7 @@ export default function RaioXModal() {
 
             <button
               type="submit"
-              className="btn-editorial btn-editorial--dark cursor-pointer"
+              className="btn-editorial btn-editorial--dark cursor-pointer !min-w-0 !gap-4"
             >
               <span>Informar os 3 itens</span>
               <span className="arrow" aria-hidden="true">
@@ -363,7 +395,7 @@ export default function RaioXModal() {
                       }
                       className={inputCls}
                     >
-                      <option value="Producao propria">Produção própria</option>
+                      <option value="Produção própria">Produção própria</option>
                       <option value="Revenda (comprado pronto)">
                         Revenda (comprado pronto)
                       </option>
@@ -375,7 +407,7 @@ export default function RaioXModal() {
                       htmlFor={`rx-item-base-${idx}`}
                       className="block text-xs text-on-dark-muted mb-1"
                     >
-                      {item.origemItem === "Producao propria"
+                      {item.origemItem === "Produção própria"
                         ? "Ingredientes principais / medidas aproximadas"
                         : "Quanto paga na unidade comprada (R$)"}
                     </label>
@@ -387,7 +419,7 @@ export default function RaioXModal() {
                         atualizarItem(idx, "baseCusto", e.target.value)
                       }
                       placeholder={
-                        item.origemItem === "Producao propria"
+                        item.origemItem === "Produção própria"
                           ? "Ex.: 18g café + 200ml leite"
                           : "Ex.: R$ 3,90 por unidade"
                       }
@@ -399,12 +431,15 @@ export default function RaioXModal() {
             );
           })}
 
-          {erro && <p className="text-accent-dark text-xs m-0">{erro}</p>}
+          {erro && <p role="alert" className="text-accent-dark text-xs m-0">{erro}</p>}
 
           <div className="pt-3 flex flex-col-reverse sm:flex-row sm:items-center justify-between gap-4 border-t border-hairline-dark">
             <button
               type="button"
-              onClick={() => setEtapa(1)}
+              onClick={() => {
+                setErro("");
+                setEtapa(1);
+              }}
               className="min-h-11 text-xs font-mono uppercase tracking-[0.08em] text-on-dark-muted hover:text-on-dark bg-transparent border-0 cursor-pointer text-left"
             >
               ← Voltar para etapa 1
@@ -412,7 +447,7 @@ export default function RaioXModal() {
 
             <button
               type="submit"
-              className="btn-editorial btn-editorial--dark cursor-pointer"
+              className="btn-editorial btn-editorial--dark cursor-pointer !min-w-0 !gap-4"
             >
               <span>Enviar para análise no WhatsApp</span>
               <span className="arrow" aria-hidden="true">
@@ -426,17 +461,17 @@ export default function RaioXModal() {
       {etapa === 3 && (
         <div className="flex flex-col gap-5 py-2">
           <p className="text-on-dark text-base m-0">
-            Sua ficha com os 3 itens foi montada e abrimos o WhatsApp para você enviar e agendar os 20 minutos gratuitos.
+            Sua ficha está pronta, mas <strong>ainda não chegou até nós</strong>. Toque em <strong>Enviar</strong> na conversa do WhatsApp para pedir seus 20 minutos gratuitos.
           </p>
           <p className="text-on-dark-muted text-sm m-0">
-            Caso o navegador tenha bloqueado a nova aba, toque no botão abaixo:
+            Se o WhatsApp não abriu, toque no botão abaixo:
           </p>
           <div className="flex flex-wrap items-center gap-4">
             <a
               href={urlFinal}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-editorial btn-editorial--dark"
+              className="btn-editorial btn-editorial--dark w-full sm:w-auto !min-w-0 !whitespace-normal !px-4"
             >
               <span>Abrir WhatsApp com minha ficha</span>
               <span className="arrow" aria-hidden="true">

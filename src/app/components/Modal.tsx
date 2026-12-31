@@ -10,6 +10,8 @@ interface ModalProps {
   isOpen: boolean;
   onClose: () => void;
   children: React.ReactNode;
+  /** Quando muda, o conteúdo volta ao topo (formulários em etapas). */
+  scrollKey?: string | number;
 }
 
 export default function Modal({
@@ -20,10 +22,16 @@ export default function Modal({
   isOpen,
   onClose,
   children,
+  scrollKey,
 }: ModalProps) {
   const closeBtnRef = useRef<HTMLButtonElement>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<Element | null>(null);
+  const corpoRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (corpoRef.current) corpoRef.current.scrollTop = 0;
+  }, [scrollKey]);
 
   useEffect(() => {
     if (isOpen) {
@@ -111,6 +119,7 @@ export default function Modal({
           </div>
         </div>
         <div
+          ref={corpoRef}
           className="overflow-y-auto p-6 text-on-dark-muted text-sm leading-relaxed flex-1"
           style={{ fontFamily: "var(--font-sans)" }}
         >
