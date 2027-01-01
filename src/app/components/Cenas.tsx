@@ -107,7 +107,7 @@ export default function Cenas() {
 <section className="quem" aria-labelledby="t-quem">
  <h2 id="t-quem" className="oculto">Para quem</h2>
  <p className="palavras" data-chips><span className="par">Cafeterias <i><img src="/images/v2/cafeterias.webp" alt="" loading="lazy" /></i>,</span> <span className="par">bistrôs <i><img src="/images/v2/bistros.webp" alt="" loading="lazy" /></i>,</span> padarias <span className="par">artesanais <i><img src="/images/v2/cardapio.webp" alt="" loading="lazy" /></i></span> e <span className="par">confeitarias <i><img src="/images/v2/confeitarias.webp" alt="" loading="lazy" /></i>.</span></p>
- <p className="piso">Com loja física e faturamento a partir de R$&nbsp;60&nbsp;mil por mês.</p>
+ <p className="piso">Para quem tem loja física e quer delegar o controle de margem.</p>
  <p className="contraste" data-rise>Um programa espera você alimentar. O contador olha o fiscal. O BPO organiza o caixa. Nós olhamos o que sobra em cada item e o que fazer com isso.</p>
 </section>
 
