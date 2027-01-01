@@ -44,7 +44,7 @@ const FAQS = [
     id: "6",
     question: "Tem período de teste?",
     answer:
-      "Não. A porta de entrada é o Raio-X gratuito: 20 minutos com 3 itens do seu cardápio, antes de qualquer contratação.",
+      "Não. A porta de entrada é o Raio-X gratuito, com 3 itens do seu cardápio, antes de qualquer contratação.",
   },
   {
     id: "7",

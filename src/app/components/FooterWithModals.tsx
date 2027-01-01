@@ -104,7 +104,7 @@ export default function FooterWithModals() {
           2. Raio-X de Margem e contratação
         </h2>
         <p>
-          A etapa inicial consiste no Raio-X de Margem gratuito de 20 minutos sobre 3 itens do cardápio. A contratação ocorre mediante formalização contratual. A mensalidade é paga antes, a operação começa com o pagamento confirmado e não há taxa de implantação.
+          A etapa inicial consiste no Raio-X de Margem gratuito sobre 3 itens do cardápio. A contratação ocorre mediante formalização contratual. A mensalidade é paga antes, a operação começa com o pagamento confirmado e não há taxa de implantação.
         </p>
 
         <h2

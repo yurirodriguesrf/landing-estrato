@@ -56,7 +56,7 @@ export default function StickyCtaMobile() {
     >
       <div className="min-w-0">
         <span className="block text-[10px] uppercase tracking-[0.08em] text-accent-dark">
-          20 min · Gratuito
+          Gratuito
         </span>
         <span className="block text-xs text-on-dark leading-tight">
           3 itens do cardápio

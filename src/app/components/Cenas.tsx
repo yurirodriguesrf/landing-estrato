@@ -12,7 +12,7 @@ export default function Cenas() {
    <h1><span className="linha"><span className="w"><span style={{ "--i": 0 } as React.CSSProperties}>Você</span></span> <span className="w"><span style={{ "--i": 1 } as React.CSSProperties}>cuida</span></span> <span className="w"><span style={{ "--i": 2 } as React.CSSProperties}>da</span></span> <span className="w"><span style={{ "--i": 3 } as React.CSSProperties}>casa.</span></span></span><span className="linha"><span className="w"><span style={{ "--i": 4 } as React.CSSProperties}>Nós</span></span> <span className="w"><span style={{ "--i": 5 } as React.CSSProperties}>cuidamos</span></span> <span className="w"><span style={{ "--i": 6 } as React.CSSProperties}>da</span></span> <span className="w"><span style={{ "--i": 7 } as React.CSSProperties}>margem.</span></span></span></h1>
    <div className="heroi-pe">
     <p>Inteligência de Gestão para cafeterias, bistrôs, padarias artesanais e confeitarias. Você envia os dados. Nós operamos o sistema, fazemos as contas de margem e CMV e dizemos o que ajustar primeiro.</p>
-    <div><Cta className="btn claro" origem="hero">Quero meu Raio-X de Margem</Cta><p className="nota">Gratuito, 20 minutos, 3 itens do seu cardápio.</p></div>
+    <div><Cta className="btn claro" origem="hero">Quero meu Raio-X de Margem</Cta><p className="nota">Gratuito, com 3 itens do seu cardápio.</p></div>
    </div>
   </div>
   <figure className="fresta"><picture><source media="(max-width:860px)" srcSet="/images/v2/abertura-9x16.webp" /><img src="/images/v2/abertura-16x9.webp" alt="Mãos pesando grãos de café na balança, no balcão" fetchPriority="high" /></picture></figure>

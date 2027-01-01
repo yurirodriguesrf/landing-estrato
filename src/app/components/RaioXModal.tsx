@@ -12,7 +12,7 @@ import {
 interface ItemCardapio {
   nome: string;
   precoVenda: string;
-  origemItem: "Produção própria" | "Revenda (comprado pronto)";
+  origemItem: "" | "Produção própria" | "Revenda (comprado pronto)";
   baseCusto: string;
 }
 
@@ -34,7 +34,7 @@ function lerPreco(texto: string): string | null {
 const ITEM_VAZIO: ItemCardapio = {
   nome: "",
   precoVenda: "",
-  origemItem: "Produção própria",
+  origemItem: "",
   baseCusto: "",
 };
 
@@ -46,8 +46,6 @@ export default function RaioXModal() {
   const [responsavel, setResponsavel] = useState("");
   const [cafeteriaCidade, setCafeteriaCidade] = useState("");
   const [faturamento, setFaturamento] = useState("");
-  const [precoKgCafe, setPrecoKgCafe] = useState("");
-  const [precoLitroLeite, setPrecoLitroLeite] = useState("");
 
   const [itens, setItens] = useState<[ItemCardapio, ItemCardapio, ItemCardapio]>([
     { ...ITEM_VAZIO },
@@ -100,13 +98,6 @@ export default function RaioXModal() {
       setErro("Preencha seu nome, o nome do negócio e a cidade para continuar.");
       return;
     }
-    if (
-      (precoKgCafe.trim() && !lerPreco(precoKgCafe)) ||
-      (precoLitroLeite.trim() && !lerPreco(precoLitroLeite))
-    ) {
-      setErro("Café e leite: informe só o valor, como 95,00, ou deixe em branco.");
-      return;
-    }
     setErro("");
     setEtapa(2);
   };
@@ -125,19 +116,26 @@ export default function RaioXModal() {
         setErro(`Item ${i + 1}: informe o preço do cardápio em números, como 16,00.`);
         return;
       }
+      if (!it.origemItem) {
+        setErro(`Item ${i + 1}: escolha se você produz ou compra pronto.`);
+        return;
+      }
     }
     setErro("");
 
     const linhasItens = itens
       .map((it, i) => {
         if (!it.nome.trim()) return `ITEM ${i + 1}: (não informado)`;
-        const base = it.baseCusto.trim() ? it.baseCusto.trim() : "a levantar ao vivo";
-        return `ITEM ${i + 1}: ${it.nome.trim()} | Venda: R$ ${lerPreco(it.precoVenda)} | ${it.origemItem} | Base: ${base}`;
+        const revenda = it.origemItem === "Revenda (comprado pronto)";
+        const valor = lerPreco(it.baseCusto);
+        const base = !it.baseCusto.trim()
+          ? "a levantar na conversa"
+          : revenda && valor
+            ? `R$ ${valor} por unidade`
+            : it.baseCusto.trim();
+        return `ITEM ${i + 1}: ${it.nome.trim()} | Venda: R$ ${lerPreco(it.precoVenda)} | ${it.origemItem} | ${revenda ? "Custo de compra" : "Ingredientes"}: ${base}`;
       })
       .join("\n");
-
-    const cafeTxt = precoKgCafe.trim() ? `R$ ${lerPreco(precoKgCafe)}/kg` : "não informado";
-    const leiteTxt = precoLitroLeite.trim() ? `R$ ${lerPreco(precoLitroLeite)}/L` : "não informado";
 
     const mensagem = [
       "Olá! Quero agendar meu Raio-X de Margem.",
@@ -146,7 +144,6 @@ export default function RaioXModal() {
       `Responsável: ${responsavel.trim()}`,
       `Negócio / Cidade: ${cafeteriaCidade.trim()}`,
       `Faturamento mensal: ${faturamento || "não informado"}`,
-      `Insumos-base: Café ${cafeTxt} | Leite ${leiteTxt}`,
       "",
       linhasItens,
     ].join("\n");
@@ -164,7 +161,7 @@ export default function RaioXModal() {
   return (
     <Modal
       id="modal-raiox"
-      title="Raio-X de Margem (20 min, gratuito)"
+      title="Raio-X de Margem (gratuito)"
       subtitle={
         etapa === 1
           ? "Etapa 1 de 2 · Dados rápidos do seu negócio"
@@ -180,7 +177,7 @@ export default function RaioXModal() {
       {etapa === 1 && (
         <form onSubmit={avancarParaItens} className="flex flex-col gap-4">
           <p className="text-on-dark-muted text-sm m-0">
-            Preencha em 1 minuto para adiantarmos a conta dos seus 3 itens antes da conversa ao vivo.
+            Preencha para adiantarmos a conta dos seus 3 itens antes da conversa ao vivo.
           </p>
 
           <div className="grid sm:grid-cols-2 gap-4">
@@ -243,48 +240,6 @@ export default function RaioXModal() {
             </select>
           </div>
 
-          <div className="pt-2 border-t border-hairline-dark">
-            <p className="font-mono text-[10.5px] uppercase tracking-[0.08em] text-accent-dark mb-2.5">
-              Âncoras rápidas de insumo (opcional — melhora a precisão das bebidas)
-            </p>
-            <div className="grid sm:grid-cols-2 gap-4">
-              <div>
-                <label
-                  htmlFor="rx-cafe"
-                  className="block text-xs text-on-dark-muted mb-1"
-                >
-                  Quanto paga no kg do café em grão (R$)
-                </label>
-                <input
-                  id="rx-cafe"
-                  type="text"
-                  inputMode="decimal"
-                  value={precoKgCafe}
-                  onChange={(e) => setPrecoKgCafe(e.target.value)}
-                  placeholder="Ex.: 95,00"
-                  className={inputCls}
-                />
-              </div>
-              <div>
-                <label
-                  htmlFor="rx-leite"
-                  className="block text-xs text-on-dark-muted mb-1"
-                >
-                  Quanto paga no litro do leite (R$)
-                </label>
-                <input
-                  id="rx-leite"
-                  type="text"
-                  inputMode="decimal"
-                  value={precoLitroLeite}
-                  onChange={(e) => setPrecoLitroLeite(e.target.value)}
-                  placeholder="Ex.: 5,80"
-                  className={inputCls}
-                />
-              </div>
-            </div>
-          </div>
-
           {erro && <p role="alert" className="text-accent-dark text-xs m-0">{erro}</p>}
 
           <div className="pt-3 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-hairline-dark">
@@ -314,7 +269,7 @@ export default function RaioXModal() {
       {etapa === 2 && (
         <form onSubmit={concluirEnvio} className="flex flex-col gap-5">
           <p className="text-on-dark-muted text-sm m-0">
-            Escolha os 3 itens que mais saem no balcão. Se não souber as medidas exatas de cabeça, anote o que lembrar — refinamos juntos nos 20 minutos ao vivo.
+            Escolha os 3 itens que mais saem no balcão. Se não souber as medidas exatas de cabeça, anote o que lembrar — refinamos juntos na conversa.
           </p>
 
           {([0, 1, 2] as const).map((idx) => {
@@ -395,6 +350,7 @@ export default function RaioXModal() {
                       }
                       className={inputCls}
                     >
+                      <option value="">Selecione</option>
                       <option value="Produção própria">Produção própria</option>
                       <option value="Revenda (comprado pronto)">
                         Revenda (comprado pronto)
@@ -407,9 +363,9 @@ export default function RaioXModal() {
                       htmlFor={`rx-item-base-${idx}`}
                       className="block text-xs text-on-dark-muted mb-1"
                     >
-                      {item.origemItem === "Produção própria"
-                        ? "Ingredientes principais / medidas aproximadas"
-                        : "Quanto paga na unidade comprada (R$)"}
+                      {item.origemItem === "Revenda (comprado pronto)"
+                        ? "Quanto paga na unidade comprada (R$)"
+                        : "Ingredientes, quantidades e preço, se souber"}
                     </label>
                     <input
                       id={`rx-item-base-${idx}`}
@@ -419,9 +375,9 @@ export default function RaioXModal() {
                         atualizarItem(idx, "baseCusto", e.target.value)
                       }
                       placeholder={
-                        item.origemItem === "Produção própria"
-                          ? "Ex.: 18g café + 200ml leite"
-                          : "Ex.: R$ 3,90 por unidade"
+                        item.origemItem === "Revenda (comprado pronto)"
+                          ? "Ex.: 3,90"
+                          : "Ex.: 18g de café (R$ 95/kg)"
                       }
                       className={inputCls}
                     />
@@ -461,7 +417,7 @@ export default function RaioXModal() {
       {etapa === 3 && (
         <div className="flex flex-col gap-5 py-2">
           <p className="text-on-dark text-base m-0">
-            Sua ficha está pronta, mas <strong>ainda não chegou até nós</strong>. Toque em <strong>Enviar</strong> na conversa do WhatsApp para pedir seus 20 minutos gratuitos.
+            Sua ficha está pronta, mas <strong>ainda não chegou até nós</strong>. Toque em <strong>Enviar</strong> na conversa do WhatsApp para pedir seu Raio-X gratuito.
           </p>
           <p className="text-on-dark-muted text-sm m-0">
             Se o WhatsApp não abriu, toque no botão abaixo:

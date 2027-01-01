@@ -23,7 +23,7 @@ export const viewport: Viewport = {
 
 const SEO_TITLE = "Método Estrato | Inteligência de Gestão";
 const SEO_DESCRIPTION =
-  "Inteligência de Gestão para cafeterias, bistrôs, padarias artesanais e confeitarias: margem e CMV acompanhados todo mês. Raio-X gratuito de 20 minutos.";
+  "Inteligência de Gestão para cafeterias, bistrôs, padarias artesanais e confeitarias: margem e CMV acompanhados todo mês. Raio-X gratuito com 3 itens do seu cardápio.";
 
 export const metadata: Metadata = {
   title: SEO_TITLE,
