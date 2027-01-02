@@ -29,6 +29,7 @@ export const metadata: Metadata = {
   title: SEO_TITLE,
   description: SEO_DESCRIPTION,
   robots: { index: true, follow: true },
+  verification: { google: "7fwCO7PVDvhSzc41bi8Q9E2Sv8i7gmCut-vPCiUGbMc" },
   metadataBase: new URL("https://assine.metodoestrato.com"),
   alternates: { canonical: "/" },
   openGraph: {
